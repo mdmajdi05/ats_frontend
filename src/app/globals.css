@@ -1155,8 +1155,7 @@ body {
 }
 
 /* ── Solid navy backgrounds ──────────────────────────────────── */
-.dark :is([class~="bg-navy"], [class~="bg-[#0A1628]" i])
-  :not(:where([class*="dark:bg-"], .keep-navy, .keep-navy *)) { }
+
 .dark :is([class~="bg-navy"], [class~="bg-[#0A1628]" i]):not(:where([class*="dark:bg-"], .keep-navy, .keep-navy *)) {
   background-color: var(--dk-navy);
 }
@@ -1219,4 +1218,23 @@ body {
 }
 .dark .conic-card::before {
   background-image: conic-gradient(from 0deg, var(--dk-navy) 70%, #4F46E5 80%, #818CF8 88%, #4F46E5 92%, var(--dk-navy) 100%);
+}
+
+.dark :is(
+  [class~="bg-navy"], [class~="bg-navy-dark"], [class~="bg-navy-light"],
+  [class~="bg-navy/95"], [class~="bg-navy/90"], [class~="bg-navy/80"],
+  [class~="bg-[#0A1628]" i], [class~="bg-[#060F1A]" i], [class~="bg-[#0B1A33]" i],
+  [class*="from-navy"], [class*="from-[#0A1628]" i],
+  .hero-gradient, .keep-navy
+) {
+  --color-silver:      #E8EDF2;
+  --color-silver-dark: #C0C9D5;
+  --color-text:        #F1F5F9;
+  --color-text-muted:  #94A3B8;
+}
+
+/* Opt-out: surface stays the exact original navy in dark mode */
+.dark .keep-navy {
+  background-color: #0A1628;
+  color-scheme: dark;
 }

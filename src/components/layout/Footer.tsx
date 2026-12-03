@@ -41,7 +41,12 @@ export default React.memo(function Footer() {
   const { config } = useSiteConfig();
   const phonePrimary = config.contactPhonePrimary || '';
   return (
-    <footer className="bg-navy text-silver/80">
+    <footer className="bg-navy text-silver/80" style={{
+    '--color-navy': '#0A1F44',
+    '--color-navy-dark': '#061430',
+    '--color-silver': '#C0C7D1',
+    '--color-orange': '#F97316',
+  } as React.CSSProperties}>
       {/* CTA Strip */}
       <div className="bg-orange">
         <div className="max-w-7xl mx-auto px-4 py-5 flex flex-col sm:flex-row items-center justify-between gap-4">
@@ -50,7 +55,7 @@ export default React.memo(function Footer() {
             <div className="text-white/85 text-sm">Our team is available 24/7. Get a quote within hours.</div>
           </div>
           <div className="flex flex-col sm:flex-row gap-2 sm:gap-3 w-full sm:w-auto">
-            <Link href="/rfq?urgency=urgent" className="inline-flex items-center justify-center gap-2 bg-navy text-white font-semibold px-5 py-2.5 rounded-lg hover:bg-navy-dark transition-colors text-sm flex-1 sm:flex-none">
+            <Link href="https://mail.google.com/mail/?view=cm&fs=1&to=sales@aeroturbinespare.com" className="inline-flex items-center justify-center gap-2 bg-navy text-white font-semibold px-5 py-2.5 rounded-lg hover:bg-navy-dark transition-colors text-sm flex-1 sm:flex-none">
               Submit Urgent RFQ
             </Link>
           </div>
@@ -75,7 +80,7 @@ export default React.memo(function Footer() {
                   <Phone className="w-4 h-4 text-orange flex-shrink-0" /> {phonePrimary}
                 </a>
               )}
-              <a href="mailto:sales@aeroturbinespare.com" className="flex items-center gap-2 text-sm hover:text-orange transition-colors">
+              <a href="https://mail.google.com/mail/?view=cm&fs=1&to=sales@aeroturbinespare.com" className="flex items-center gap-2 text-sm hover:text-orange transition-colors">
                 <Mail className="w-4 h-4 text-orange flex-shrink-0" /> sales@aeroturbinespare.com
               </a>
               <div className="flex items-start gap-2 text-sm">

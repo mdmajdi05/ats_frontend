@@ -15,11 +15,23 @@ export default function QuickQuoteForm() {
     const saved = sessionStorage.getItem('quick_quote_form');
     if (saved) {
       try {
-        const data = JSON.parse(saved);
-        setPartNumber(data.partNumber || '');
-        setQuantity(data.quantity || '');
-        setEmail(data.email || '');
-      } catch {}
+        const recipient = "sales@aeroturbinespare.com"; // Replace with your target email, or use `email`
+        const subject = `Part Inquiry: ${partNumber}`;
+        const body = `Hello,\n\nI would like to inquire about the following item:\n\nPart Number: ${partNumber}\nQuantity: ${quantity}\nContact Email: ${email}\n\nThank you.`;
+
+        const params = new URLSearchParams({
+          view: "cm",
+          fs: "1",
+          to: recipient,
+          su: subject,
+          body: body,
+        });
+
+        const gmailUrl = `https://mail.google.com/mail/?${params.toString()}`;
+
+        // Open Gmail in a new tab
+        window.open(gmailUrl, "_blank", "noopener,noreferrer");
+      } catch { }
     }
   }, []);
 
@@ -54,7 +66,7 @@ export default function QuickQuoteForm() {
         const leads = JSON.parse(localStorage.getItem('pending_leads') || '[]');
         leads.push({ type: 'quick-quote', email, partNumber, quantity, timestamp: new Date().toISOString() });
         localStorage.setItem('pending_leads', JSON.stringify(leads));
-      } catch {}
+      } catch { }
     }
     setSending(false);
     setSubmitted(true);
@@ -157,11 +169,11 @@ export default function QuickQuoteForm() {
               </button>
               <div className="flex items-center justify-center gap-4 pt-1">
                 <span className="text-white/40 text-xs flex items-center gap-1">
-                  <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                  <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /></svg>
                   ISO 9001
                 </span>
                 <span className="text-white/40 text-xs flex items-center gap-1">
-                  <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                  <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /></svg>
                   AS9120
                 </span>
                 <span className="text-white/40 text-xs">CAGE 8ATR9</span>

@@ -73,9 +73,9 @@ export default function ContactPage() {
   const [submitted, setSubmitted] = useState(false);
   const { config } = useSiteConfig();
 
-  const phonePrimary   = config.contactPhonePrimary   || '';
+  const phonePrimary = config.contactPhonePrimary || '';
   const phoneSecondary = config.contactPhoneSecondary || '';
-  const phoneWhatsapp  = config.chat?.whatsappNumber  || '';
+  const phoneWhatsapp = config.chat?.whatsappNumber || '';
 
   const {
     register,
@@ -96,13 +96,31 @@ export default function ContactPage() {
   const onSubmit = async (data: ContactFormValues) => {
     setIsSubmitting(true);
     try {
-      await request('/contact/submit', {
-        method: 'POST',
-        body: JSON.stringify(data),
+      // await request('/contact/submit', {
+      //   method: 'POST',
+      //   body: JSON.stringify(data),
+      // });
+      // toast.success('Message sent! We\'ll be in touch within 1 business day.');
+      // setSubmitted(true);
+      // reset();
+      const emailBody = `Name: ${data.name}
+       Email: ${data.email}
+        Phone: ${data.phone}
+        Message:
+        ${data.message}`;
+
+      const params = new URLSearchParams({
+        view: 'cm',
+        fs: '1',
+        to: "sales@aeroturbinespare.com",
+        su: data.subject,
+        body: emailBody,
       });
-      toast.success('Message sent! We\'ll be in touch within 1 business day.');
-      setSubmitted(true);
-      reset();
+
+      const gmailUrl = `https://mail.google.com/mail/?${params.toString()}`;
+
+      // Opens Gmail in a new tab (recommended so users don't lose your site)
+      window.open(gmailUrl, '_blank', 'noopener,noreferrer');
     } catch (err) {
       toast.error(err instanceof Error ? err.message : 'Failed to send message. Please try again or call us directly.');
     } finally {
@@ -157,7 +175,7 @@ export default function ContactPage() {
                       {card.description}
                     </p>
                     <a
-                      href={`mailto:${card.email}`}
+                      href={`https://mail.google.com/mail/?view=cm&fs=1&to=${card.email}`}
                       className="text-orange text-sm font-medium hover:underline block truncate"
                     >
                       {card.email}
@@ -230,7 +248,7 @@ export default function ContactPage() {
                     <div className="flex items-center gap-3 text-sm">
                       <Mail className="w-5 h-5 text-orange flex-shrink-0" />
                       <a
-                        href="mailto:sales@aeroturbinespare.com"
+                        href="https://mail.google.com/mail/?view=cm&fs=1&to=sales@aeroturbinespare.com"
                         className="text-text hover:text-orange transition-colors"
                       >
                         sales@aeroturbinespare.com
@@ -362,11 +380,10 @@ export default function ContactPage() {
                             id="message"
                             rows={6}
                             placeholder="How can we help you? Please include any relevant part numbers, NSNs, or CAGE codes..."
-                            className={`w-full border rounded-lg px-3 py-2.5 text-sm text-text bg-white placeholder:text-text-muted/60 focus:outline-none focus:ring-2 focus:ring-orange/40 focus:border-orange transition-colors duration-150 resize-none ${
-                              errors.message
-                                ? 'border-red-400 focus:ring-red-300'
-                                : 'border-silver-dark'
-                            }`}
+                            className={`w-full border rounded-lg px-3 py-2.5 text-sm text-text bg-white placeholder:text-text-muted/60 focus:outline-none focus:ring-2 focus:ring-orange/40 focus:border-orange transition-colors duration-150 resize-none ${errors.message
+                              ? 'border-red-400 focus:ring-red-300'
+                              : 'border-silver-dark'
+                              }`}
                             {...register('message')}
                           />
                           {errors.message && (

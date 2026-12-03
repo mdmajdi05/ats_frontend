@@ -190,7 +190,7 @@ export default function IndustryPage({
                 </div>
               </div>
             </div>
-            <Link href="/rfq">
+            <Link href="https://mail.google.com/mail/?view=cm&fs=1&to=sales@aeroturbinespare.com" target='_blank'>
               <Button variant="primary" size="md" className="bg-white text-orange hover:bg-white/90">
                 Request Quote
                 <ArrowRight className="w-4 h-4" />
@@ -357,7 +357,7 @@ export default function IndustryPage({
                     Submit an RFQ for {industry.name} components and receive a
                     quote within 24 hours.
                   </p>
-                  <Link href={`/rfq`} className="block">
+                  <Link href={`https://mail.google.com/mail/?view=cm&fs=1&to=sales@aeroturbinespare.com`} className="block" target="_blank">
                     <Button variant="orange" size="md" className="w-full">
                       Submit RFQ
                       <ArrowRight className="w-4 h-4" />
@@ -405,7 +405,7 @@ export default function IndustryPage({
               contact us to discuss your requirements.
             </p>
             <div className="flex flex-col sm:flex-row gap-3 justify-center">
-              <Link href="/rfq">
+              <Link href="https://mail.google.com/mail/?view=cm&fs=1&to=sales@aeroturbinespare.com" target="_blank">
                 <Button variant="orange" size="lg">
                   Request a Quote
                   <ArrowRight className="w-5 h-5" />

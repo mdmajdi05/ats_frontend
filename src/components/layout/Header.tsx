@@ -359,7 +359,7 @@ export default React.memo(function Header() {
 
             {/* Desktop auth + CTA */}
             <div className="hidden lg:flex items-center gap-2">
-              <ThemeToggle />
+              {/* <ThemeToggle /> */}
               {user ? (
                 <>
                   <Link href="/notifications" className="relative p-2 rounded-xl hover:bg-[#E8EDF2] transition-colors" aria-label="Notifications">
