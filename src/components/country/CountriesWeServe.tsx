@@ -5,9 +5,10 @@ import { Globe } from 'lucide-react'
 
 export default function CountriesWeServe() {
   const grouped = getCountriesByRegion()
+  const REGION_META: Record<string, { label: string; order: number }> = REGIONS
 
   const sortedRegions = Object.entries(grouped).sort(
-    ([a], [b]) => (REGIONS[a]?.order ?? 99) - (REGIONS[b]?.order ?? 99)
+    ([a], [b]) => (REGION_META[a]?.order ?? 99) - (REGION_META[b]?.order ?? 99)
   )
 
   return (
@@ -31,7 +32,7 @@ export default function CountriesWeServe() {
               <div className="flex items-center gap-2 mb-4">
                 <Globe className="w-5 h-5 text-orange" />
                 <h3 className="text-lg font-bold text-text">
-                  {REGIONS[region]?.label || region}
+                  {REGION_META[region]?.label || region}
                 </h3>
               </div>
               <div className="space-y-2">

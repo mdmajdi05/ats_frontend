@@ -12,9 +12,10 @@ export default function CountrySwitcher() {
   const ref = useRef<HTMLDivElement>(null)
   const current = getCountry(country)
   const grouped = getCountriesByRegion()
+   const REGION_META: Record<string, { label: string; order: number }> = REGIONS
 
   const sortedRegions = Object.entries(grouped).sort(
-    ([a], [b]) => (REGIONS[a]?.order ?? 99) - (REGIONS[b]?.order ?? 99)
+    ([a], [b]) => (REGION_META[a]?.order ?? 99) - (REGION_META[b]?.order ?? 99)
   )
 
   useEffect(() => {
@@ -41,7 +42,7 @@ export default function CountrySwitcher() {
           {sortedRegions.map(([region, countries]) => (
             <div key={region}>
               <div className="px-3 pt-3 pb-1 text-[10px] font-bold uppercase tracking-widest text-[#4A4A6A]">
-                {REGIONS[region]?.label || region}
+                {REGION_META[region]?.label || region}
               </div>
               {countries.map((c) => (
                 <button

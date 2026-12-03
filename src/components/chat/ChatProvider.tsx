@@ -15,7 +15,7 @@ import FloatingContactButton from '@/components/ui/FloatingContactButton';
 const ChatWidget = dynamic(() => import('./ChatWidget'), { ssr: false });
 
 function getChatConfigSafe(config: { chat?: ChatConfig } | null): ChatConfig {
-  return config?.chat || DEFAULT_CHAT_CNFIG;
+  return config?.chat || DEFAULT_CHAT_CONFIG;
 }
 
 function wasNotifDismissed(): boolean {

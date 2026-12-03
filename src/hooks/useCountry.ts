@@ -1,9 +1,9 @@
 'use client'
 
-import { useCallback, useEffect } from 'react'
+import { useCallback } from 'react'
 import { useRouter, useParams } from 'next/navigation'
 import { useCountryStore } from '@/lib/country-store'
-import { getCountry, DEFAULT_COUNTRY, COUNTRY_CODES, DEFAULT_REGION } from '@/lib/countries'
+import { getCountry, DEFAULT_COUNTRY, COUNTRY_CODES } from '@/lib/countries'
 
 export function useCountry() {
   const params =  useParams();

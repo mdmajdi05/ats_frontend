@@ -22,7 +22,7 @@ import {
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import QuerySourceCard from './QuerySourceCard';
-import AppLauncher from './AppLauncher';
+
 
 export interface ListingProduct {
   id: string;
@@ -100,9 +100,7 @@ function quoteHref(id: string) {
   return `/rfq?partId=${encodeURIComponent(id)}`;
 }
 
-// const handleQuote = ()=>{
-//   return <AppLauncher/>
-// }
+
 
 export default function CatalogExplorer({
   basePath,
@@ -638,7 +636,6 @@ export default function CatalogExplorer({
                         </Link>
                         <Link
                           href={`https://mail.google.com/mail/?view=cm&fs=1&to=sales@aeroturbines.com&su=${product.title}`}
-                          // onClick={handleQuote}
                           target='_blank'
                           className="flex-1 rounded-lg bg-navy py-2 text-center text-[10px] font-bold text-white transition hover:bg-navy-light"
                         >
