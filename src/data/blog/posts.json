@@ -1,0 +1,391 @@
+[
+  {
+    "id": "post-12",
+    "title": "Ultimate Guide to Sourcing GE Frame 6B Turbine Spare Parts for Power Plants",
+    "slug": "ge-frame-6b-turbine-spare-parts-guide",
+    "excerpt": "Complete guide to sourcing GE Frame 6B (MS6001B) turbine spare parts: hot gas path components, materials, inspection intervals, new vs refurbished decisions, and RFQ strategy.",
+    "content": "<p>If you operate a GE Frame 6B (OEM designation MS6001B) anywhere in the world, you already know the paradox of this machine: it is one of the most reliable workhorses in the heavy-duty fleet, and yet sourcing spare parts for it has become harder every single year. The 6B fleet was largely installed between the mid-1970s and the late 1990s, which means OEM production support is winding down while the machines themselves keep running. Procurement managers now face longer lead times, rising prices, revision confusion, and a crowded aftermarket full of suppliers with wildly different quality levels.</p>\n<p>This guide is written for the people who actually buy and maintain Frame 6B hardware: plant engineers, outage planners, MRO procurement teams, and asset managers. We will cover the full parts taxonomy of the MS6001B, materials and coatings you should expect, realistic inspection intervals, new versus refurbished versus serviceable decisions, wear indicators to catch during borescope inspections, NSN/CAGE procurement notes, lead-time expectations, and a step-by-step sourcing process you can apply immediately.</p>\n<p><strong>Need pricing on specific 6B hardware right now?</strong> <a href=\"/rfq\">Submit your part numbers through our RFQ form</a> - our team responds within 24 hours with availability, condition options, and certification documentation.</p>\n<h2>1. Know Your Machine: The MS6001B Platform</h2>\n<p>The Frame 6B is a heavy-duty industrial gas turbine rated around 42 MW in simple cycle, typically driving a generator at 5,100 rpm on 60 Hz systems. It uses a 16-stage axial compressor with an overall pressure ratio of approximately 12:1, can-annular combustion with multiple liners, and a three-stage turbine section. In combined cycle configurations (the very common 6B + HRSG + steam turbine setup), plant output climbs well above 60 MW.</p>\n<p>Because the platform has been in service for four decades, there are several upgrade levels in the fleet: original-design units, \"B\" upgrades, and later hot-section improvements that raised firing temperature and output. This matters enormously for parts sourcing, because a first-stage bucket designed for an early configuration may not be interchangeable with hardware specified for an uprated unit - even when the part number looks similar. Before you request quotes, confirm your unit's serial number, upgrade status, and the exact OEM parts list applicable to your configuration.</p>\n<table>\n<thead>\n<tr><th>Parameter</th><th>Typical Value (MS6001B)</th></tr>\n</thead>\n<tbody>\n<tr><td>Simple cycle output</td><td>~42 MW (configuration dependent)</td></tr>\n<tr><td>Shaft speed</td><td>5,100 rpm</td></tr>\n<tr><td>Compressor</td><td>16-stage axial, ~12:1 pressure ratio</td></tr>\n<tr><td>Combustion system</td><td>Can-annular, multiple chambers</td></tr>\n<tr><td>Turbine stages</td><td>3</td></tr>\n<tr><td>Firing temperature class</td><td>~1,900&deg;F+ depending on upgrade level</td></tr>\n<tr><td>Exhaust temperature</td><td>~1,000&deg;F (538&deg;C) typical</td></tr>\n<tr><td>Common duty</td><td>Continuous power generation, cogeneration, mechanical drive support fleets</td></tr>\n</tbody>\n</table>\n<p>If your fleet also includes other GE platforms, note that many sourcing principles transfer - our <a href=\"/ge-gas-turbine-parts\">GE gas turbine parts hub</a> covers Frame 6B, 7E/7EA, 7FA, 9E, and the aeroderivative LM families in one place.</p>\n<h2>2. The Complete Frame 6B Spare Parts Taxonomy</h2>\n<p>Effective spares strategy starts with knowing exactly which components exist, what they are made of, and how they fail. Below is the practical breakdown we use internally when building 6B kits for planned outages.</p>\n<h3>2.1 Hot Gas Path Components</h3>\n<p>The hot gas path (HGP) is where firing temperature meets metal, and it dominates both your maintenance budget and your risk register.</p>\n<ul>\n<li><strong>Stage 1, 2, and 3 buckets (turbine blades).</strong> Stage 1 buckets on upgraded 6Bs are commonly directionally solidified GTD-111; earlier fleets saw IN738LC. These operate under extreme centrifugal stress and creep loading. Life limiting mechanisms include creep deformation, coating degradation, and tip rub wear. When sourcing <a href=\"/parts/turbine-blades\">turbine blades</a>, always specify the material designation and coating system you require, not just the stage.</li>\n<li><strong>Stage 1, 2, and 3 nozzles (stator vanes).</strong> First-stage nozzles are typically cobalt-base FSX-414, chosen for weldability and thermal fatigue resistance. Nozzle segments crack at trailing edges and vane-to-vane fillets over time; repair shops rebuild them with weld reclamation and re-coating.</li>\n<li><strong>Shrouds and seal segments.</strong> These control tip clearances and leakages. Rubbing, oxidation, and loss of clearance control show up here first. Replacement or refurbished <a href=\"/parts/turbine-shrouds\">turbine shrouds</a> are frequent line items in HGP kits.</li>\n<li><strong>Bucket and wheel-space hardware.</strong> Bolts, lockplates, spacers, and seals are small-ticket items that stop an outage cold if missing. Never let these be an afterthought in your kit list.</li>\n</ul>\n<h3>2.2 Combustion System</h3>\n<p>The can-annular combustor is the heartbeat of the 6B, and its components are consumables by design:</p>\n<ul>\n<li><strong>Combustion liners.</strong> Typically Hastelloy-X family construction with thermal barrier coating on later designs. Watch for liner cracking, TBC spallation, and dilution hole erosion - all classic borescope findings. Our <a href=\"/parts/combustion-liners\">combustion liners category</a> lists new and refurbished options by condition code.</li>\n<li><strong>Transition pieces.</strong> They take the full thermal gradient between combustor and turbine inlet. Cracking at aft end corners and attachment bosses is the dominant failure mode; refurbished <a href=\"/parts/transition-pieces\">transition pieces</a> with documented FPI and re-coating are a proven cost saver.</li>\n<li><strong>Fuel nozzles.</strong> Whether running natural gas or liquid fuel, nozzle flow characteristics directly drive combustion dynamics and emissions. Every set should be flow-tested (flow split, spray angle, effective area) after refurbishment. See our <a href=\"/parts/fuel-nozzles\">fuel nozzles</a> listings and insist on flow test reports with any purchase.</li>\n<li><strong>Cross-fire tubes and flame detectors.</strong> Small, cheap, and outage-critical. Keep spares on site.</li>\n</ul>\n<p><strong>Building a hot gas path kit?</strong> Send us your bill of materials via the <a href=\"/rfq\">RFQ page</a> and we will quote new, refurbished, and serviceable alternatives side-by-side so you can trade off budget against remaining life targets.</p>\n<h3>2.3 Compressor Section and Rotor Structural Parts</h3>\n<p>Compressor blades and stators see FOD, erosion, and corrosion - especially in coastal or dusty environments. Rotor discs and spacers are life-managed by cycles and hours; they rarely fail suddenly but their inspection records must be impeccable. For structural rotating hardware, documentation quality matters as much as the metal itself. Browse <a href=\"/parts/turbine-discs\">turbine discs</a> and related rotor hardware with full traceability paperwork.</p>\n<h3>2.4 Bearings, Seals, and Auxiliary Systems</h3>\n<p>Journal and thrust bearings, oil seals, hydraulic actuators, fuel control valves, instrumentation, and ignition equipment round out the balance of the spares list. These items ground more outages than exotic HGP castings simply because nobody plans for them. A practical rule: if a component costs less than 0.5% of your daily downtime exposure but can stop the unit, it belongs on your shelf, not your backorder report.</p>\n<h2>3. New vs. Refurbished vs. Serviceable: Making the Right Call</h2>\n<p>For a mature platform like the 6B, the aftermarket offers three condition tiers. Smart buyers mix them deliberately across a single outage kit rather than defaulting to one strategy.</p>\n<table>\n<thead>\n<tr><th>Condition</th><th>Typical Price Index (New = 100)</th><th>Documentation Expected</th><th>Best Use Case</th></tr>\n</thead>\n<tbody>\n<tr><td>New / OEM-equivalent surplus</td><td>100</td><td>CoC, full traceability, coating certs</td><td>Life-limited rotating parts, long-horizon assets</td></tr>\n<tr><td>Refurbished (repaired + recoated)</td><td>40&ndash;65</td><td>Repair scope report, NDT results, coating cert, flow tests (nozzles)</td><td>Nozzles, liners, transition pieces, shrouds</td></tr>\n<tr><td>Serviceable / used with remaining life</td><td>15&ndash;40</td><td>Removal reason, service history, borescope/NDT report</td><td>Coverage during AOG waits, non-critical positions</td></tr>\n</tbody>\n</table>\n<p>Three rules protect you regardless of tier:</p>\n<ol>\n<li><strong>Traceability is non-negotiable.</strong> Every part must have a documented chain of custody. Our <a href=\"/quality\">quality and certifications page</a> describes the AS9120-aligned processes we apply to every shipment.</li>\n<li><strong>Repairs must be scoped, not implied.</strong> \"Refurbished\" without a repair scope report means nothing. Demand the before/after NDT data.</li>\n<li><strong>Match condition to position.</strong> Refurbished stage 2 nozzles? Excellent value. Unverified serviceable stage 1 buckets for baseload duty? False economy.</li>\n</ol>\n<h2>4. How to Spot Wear Early (and Avoid Bad Hardware)</h2>\n<p>Your best sourcing advantage is knowing precisely what condition your existing hardware is in, because it tells you what to buy before the outage becomes urgent.</p>\n<h3>4.1 Borescope Findings That Predict Purchase Needs</h3>\n<ul>\n<li><strong>Stage 1 bucket leading edge:</strong> coating thinning and spike formations signal imminent refurbishment need.</li>\n<li><strong>Nozzle trailing edges:</strong> cracking progression between inspections dictates replacement vs. repair planning.</li>\n<li><strong>Liner and transition piece surfaces:</strong> TBC spallation beyond threshold areas triggers replacement scoping.</li>\n<li><strong>Tip clearance trends:</strong> increasing clearances recorded across runs point toward shroud and seal consumption.</li>\n</ul>\n<h3>4.2 Bench Inspection Standards for Incoming Parts</h3>\n<p>When hardware arrives - whether new or refurbished - a receiving inspection protects your outage schedule:</p>\n<ul>\n<li><strong>Fluorescent penetrant inspection (FPI)</strong> on all critical castings per applicable ASTM methods.</li>\n<li><strong>Eddy current</strong> on high-stress fillets and bolt holes where surface cracks initiate.</li>\n<li><strong>Radiographic verification</strong> for internal integrity on repaired segments.</li>\n<li><strong>Dimensional verification</strong> against the applicable OEM drawing revision - not \"close enough\" calipers.</li>\n<li><strong>Flow bench testing</strong> for every fuel nozzle set, with reports referencing the tested pattern and flow split.</li>\n<li><strong>Hardness and microstructure sampling</strong> on coated components to confirm proper heat treatment during repair.</li>\n</ul>\n<p><strong>Suspect a supplier quote looks too good to be true?</strong> Run the part number through our <a href=\"/cross-reference\">cross-reference lookup tool</a> to verify alternates, supersessions, and equivalents before you commit.</p>\n<h2>5. Maintenance Intervals and Recommended Spares Holding</h2>\n<p>GE's published maintenance guidelines for heavy-duty frames give operators a factored-hours framework. While your actual intervals depend on fuel type, starts, load profile, and steam/water injection, the classic planning anchors for a 6B look like this:</p>\n<table>\n<thead>\n<tr><th>Inspection Type</th><th>Typical Interval (factored)</th><th>Dominant Parts Consumed</th></tr>\n</thead>\n<tbody>\n<tr><td>Combustion inspection</td><td>~8,000 hours</td><td>Liners, cross-fire tubes, fuel nozzles, TP hardware, igniters, detectors</td></tr>\n<tr><td>Hot gas path inspection (HGPI)</td><td>~24,000 hours</td><td>Stage 1&ndash;3 buckets, nozzles, shrouds, TP sets, seals, coatings renewal</td></tr>\n<tr><td>Major inspection</td><td>~48,000 hours</td><td>HGP scope plus bearings, rotor structural reviews, compressor hardware</td></tr>\n</tbody>\n</table>\n<p>Translate intervals into inventory: a fleet of three 6Bs on staggered HGPI cycles should hold (or contractually reserve) at least one full HGP set worth of long-lead items. Everything else can be quoted just-in-time against firm dates - which is exactly why maintaining a standing relationship with a stocking distributor beats transactional spot buying.</p>\n<h2>6. Step-by-Step: The 6B Sourcing Process We Recommend</h2>\n<ol>\n<li><strong>Build the definitive parts list.</strong> Start from your unit's OEM parts manual level and your last borescope report. List OEM part numbers <em>with revision letters</em>.</li>\n<li><strong>Normalize and cross-check numbers.</strong> Supersessions and engineering revisions trip up even veteran buyers. Validate each number with a <a href=\"/cross-reference\">cross-reference search</a> before quoting.</li>\n<li><strong>Define acceptable conditions per position.</strong> Example policy: Stage 1 buckets - new only; stage 2 nozzles - qualified refurbishment; liners - refurbished with TBC cert; small hardware - new.</li>\n<li><strong>Quote in parallel, not sequentially.</strong> Issue the same RFQ package to multiple suppliers simultaneously. Use the <a href=\"/rfq\">RFQ form</a> with your required delivery date and incoterms stated explicitly.</li>\n<li><strong>Evaluate documentation, not just price.</strong> Score quotes on traceability completeness, coating certifications, flow test evidence, and warranty terms.</li>\n<li><strong>Plan logistics backward from the outage.</strong> Long-lead castings first; consumable hardware two weeks before start; inspection tools and spares on site before closure begins.</li>\n<li><strong>Archive everything.</strong> CoCs, NDT reports, and repair scopes feed your next overhaul's baseline and protect residual value of surplus stock.</li>\n</ol>\n<p>Browsing by picture and category also helps early scoping - the <a href=\"/products\">main product range</a> lets your team search by keyword, NSN, or part number across five million line items.</p>\n<h2>7. Notes for Government and Defense-Linked Procurement</h2>\n<p>A meaningful share of the global 6B fleet supports military bases, defense logistics energy contracts, and government-owned utilities. If you procure under such frameworks:</p>\n<ul>\n<li><strong>NSN-driven buying:</strong> Many 6B consumables carry National Stock Numbers. An NSN can map to multiple manufacturer part numbers with different form-fit-function details, so always reconcile the NIIN against your technical data package. Our guide to <a href=\"/blog/gas-turbine-spare-parts-sourcing-guide\">spare parts sourcing and NSN cross-referencing</a> covers this workflow in depth.</li>\n<li><strong>CAGE code discipline:</strong> Verify your supplier's registration status and ensure invoices and CoCs reference consistent CAGE identity - auditors check this.</li>\n<li><strong>MIL-SPEC references:</strong> Where contracts cite military standards for inspection or packaging, state those requirements explicitly in the RFQ so compliance is priced in rather than disputed later.</li>\n</ul>\n<h2>8. Lead Times and Cost Drivers You Should Expect</h2>\n<p>Realistic expectations prevent panic buying:</p>\n<ul>\n<li><strong>New production HGP castings:</strong> historically 20&ndash;40+ weeks as OEM production priorities shift away from legacy frames.</li>\n<li><strong>Qualified refurbished nozzles/liners/TPs:</strong> often 6&ndash;14 weeks including NDT, repairs, coating, and flow/dimensional verification.</li>\n<li><strong>Surplus serviceable hardware:</strong> days to weeks - limited entirely by inventory availability, which fluctuates constantly in the secondary market.</li>\n<li><strong>Small hardware and accessories:</strong> typically ex-stock from a serious distributor.</li>\n</ul>\n<p>Price drivers include raw material surcharges (cobalt and nickel volatility hit FSX-414 and superalloy pricing directly), coating shop capacity, and the depth of documentation demanded. Locking prices for a planned HGPI 12&ndash;18 months ahead materially reduces exposure to alloy market swings.</p>\n<h2>9. Storage and Handling: Protecting Parts Before Installation</h2>\n<p>Spare parts that spend years in storage degrade in ways that never show up on a purchase order. A disciplined receiving-and-storage program preserves both the hardware and its warranty position:</p>\n<ul>\n<li><strong>Coated component care:</strong> Thermal barrier coatings and diffusion coatings are durable but not invulnerable. Store coated HGP parts in original OEM-style packaging, off concrete floors, away from temperature swings that promote condensation.</li>\n<li><strong>Corrosion prevention:</strong> Bare steel hardware (bolting, spacers, seals) requires vapor-phase inhibitor wrapping or oil-film protection with documented renewal dates.</li>\n<li><strong>Fuel nozzle preservation:</strong> Orifices must remain capped; any ingestion of debris invalidates the flow bench certification the supplier provided.</li>\n<li><strong>Bearing handling:</strong> Babbitted surfaces scratch easily. Never store bearings stacked; rotate large journals periodically if stored long-term per manufacturer guidance.</li>\n<li><strong>Records retention:</strong> Keep CoCs, NDT reports, and coating certificates physically with the parts or, better, digitized into your CMMS so outage teams can retrieve them instantly.</li>\n</ul>\n<p>A well-run stores area is invisible insurance: it converts today's smart purchase into tomorrow's on-time outage start.</p>\n<h2>10. Frequently Asked Questions</h2>\n<h3>What is the difference between Frame 6B and MS6001B?</h3>\n<p>They refer to the same machine family. \"Frame 6B\" is the colloquial industry name; MS6001B is GE's model designation used in manuals and parts lists. Always quote the MS designation plus your unit serial number in RFQs.</p>\n<h3>Are aftermarket (non-OEM) parts safe for a 6B?</h3>\n<p>Qualified aftermarket and refurbished parts are widely and successfully used on Frame 6B units worldwide. The key word is <em>qualified</em>: demand process documentation, NDT records, coating certifications, and dimensional verification against the correct drawing revision. Vetting standards matter more than logo preference.</p>\n<h3>Can refurbished fuel nozzles really perform like new?</h3>\n<p>Yes - when properly reconditioned and flow-tested. Flow split, effective area, and spray pattern restoration are measurable outcomes; insist on the bench reports. Untested nozzles, however, can introduce combustion dynamics issues that damage far more expensive downstream hardware.</p>\n<h3>How do I know a part number supersedes another?</h3>\n<p>Check the OEM service literature or use a maintained cross-reference database. Engineering change letters define interchangeability - never assume backward compatibility from numeric similarity alone.</p>\n<h3>How long can refurbished HGP parts sit in storage before installation?</h3>\n<p>Properly packaged and stored, coated components typically hold for several years without degradation - but storage conditions matter more than the calendar. Follow supplier packaging instructions and inspect packaging integrity annually.</p>\n<h3>What documentation should accompany every 6B spare part shipment?</h3>\n<p>Minimum: Certificate of Conformance referencing your PO and part number/revision, traceability statement identifying source, condition-specific reports (NDT, coating, flow test), and packing list with serialization where applicable.</p>\n<h2>11. Conclusion: Treat 6B Sourcing as a Program, Not a Purchase</h2>\n<p>The operators who get the most from their Frame 6B fleets share habits: they maintain living parts lists tied to borescope findings, they qualify suppliers on documentation depth, they blend condition tiers deliberately, and they plan purchases around factored-hour forecasts instead of failure emergencies. With OEM support for this mature platform continuing to narrow, a disciplined sourcing program is now a competitive advantage - not just good practice.</p>\n<p><strong>Ready to price your next 6B package?</strong> <a href=\"/rfq\">Send us your RFQ today</a> for 24-hour turnaround, or explore the dedicated <a href=\"/ge-frame-6b-parts\">GE Frame 6B parts hub</a> to see platform-specific availability. For broader reading, our <a href=\"/blog/gas-turbine-spare-parts-sourcing-guide\">ultimate gas turbine sourcing guide</a> expands many of the themes covered here.</p>",
+    "coverImage": "https://images.unsplash.com/photo-1581094794329-c8112a89af12?auto=format&fit=crop&w=1200&h=630&q=80",
+    "status": "Published",
+    "publishedAt": "2026-08-21T11:48:56.592Z",
+    "author": {
+      "fullName": "Mike Torres"
+    },
+    "categories": [
+      {
+        "name": "Engines"
+      },
+      {
+        "name": "Maintenance"
+      }
+    ],
+    "tags": [
+      "GE Frame 6B",
+      "MS6001B",
+      "turbine blades",
+      "hot gas path",
+      "spare parts sourcing"
+    ],
+    "metaTitle": "GE Frame 6B (MS6001) Spare Parts Guide",
+    "metaDesc": "Complete guide to sourcing GE Frame 6B (MS6001B) turbine spare parts: hot gas path components, materials, inspection intervals, and RFQ strategy.",
+    "seoScore": 95,
+    "readingTime": 13,
+    "viewCount": 0
+  },
+  {
+    "id": "post-11",
+    "title": "Gas Turbine Spare Parts: The Ultimate Guide to Sourcing, Inspection & Lifecycle Management",
+    "slug": "gas-turbine-spare-parts-sourcing-guide",
+    "excerpt": "Everything you need to know about sourcing gas turbine spare parts — from GE and Siemens part numbering to inspection standards, NSN cross-referencing, and supplier qualification.",
+    "content": "<p>If you work in power generation, oil and gas, or marine propulsion, you already know the pain of finding the right gas turbine spare parts when you need them most. A single delayed shipment can mean weeks of unplanned downtime, and in this industry, downtime isn't just inconvenient — it's expensive. Really expensive.</p><p>I've spent the better part of two decades in the turbine parts game. I've seen procurement teams chase phantom inventory, engineers certify parts from suppliers who vanished after the first order, and maintenance schedules blow up because someone ordered a GE Frame 7FA combustion liner instead of a 7EA variant. It happens more than you'd think.</p><p>This guide is everything I wish someone had handed me when I started. We'll cover part numbering systems, inspection standards, supplier red flags, NSN cross-referencing, and the practical side of keeping your turbine fleet running without burning your budget.</p><h2>Understanding Gas Turbine Spare Parts Categories</h2><p>Before we dive into sourcing, let's get the categories straight. Every gas turbine — whether it's a <a href=\"/ge-frame-7fa-parts\">GE Frame 7FA</a>, a <a href=\"/siemens-sgt800-parts\">Siemens SGT-800</a>, or a <a href=\"/rolls-royce-rb211-parts\">Rolls-Royce RB211</a> — has the same basic architecture. The parts fall into a few broad buckets:</p><h3>Hot Section Parts</h3><p>These are the components that live downstream of the combustor. They see the highest temperatures and are typically the first to wear out. We're talking about <a href=\"/parts/combustion-liners\">combustion liners</a>, transition pieces, turbine blades, and nozzle guide vanes. Hot section parts are usually made from nickel-based superalloys like Inconel 738 or Mar-M-247, often with thermal barrier coatings (TBCs) applied to extend life.</p><p>When you're sourcing hot section parts, condition matters enormously. A set of refurbished first-stage blades from a reputable shop can perform within 95% of new at 40% of the cost. But a bad refurbishment — improper heat treatment, incorrect coating thickness, hidden cracks — can fail catastrophically. Always ask for the refurbishment process documentation and coating certification.</p><h3>Cold Section Parts</h3><p>The compressor section — blades, vanes, discs, and seals — operates at lower temperatures but under enormous mechanical stress. Compressor blades, particularly in the front stages, are vulnerable to foreign object damage (FOD) and erosion. If you're sourcing <a href=\"/parts/fuel-nozzles\">fuel nozzles</a>, pay close attention to the flow number and spray pattern requirements. A mismatched fuel nozzle can cause combustion dynamics issues that lead to flameout or hardware damage.</p><h3>Balance of Plant</h3><p>This covers everything else — bearings, seals, filters, actuators, sensors, and control system components. These are often the parts that ground a turbine because nobody thought to stock them. A $200 pressure sensor can keep a $10 million turbine offline for a week while air freight charges eat your maintenance budget alive.</p><h2>Part Numbering Systems: GE, Siemens, and Rolls-Royce</h2><p>Each OEM has its own part numbering logic. Understanding the structure saves hours of fruitless searching.</p><h3>GE Part Numbers</h3><p>GE typically uses a 7- to 9-digit numeric code (e.g., 1234A5678G001). The first four digits often indicate the engine model or system. The letter codes denote revision levels — and this is where mistakes happen. A 1234A5678G001 is <em>not</em> interchangeable with a 1234A5678G002 unless the engineering change order explicitly states backward compatibility. Always check the GE Service Bulletin or the OEM parts manual before substituting revisions.</p><h3>Siemens Part Numbers</h3><p>Siemens (now often branded as Siemens Energy) uses alphanumeric codes like X.Y1234.567. The structure typically encodes the plant section, subsystem, and component type. Siemens has been consolidating its product range since the SGT-800 and SGT-750 programs, so older part numbers may have been superseded. If you're working with a legacy Siemens turbine, expect to do some cross-referencing.</p><h3>Rolls-Royce Part Numbers</h3><p>Rolls-Royce industrial gas turbine parts follow a pattern similar to their aero engine heritage — think codes like RR30001 through RR39999 for the RB211 range. Many RR industrial parts share lineage with aero derivatives, which means there's often a larger aftermarket supply base than you'd expect for an industrial turbine.</p><h2>NSN Cross-Referencing for Government and Defense Contracts</h2><p>If you're supplying turbine parts under government or defense contracts, you're probably dealing with NATO Stock Numbers (NSNs). The <a href=\"/blog/understanding-nsn-numbers-aerospace-parts\">NSN system</a> adds another layer of complexity because an NSN can reference multiple manufacturer part numbers — and the reverse is also true.</p><p>When cross-referencing NSNs for turbine parts, verify the NIIN (National Item Identification Number) against the technical data package. I've seen a single NSN map to a GE part number, a Honeywell equivalent, and a PMA substitute, all with different form-fit-function characteristics. If your contract requires MIL-SPEC compliance, the NSN alone isn't sufficient — you need the technical data to confirm the part meets the specified standard.</p><p>Our company maintains <a href=\"/\">CAGE code 8ATR9</a> and we cross-reference NSNs daily. If you're dealing with a government RFQ, having a supplier with an active CAGE code and AS9120 certification simplifies the compliance process enormously.</p><h2>New vs. Refurbished vs. Serviceable: Which Condition Should You Buy?</h2><p>The perennial question in turbine parts procurement: what condition should I buy? The answer depends on your application, regulatory environment, and risk tolerance.</p><h3>New Parts</h3><p>Factory-new parts from the OEM or an authorized distributor. You get full warranty, complete traceability, and zero prior operating life. The downside? Lead times can stretch 20–40 weeks for hot section castings, and the price premium is significant. New GE Frame 7FA first-stage buckets, for example, can run $80,000–$120,000 per set depending on the configuration.</p><h3>Refurbished Parts</h3><p>A refurbished part has been returned to a serviceable condition through an approved repair process. For hot section components, this typically involves stripping the old coating, performing NDI (FPI, eddy current, X-ray), welding or heat treating as needed, and reapplying the OEM-specified coating. A good refurbishment extends the life cycle at 40–60% of the new price. But the quality depends entirely on the repair shop's capability. Only use shops with OEM licensing or NADCAP accreditation.</p><h3>Serviceable (Used) Parts</h3><p>These are parts removed from a serviceable engine with remaining life. They're the cheapest option but carry the highest risk. Unless you have a borescope inspection report and full service history, you're buying a gamble. For non-critical applications or temporary cover while waiting for new parts, serviceable can make sense. For hot section or rotating components, think carefully.</p><h2>Supplier Qualification: What to Look For</h2><p>Not all turbine parts suppliers are created equal. Here's what we check before adding a supplier to our network:</p><ul><li><strong>Certifications:</strong> AS9120 and ISO 9001 are the minimum. For aerospace-derived parts, look for AS9100D.</li><li><strong>CAGE Code:</strong> An active CAGE code means the supplier is registered in the government procurement system. It's a baseline requirement for defense contracts.</li><li><strong>Traceability:</strong> Can they provide a complete chain of custody from the OEM or approved repair shop to your receiving dock? If not, walk away.</li><li><strong>Inspection Capability:</strong> Do they have in-house NDT? A supplier who sends everything out for inspection adds lead time and cost.</li><li><strong>Inventory Depth:</strong> A supplier with 5 million+ parts in stock is more likely to have the oddball part you need than one who brokers everything on demand.</li><li><strong>References:</strong> Ask for customer references in your industry. A supplier who works mainly with power utilities may not understand the urgency of an offshore oil and gas application.</li></ul><p>We publish our full qualifications on our <a href=\"/about\">About page</a> if you want to see what a properly certified turbine parts supplier looks like.</p><h2>The RFQ Process: Getting Better Quotes Faster</h2><p>The quality of the quotes you receive is directly proportional to the quality of the RFQ you send. Here's how to write an RFQ that gets you accurate pricing on the first pass:</p><ol><li><strong>Always include the OEM part number and revision.</strong> A part description like \"GE turbine blade\" will get you five different quotes for five different parts. Include the exact 7-to-9 digit GE part number or equivalent Siemens/Rolls-Royce code.</li><li><strong>Specify the exact condition.</strong> New, OEM surplus, refurbished with coating certification, or serviceable with remaining life? Be explicit.</li><li><strong>State your certification requirements.</strong> Do you need a Certificate of Conformance? OEM documentation? FAA Form 8130? EASA Form 1? Put it in writing.</li><li><strong>Give a realistic delivery window.</strong> If you need parts in two weeks, say so. But also ask for the best price at standard lead time — you might be surprised at the savings.</li><li><strong>Include shipping terms and incoterms.</strong> FOB Miami is very different from DDP Singapore. Your incoterms choice affects the pricing directly.</li></ol><p>You can use our <a href=\"/rfq\">RFQ form</a> to send us your parts requirements — we typically respond within 24 hours with pricing and availability.</p><h2>Inspection Standards: What You Need to Know</h2><p>Gas turbine parts inspection follows a hierarchy of standards. Here's the short version:</p><ul><li><strong>OEM Specifications:</strong> The most stringent. Every dimension, coating thickness, and material property is defined by the OEM's engineering standard.</li><li><strong>Military Standards (MIL-SPEC):</strong> Often referenced for defense applications. MIL-I-45208 and MIL-Q-9858 are common quality system requirements.</li><li><strong>Industry Standards:</strong> ASTM, SAE, and API standards govern specific inspection methods like ultrasonic testing (ASTM E2375), fluorescent penetrant inspection (ASTM E1417), and eddy current testing (ASTM E309).</li><li><strong>Repair Station Manuals:</strong> FAA/EASA repair stations operate under their own approved manuals. Always verify that the repair station's scope includes your specific part.</li></ul><p>When you receive turbine parts, the first thing to check isn't the part itself — it's the paperwork. Review the Certificate of Conformance (CoC), NDT reports, coating certifications, and traceability documentation before you even open the crate. If the paperwork doesn't match the purchase order, stop everything and call the supplier.</p><h2>Common Mistakes in Turbine Parts Procurement</h2><p>After two decades in this business, I've seen the same mistakes over and over. Here's what to avoid:</p><ul><li><strong>Assuming interchangeability by part number alone.</strong> A revision letter change can mean a different material, different coating, or different dimensional tolerance. Verify with the OEM manual before accepting a substitute.</li><li><strong>Ignoring shelf life.</strong> Elastomeric seals, gaskets, and certain coatings have finite shelf lives. A \"new\" seal that sat in a warehouse for eight years is not the same as a fresh one.</li><li><strong>Cheapest bidder syndrome.</strong> The lowest price on turbine parts usually comes from the supplier who skipped inspection, skipped coating certification, or bought from an unverified source. Cheap parts are expensive in the long run.</li><li><strong>Not planning for critical spares.</strong> Every turbine operator knows which parts fail most often. The smart ones keep those parts in stock. The others learn the hard way during a forced outage.</li><li><strong>Forgetting about obsolescence.</strong> OEMs discontinue parts. When they do, you either pay a premium for the last remaining stock or you find an approved alternate source. Monitor OEM obsolescence notices religiously.</li></ul><h2>Final Thoughts: Building a Smarter Spares Strategy</h2><p>The companies that keep their turbines running reliably share one thing: they treat parts procurement as a strategic function, not a transactional one. They build relationships with qualified suppliers, maintain visibility into their critical spares inventory, and invest in quality inspection because they know that a $100,000 part that fails prematurely costs $1 million in lost production.</p><p>At AeroTurbineSpare, we've built our business around this philosophy. With <a href=\"/\">5 million+ parts</a> across GE, Siemens, Rolls-Royce, and Solar Turbines platforms, AS9120 and ISO 9001 certification, and a team that actually understands turbine hardware, we help operators and procurement teams source the right parts — on time, on spec, and on budget.</p><p>Ready to get started? <a href=\"/rfq\">Submit your RFQ</a> and we'll respond within 24 hours. Or browse our <a href=\"/blog\">blog</a> for more in-depth guides on specific turbine platforms and procurement strategies.</p>",
+    "coverImage": "https://images.unsplash.com/photo-1581092160607-ee22621dd758",
+    "status": "Published",
+    "publishedAt": "2026-07-19T06:00:00Z",
+    "author": {
+      "fullName": "Mike Torres"
+    },
+    "categories": [
+      {
+        "name": "Engines"
+      },
+      {
+        "name": "Maintenance"
+      }
+    ],
+    "tags": [
+      {
+        "name": "gas turbine parts"
+      },
+      {
+        "name": "sourcing"
+      },
+      {
+        "name": "procurement"
+      },
+      {
+        "name": "MRO"
+      }
+    ],
+    "metaTitle": "Gas Turbine Spare Parts: Ultimate Sourcing Guide | GE, Siemens, RR",
+    "metaDesc": "Expert guide to sourcing gas turbine spare parts for GE, Siemens & Rolls-Royce. NSN cross-referencing, inspection standards, RFQ tips, and supplier qualification checklist.",
+    "seoScore": 94,
+    "readingTime": 18,
+    "viewCount": 0
+  },
+  {
+    "id": "post-1",
+    "title": "Understanding Aircraft Engine Components",
+    "slug": "understanding-aircraft-engine-components",
+    "excerpt": "A comprehensive guide to aircraft engine parts and their maintenance requirements.",
+    "content": "<p>Aircraft engines are complex assemblies of thousands of precision components working in harmony. Understanding each component's role is essential for proper maintenance and safe operation.</p><h2>Types of Aircraft Engines</h2><p>Turbofan, turbojet, and turboprop engines each have unique components and maintenance schedules. Turbofan engines are the most common on commercial aircraft due to their efficiency and noise characteristics.</p><h2>Key Engine Components</h2><ul><li><strong>Fan Blades:</strong> Large titanium or composite blades that generate primary thrust</li><li><strong>Compressor Discs:</strong> Multi-stage assemblies that compress incoming air</li><li><strong>Combustor Liners:</strong> Thermal barrier coated sections that withstand extreme temperatures</li><li><strong>Turbine Vanes:</strong> Directionally solidified nickel alloys for high-temperature sections</li><li><strong>Exhaust Nozzles:</strong> Convergent-divergent designs for optimal thrust</li></ul><h2>Maintenance Best Practices</h2><p>Regular borescope inspections, thermal barrier coating assessments, and blade tip clearance measurements are critical for engine health monitoring. Always follow OEM maintenance manuals and airworthiness directives.</p>",
+    "coverImage": "https://images.unsplash.com/photo-1540962351504-03099e0a754b",
+    "status": "Published",
+    "publishedAt": "2026-06-15T10:00:00Z",
+    "author": {
+      "fullName": "John Smith"
+    },
+    "categories": [
+      {
+        "name": "Engines"
+      },
+      {
+        "name": "Maintenance"
+      }
+    ],
+    "tags": [
+      {
+        "name": "turbofan"
+      },
+      {
+        "name": "components"
+      }
+    ],
+    "metaTitle": "Aircraft Engine Components Guide",
+    "metaDesc": "Learn about aircraft engine parts, maintenance, and types of aviation engines.",
+    "seoScore": 85,
+    "readingTime": 12,
+    "viewCount": 1247
+  },
+  {
+    "id": "post-2",
+    "title": "Avionics Modernization Trends in 2026",
+    "slug": "avionics-modernization-trends-2026",
+    "excerpt": "Explore the latest advancements in cockpit electronics, navigation systems, and communication technologies.",
+    "content": "<p>The avionics landscape is evolving rapidly with advancements in digital processing, satellite communication, and synthetic vision systems.</p><h2>Next-Generation Cockpit Displays</h2><p>Large-format touchscreen displays are replacing traditional analog gauges, offering pilots enhanced situational awareness and reduced workload. These systems integrate weather radar, terrain mapping, and traffic collision avoidance.</p><h2>ADS-B and Surveillance</h2><p>Automatic Dependent Surveillance-Broadcast (ADS-B) has become mandatory in most airspace. Modern transponders offer improved accuracy and reduced latency.</p><ul><li>Synthetic Vision Systems (SVS) for enhanced terrain awareness</li><li>Integrated Flight Management Systems (FMS) with GPS/INS fusion</li><li>Satellite-based datalink for oceanic communications</li><li>Electronic Flight Bags (EFB) replacing paper charts</li></ul><h2>Cybersecurity in Avionics</h2><p>With increased connectivity, cybersecurity has become a critical concern. ARINC 811 and DO-326A standards guide secure design practices for airborne networks.</p>",
+    "coverImage": "https://images.unsplash.com/photo-1559060017-445fbae2f1c0",
+    "status": "Published",
+    "publishedAt": "2026-06-10T08:30:00Z",
+    "author": {
+      "fullName": "Sarah Chen"
+    },
+    "categories": [
+      {
+        "name": "Avionics"
+      }
+    ],
+    "tags": [
+      {
+        "name": "safety"
+      },
+      {
+        "name": "components"
+      }
+    ],
+    "metaTitle": "Avionics Modernization Trends 2026",
+    "metaDesc": "Latest cockpit electronics, navigation systems and avionics trends in modern aviation.",
+    "seoScore": 78,
+    "readingTime": 8,
+    "viewCount": 892
+  },
+  {
+    "id": "post-3",
+    "title": "Turbofan vs Turboprop: Choosing the Right Engine",
+    "slug": "turbofan-vs-turboprop-engine-guide",
+    "excerpt": "A detailed comparison of turbofan and turboprop engines for different aircraft applications.",
+    "content": "<p>Selecting the right engine architecture is one of the most critical decisions in aircraft design and operation.</p><h2>Turbofan Engines</h2><p>High-bypass turbofans excel at high-subsonic speeds and are the standard for commercial airliners. They offer superior fuel efficiency at cruise altitudes above 35,000 feet and lower noise profiles.</p><h2>Turboprop Engines</h2><p>Turboprops provide better short-field performance and are more efficient at lower speeds and altitudes. They are ideal for regional routes and cargo operations.</p><ul><li>Turbofan: Higher cruise speed (Mach 0.78-0.85), better for long-haul</li><li>Turboprop: Better fuel economy below 25,000 feet, shorter takeoff distance</li><li>Turbofan: Lower vibration and cabin noise</li><li>Turboprop: Lower acquisition and maintenance cost for regional operations</li></ul><h2>Maintenance Considerations</h2><p>Both engine types require rigorous inspection schedules. Turbofans have more complex hot-section components, while turboprops require frequent propeller and gearbox inspections.</p>",
+    "coverImage": "https://images.unsplash.com/photo-1608236415057-3b1134f3b362",
+    "status": "Published",
+    "publishedAt": "2026-06-05T14:00:00Z",
+    "author": {
+      "fullName": "John Smith"
+    },
+    "categories": [
+      {
+        "name": "Engines"
+      },
+      {
+        "name": "Maintenance"
+      }
+    ],
+    "tags": [
+      {
+        "name": "turbofan"
+      }
+    ],
+    "metaTitle": "Turbofan vs Turboprop Comparison",
+    "metaDesc": "Compare turbofan and turboprop engines for performance, efficiency, and maintenance requirements.",
+    "seoScore": 82,
+    "readingTime": 10,
+    "viewCount": 1563
+  },
+  {
+    "id": "post-4",
+    "title": "Essential Aircraft Maintenance Tips for Operators",
+    "slug": "essential-aircraft-maintenance-tips",
+    "excerpt": "Practical maintenance tips to improve aircraft reliability and reduce downtime.",
+    "content": "<p>Proper maintenance is the cornerstone of aviation safety and operational efficiency. Following these best practices can significantly reduce unscheduled downtime.</p><h2>Preventive Maintenance Programs</h2><p>Implementing a strict preventive maintenance program reduces unexpected failures. Track component life limits, schedule regular inspections, and maintain detailed records.</p><h2>Common Maintenance Challenges</h2><ul><li>Corrosion detection and treatment in airframe structures</li><li>Borescope inspections for engine hot sections</li><li>Hydraulic system fluid contamination monitoring</li><li>Landing gear component wear assessment</li><li>Avionics cooling system maintenance</li></ul><h2>Parts Management</h2><p>Maintain an optimized inventory of critical spares. Use NSN-based tracking for government contracts and maintain proper documentation for all parts. Always verify traceability and airworthiness certifications.</p>",
+    "coverImage": "https://images.unsplash.com/photo-1588279102921-0b4b8ffc3a1d",
+    "status": "Published",
+    "publishedAt": "2026-05-28T09:00:00Z",
+    "author": {
+      "fullName": "Mike Torres"
+    },
+    "categories": [
+      {
+        "name": "Maintenance"
+      }
+    ],
+    "tags": [
+      {
+        "name": "safety"
+      },
+      {
+        "name": "components"
+      }
+    ],
+    "metaTitle": "Aircraft Maintenance Tips and Best Practices",
+    "metaDesc": "Essential maintenance tips for aircraft operators to improve reliability and reduce downtime.",
+    "seoScore": 90,
+    "readingTime": 15,
+    "viewCount": 2105
+  },
+  {
+    "id": "post-5",
+    "title": "Understanding NSN Numbers in Aerospace Parts",
+    "slug": "understanding-nsn-numbers-aerospace-parts",
+    "excerpt": "A complete guide to NATO Stock Numbers and how they simplify aerospace parts procurement.",
+    "content": "<p>The NATO Stock Number (NSN) system is a standardized classification used by NATO member countries to identify and track supply items.</p><h2>NSN Structure</h2><p>An NSN consists of 13 digits: a 4-digit Federal Supply Class (FSC) followed by a 9-digit National Item Identification Number (NIIN).</p><ul><li>First 4 digits: Federal Supply Class (FSC) — categorizes the item type</li><li>Next 2 digits: NATO country code of the originating nation</li><li>Last 7 digits: Unique item identification number</li></ul><h2>Benefits of NSN Tracking</h2><p>Using NSNs speeds up procurement, ensures part interoperability across allied forces, and reduces inventory management overhead. Most military and government contracts require NSN identification for all supplied parts.</p>",
+    "coverImage": "https://images.unsplash.com/photo-1581092160607-ee22621dd758",
+    "status": "Published",
+    "publishedAt": "2026-05-20T11:00:00Z",
+    "author": {
+      "fullName": "Sarah Chen"
+    },
+    "categories": [
+      {
+        "name": "Avionics"
+      },
+      {
+        "name": "Maintenance"
+      }
+    ],
+    "tags": [
+      {
+        "name": "components"
+      }
+    ],
+    "metaTitle": "NSN Numbers in Aerospace Parts Guide",
+    "metaDesc": "Complete guide to NATO Stock Numbers and how they simplify aerospace parts procurement.",
+    "seoScore": 75,
+    "readingTime": 7,
+    "viewCount": 678
+  },
+  {
+    "id": "post-6",
+    "title": "Composite Materials in Modern Aircraft Structures",
+    "slug": "composite-materials-modern-aircraft-structures",
+    "excerpt": "How carbon fiber and advanced composites are revolutionizing aircraft design and maintenance.",
+    "content": "<p>Advanced composite materials have transformed aircraft manufacturing, offering significant weight savings and improved fatigue resistance compared to traditional aluminum structures.</p><h2>Types of Aerospace Composites</h2><ul><li><strong>Carbon Fiber Reinforced Polymer (CFRP):</strong> Used in primary structures like wings and fuselage sections</li><li><strong>Glass Fiber Reinforced Polymer (GFRP):</strong> Common in fairings and secondary structures</li><li><strong>Aramid Fiber (Kevlar):</strong> Used in impact-resistant areas and engine nacelles</li><li><strong>Ceramic Matrix Composites (CMC):</strong> Emerging in high-temperature turbine applications</li></ul><h2>Maintenance Considerations</h2><p>Composite repairs require specialized training, controlled environments, and specific materials. Ultrasonic inspection and thermography are common NDT methods for detecting delamination and impact damage.</p>",
+    "coverImage": "https://images.unsplash.com/photo-1581092335871-4c1d2f3b2d5f",
+    "status": "Published",
+    "publishedAt": "2026-05-15T13:00:00Z",
+    "author": {
+      "fullName": "John Smith"
+    },
+    "categories": [
+      {
+        "name": "Maintenance"
+      }
+    ],
+    "tags": [
+      {
+        "name": "components"
+      },
+      {
+        "name": "safety"
+      }
+    ],
+    "metaTitle": "Composite Materials in Aircraft Structures",
+    "metaDesc": "How carbon fiber and advanced composites are revolutionizing aircraft design and maintenance procedures.",
+    "seoScore": 80,
+    "readingTime": 11,
+    "viewCount": 934
+  },
+  {
+    "id": "post-7",
+    "title": "CAGE Codes Explained for Aerospace Suppliers",
+    "slug": "cage-codes-explained-aerospace-suppliers",
+    "excerpt": "What CAGE codes are, how to obtain them, and why they matter for aerospace parts trading.",
+    "content": "<p>Commercial and Government Entity (CAGE) codes are five-character identifiers assigned to suppliers, manufacturers, and distributors by the Defense Logistics Agency (DLA).</p><h2>Why CAGE Codes Matter</h2><p>Any company doing business with the US Department of Defense or NATO allies must have a valid CAGE code. It is required for contracts, invoicing, and parts traceability.</p><h2>How to Obtain a CAGE Code</h2><ul><li>Register in the System for Award Management (SAM.gov)</li><li>Complete the entity registration with DUNS number</li><li>Receive your CAGE code within 1-2 business days after validation</li><li>Maintain annual renewals to keep your code active</li></ul><p>For international suppliers, the NCAGE (NATO CAGE) system provides equivalent identification codes for non-US entities.</p>",
+    "coverImage": "https://images.unsplash.com/photo-1504384308090-c894fdcc538d",
+    "status": "Published",
+    "publishedAt": "2026-05-10T10:00:00Z",
+    "author": {
+      "fullName": "Mike Torres"
+    },
+    "categories": [
+      {
+        "name": "Avionics"
+      }
+    ],
+    "tags": [
+      {
+        "name": "components"
+      }
+    ],
+    "metaTitle": "CAGE Codes for Aerospace Suppliers Guide",
+    "metaDesc": "What CAGE codes are, how to obtain them, and why they are essential for aerospace parts trading.",
+    "seoScore": 72,
+    "readingTime": 6,
+    "viewCount": 543
+  },
+  {
+    "id": "post-8",
+    "title": "Gas Turbine Engine Hot Section Inspection Guide",
+    "slug": "gas-turbine-engine-hot-section-inspection",
+    "excerpt": "Detailed procedures for inspecting combustors, turbine blades, and nozzles in gas turbine engines.",
+    "content": "<p>The hot section of a gas turbine engine operates under extreme temperatures and pressures, making it the most critical area for inspection and maintenance.</p><h2>Inspection Procedures</h2><ul><li><strong>Combustor Liner Inspection:</strong> Check for thermal barrier coating spallation, cracking, and distortion</li><li><strong>Turbine Blade Inspection:</strong> Examine for creep, oxidation, foreign object damage, and tip rubbing</li><li><strong>Nozzle Guide Vane Inspection:</strong> Verify cooling hole integrity and trailing edge condition</li><li><strong>Seal and Damper Inspection:</strong> Assess wear on inter-stage seals and vibration dampers</li></ul><h2>NDT Methods</h2><p>Fluorescent penetrant inspection (FPI), eddy current testing, and computed radiography are the primary NDT methods used for hot section components. Borescope inspection provides visual access without engine disassembly.</p><h2>Life Limits and Retirement</h2><p>Each hot section component has a certified life limit expressed in cycles or hours. Adherence to these limits is mandatory under FAA and EASA regulations.</p>",
+    "coverImage": "https://images.unsplash.com/photo-1581092160607-ee22621dd758",
+    "status": "Published",
+    "publishedAt": "2026-05-05T15:00:00Z",
+    "author": {
+      "fullName": "John Smith"
+    },
+    "categories": [
+      {
+        "name": "Engines"
+      },
+      {
+        "name": "Maintenance"
+      }
+    ],
+    "tags": [
+      {
+        "name": "turbofan"
+      },
+      {
+        "name": "safety"
+      }
+    ],
+    "metaTitle": "Gas Turbine Hot Section Inspection Guide",
+    "metaDesc": "Detailed procedures for inspecting combustors, turbine blades, and nozzles in gas turbine engines.",
+    "seoScore": 88,
+    "readingTime": 14,
+    "viewCount": 1876
+  },
+  {
+    "id": "post-9",
+    "title": "RFQ Best Practices for Aerospace Parts Procurement",
+    "slug": "rfq-best-practices-aerospace-parts-procurement",
+    "excerpt": "How to write effective RFQs and evaluate supplier responses for aerospace components.",
+    "content": "<p>Request for Quotation (RFQ) processes in aerospace procurement require precision and clarity to ensure the right parts are sourced at the best value.</p><h2>Key RFQ Elements</h2><ul><li>Complete part number and NSN with exact specifications</li><li>Required condition (New, Overhauled, Refurbished, Used)</li><li>Certification and traceability requirements</li><li>Delivery timeline and shipping terms</li><li>Quality assurance and inspection requirements</li></ul><h2>Evaluating Supplier Responses</h2><p>Beyond price, evaluate supplier CAGE code validity, past performance, quality certifications (AS9120, ISO 9001), and warranty terms. Always request Certificate of Conformance (CoC) and traceability documentation.</p><h2>Common Pitfalls</h2><p>Avoid vague specifications, incomplete NSN data, and unrealistic delivery expectations. Build strong relationships with verified suppliers and maintain clear communication throughout the procurement process.</p>",
+    "coverImage": "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40",
+    "status": "Published",
+    "publishedAt": "2026-04-28T09:30:00Z",
+    "author": {
+      "fullName": "Sarah Chen"
+    },
+    "categories": [
+      {
+        "name": "Maintenance"
+      }
+    ],
+    "tags": [
+      {
+        "name": "components"
+      }
+    ],
+    "metaTitle": "RFQ Best Practices Aerospace Procurement",
+    "metaDesc": "How to write effective RFQs and evaluate supplier responses for aerospace components procurement.",
+    "seoScore": 76,
+    "readingTime": 9,
+    "viewCount": 712
+  },
+  {
+    "id": "post-10",
+    "title": "FAA Airworthiness Directives: What Operators Need to Know",
+    "slug": "faa-airworthiness-directives-operator-guide",
+    "excerpt": "Understanding FAA ADs, compliance timelines, and how they impact aircraft maintenance schedules.",
+    "content": "<p>Airworthiness Directives (ADs) are legally enforceable regulations issued by the FAA to correct unsafe conditions in aircraft and aircraft components.</p><h2>Types of Airworthiness Directives</h2><ul><li><strong>Emergency ADs:</strong> Issued immediately when an urgent safety issue is identified</li><li><strong>Proposed ADs:</strong> Published for public comment before final rulemaking</li><li><strong>Final Rule ADs:</strong> Become effective after the comment period closes</li></ul><h2>Compliance Requirements</h2><p>All aircraft operators must comply with applicable ADs. Compliance methods include repetitive inspections, part replacements, design modifications, or operational limitations. Records of compliance must be maintained in the aircraft maintenance log.</p><h2>Tracking AD Compliance</h2><p>Use digital maintenance tracking systems to monitor AD status across your fleet. Subscribe to FAA AD notifications and review Service Bulletins from OEMs to stay ahead of regulatory changes.</p>",
+    "coverImage": "https://images.unsplash.com/photo-1581092795360-fd1ca04f0952",
+    "status": "Published",
+    "publishedAt": "2026-04-20T12:00:00Z",
+    "author": {
+      "fullName": "Mike Torres"
+    },
+    "categories": [
+      {
+        "name": "Engines"
+      },
+      {
+        "name": "Avionics"
+      },
+      {
+        "name": "Maintenance"
+      }
+    ],
+    "tags": [
+      {
+        "name": "safety"
+      },
+      {
+        "name": "components"
+      }
+    ],
+    "metaTitle": "FAA Airworthiness Directives Guide for Operators",
+    "metaDesc": "Understanding FAA ADs, compliance timelines, and how they impact aircraft maintenance schedules.",
+    "seoScore": 84,
+    "readingTime": 13,
+    "viewCount": 2341
+  }
+]

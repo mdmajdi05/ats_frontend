@@ -1,0 +1,71 @@
+
+
+
+[
+  {
+    "id": "ind-pg",
+    "name": "Power Generation",
+    "slug": "power-generation",
+    "icon": "zap",
+    "description": "Gas turbine spare parts and field support for baseload, peaking, and combined-cycle power plants running GE Frame and Siemens SGT units.",
+    "longDescription": "We supply certified gas turbine components for baseload, peaking, and combined-cycle power generation facilities. Our inventory covers hot gas path parts, rotor assemblies, and control system spares across GE Frame, Siemens SGT, and Alstom platform families.",
+    "partCount": 12500,
+    "keyParts": ["Turbine Blades", "Combustion Liners", "Transition Pieces", "Fuel Nozzles", "Control System Cards"],
+    "clients": ["GE Power", "Siemens Energy", "Duke Energy", "Southern Company", "NextEra Energy"]
+  },
+  {
+    "id": "ind-og",
+    "name": "Oil & Gas",
+    "slug": "oil-gas",
+    "icon": "flame",
+    "description": "Turbine support for onshore and offshore operations, including LM2500 and LM6000 aeroderivative platforms used in compression and power applications.",
+    "longDescription": "We support oil and gas operators with turbine components for compression, pumping, and power generation. Our inventory covers aeroderivative platforms including LM2500, LM6000, and industrial frame units used in upstream, midstream, and downstream applications.",
+    "partCount": 9800,
+    "keyParts": ["Compressor Blades", "Fuel Manifolds", "Seal Kits", "Bearing Assemblies", "Control Valves"],
+    "clients": ["ExxonMobil", "Shell", "BP", "Saudi Aramco", "Baker Hughes"]
+  },
+  {
+    "id": "ind-marine",
+    "name": "Marine & Offshore",
+    "slug": "marine-offshore",
+    "icon": "ship",
+    "description": "Parts and technical support for marine gas turbine installations, where downtime isn't an option.",
+    "longDescription": "We supply components for marine gas turbine propulsion and auxiliary power systems. Our inventory supports naval and commercial marine installations including both aeroderivative and industrial frame units operating in offshore environments.",
+    "partCount": 4200,
+    "keyParts": ["Marine Turbine Blades", "Propulsion System Parts", "Heat Exchangers", "Lube Oil Systems", "Control Modules"],
+    "clients": ["General Dynamics", "Huntington Ingalls", "Royal Caribbean", "Carnival Corp", "U.S. Navy"]
+  },
+  {
+    "id": "ind-industrial",
+    "name": "Industrial Manufacturing",
+    "slug": "industrial-manufacturing",
+    "icon": "factory",
+    "description": "Industrial gas turbine services for facilities running captive power and cogeneration units.",
+    "longDescription": "Our team supports industrial manufacturers operating gas turbines for captive power generation and cogeneration. We source components for Frame 5, Frame 6, and SGT-400 through SGT-800 units used in paper, chemical, and refining industries.",
+    "partCount": 5600,
+    "keyParts": ["Compressor Rotors", "Turbine Vanes", "Ignition Systems", "Fuel Gas Skids", "Vibration Probes"],
+    "clients": ["Dow Chemical", "BASF", "ArcelorMittal", "Kraft Heinz", "Exelon"]
+  },
+  {
+    "id": "ind-utilities",
+    "name": "Utilities & Cogeneration",
+    "slug": "utilities-cogeneration",
+    "icon": "zap",
+    "description": "Reliable sourcing for utility-scale operators managing large turbine fleets across multiple sites.",
+    "longDescription": "We serve utility operators managing fleets of gas turbines across multiple power generation sites. Our sourcing covers planned maintenance outages and emergency requirements for 7F, 9F, SGT5-4000F, and GT26 platforms with full quality documentation.",
+    "partCount": 7300,
+    "keyParts": ["Combustion Baskets", "Transition Ducts", "Generator Components", "Excitation Systems", "Control Upgrades"],
+    "clients": ["Tennessee Valley Authority", "PG&E", "EDF", "Enel", "National Grid"]
+  },
+  {
+    "id": "ind-defense-power",
+    "name": "Government & Defense Power",
+    "slug": "government-defense-power",
+    "icon": "shield",
+    "description": "NSN and CAGE-referenced turbine components for defense and government power installations, sourced with full documentation.",
+    "longDescription": "We supply NSN and CAGE-referenced turbine components for defense and government power installations. Every part ships with complete traceability and MIL-SPEC compliance documentation suitable for audit.",
+    "partCount": 3400,
+    "keyParts": ["NSN-Referenced Blades", "MIL-SPEC Seals", "Armored Control Cables", "Shielded Connectors", "Hardened Electronics"],
+    "clients": ["U.S. Department of Defense", "UK Ministry of Defence", "NATO Support Agency", "Raytheon", "Lockheed Martin"]
+  }
+]

@@ -1,0 +1,108 @@
+﻿'use client';
+
+import React, { useState } from 'react';
+import Link from 'next/link';
+import Image from 'next/image';
+import { Bookmark, BookmarkCheck, ArrowRight } from 'lucide-react';
+import type { Product } from '@/types';
+import { useSavedParts } from '@/hooks/useSavedParts';
+import toast from 'react-hot-toast';
+
+interface PartCardProps {
+  product: Product;
+  view?: 'grid' | 'list';
+}
+
+function PartCardComponent({ product, view = 'grid' }: PartCardProps) {
+  const { isSaved, toggle } = useSavedParts();
+  const saved = isSaved(product.id);
+  const [imgError, setImgError] = useState(false);
+
+  const handleSave = async (e: React.MouseEvent) => {
+    e.preventDefault();
+    await toggle(product.id);
+    toast.success(saved ? 'Removed from saved parts' : 'Part saved to your list');
+  };
+
+  if (view === 'list') {
+    return (
+      <div className="bg-white border border-silver rounded-xl p-4 flex items-center gap-4 hover:border-orange/30 hover:shadow-sm transition-all">
+        {product.imageUrl && !imgError && (
+          <div className="w-16 h-16 rounded-lg bg-[#F5F7FA] overflow-hidden flex-shrink-0 relative">
+            <Image
+              src={product.imageUrl}
+              alt={`${product.partNumber} - ${product.shortDescription || 'aerospace turbine part'}`}
+              fill
+              sizes="64px"
+              className="object-cover"
+              unoptimized
+              onError={() => setImgError(true)}
+            />
+          </div>
+        )}
+        <div className="flex-1 min-w-0">
+          <div className="flex flex-wrap items-center gap-2 mb-1">
+            <span className="text-xs font-bold text-navy">{product.partNumber}</span>
+          </div>
+          <p className="text-sm text-text truncate">{product.shortDescription}</p>
+          <p className="text-xs text-text-muted mt-0.5">NSN: <span>{product.nsn}</span> · CAGE: <span>{product.cage}</span> · {product.manufacturer}</p>
+        </div>
+        <div className="flex items-center gap-4 flex-shrink-0">
+          <div className="text-right" />
+          <button onClick={handleSave} className="p-2.5 rounded-lg hover:bg-silver transition-colors text-text-muted hover:text-navy min-h-[44px] min-w-[44px] flex items-center justify-center" aria-label={saved ? 'Unsave' : 'Save'}>
+            {saved ? <BookmarkCheck className="w-4 h-4 text-orange" /> : <Bookmark className="w-4 h-4" />}
+          </button>
+          <Link href={`/products/${product.slug || product.id}`} className="flex items-center gap-1.5 text-sm font-semibold text-orange hover:underline whitespace-nowrap">
+            View <ArrowRight className="w-3.5 h-3.5" />
+          </Link>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="bg-white rounded-xl border border-silver overflow-hidden flex flex-col hover:shadow-md hover:border-orange/30 transition-all duration-200">
+      {product.imageUrl && !imgError && (
+        <div className="relative h-40 bg-[#F5F7FA] overflow-hidden">
+          <Image
+            src={product.imageUrl}
+            alt={product.shortDescription || `${product.partNumber} - aerospace turbine part`}
+            fill
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+            className="object-cover"
+            unoptimized
+            onError={() => setImgError(true)}
+          />
+        </div>
+      )}
+
+      <div className="p-5 flex flex-col flex-1">
+        <div className="flex items-start justify-between mb-3">
+          <button onClick={handleSave} className="p-2 rounded-lg hover:bg-silver transition-colors text-text-muted hover:text-navy -mt-0.5 -mr-0.5 min-h-[44px] min-w-[44px] flex items-center justify-center" aria-label={saved ? 'Unsave part' : 'Save part'}>
+            {saved ? <BookmarkCheck className="w-4 h-4 text-orange" /> : <Bookmark className="w-4 h-4" />}
+          </button>
+        </div>
+
+        <div className="mb-3 flex-1">
+          <div className="text-sm font-bold text-navy mb-1">{product.partNumber}</div>
+          <h3 className="text-sm text-text font-medium leading-snug line-clamp-2">{product.shortDescription}</h3>
+          <p className="text-xs text-text-muted mt-1">{product.manufacturer}</p>
+        </div>
+
+        <div className="flex gap-3 text-[11px] text-text-muted mb-4 bg-bg rounded-lg p-2">
+          <div><span className="text-text-muted/80">NSN</span><br /><span className="text-text font-medium">{product.nsn}</span></div>
+          <div className="border-l border-silver-dark pl-3"><span className="text-text-muted/80">CAGE</span><br /><span className="text-text font-medium">{product.cage}</span></div>
+        </div>
+
+        <div className="flex items-center justify-between gap-2">
+          <div />
+          <Link href={`/products/${product.slug || product.id}`} className="flex items-center gap-1.5 bg-navy text-white text-xs font-semibold px-3.5 py-2 rounded-lg hover:bg-navy-dark transition-colors">
+            View Details <ArrowRight className="w-3.5 h-3.5" />
+          </Link>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export default React.memo(PartCardComponent);
