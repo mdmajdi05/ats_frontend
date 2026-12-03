@@ -40,7 +40,7 @@ function quoteLinks(product: Product) {
   ].join('\n');
   const whatsappNumber = SITE_PHONE_WHATSAPP.replace(/\D/g, '');
   return {
-    email: `mailto:${SITE_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`,
+    email: `https://mail.google.com/mail/?view=cm&fs=1&to=${SITE_EMAIL}?su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`,
     whatsapp: `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
       `Hi AeroTurbineSpare, please quote ${product.manufacturer} ${product.partNumber}.`,
     )}`,
@@ -248,7 +248,7 @@ export default function ProductDetail({ product }: ProductDetailProps) {
               </div>
             </section>
 
-            <section className="min-w-0">
+            <section className="min-w-0 pr-4 md:pr-8 lg:pr-12">
               <p className="text-[11px] font-extrabold uppercase tracking-[1.4px] text-orange">
                 {product.manufacturer} · {categoryName}
               </p>
