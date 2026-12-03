@@ -126,12 +126,25 @@ export default React.memo(function Header() {
     return () => document.removeEventListener('mousedown', handler);
   }, []);
 
+  // Clear any pending timer on unmount
+  useEffect(() => {
+    return () => {
+      if (closeTimer.current) clearTimeout(closeTimer.current);
+    };
+  }, []);
+
   const scheduleClose = useCallback(() => {
     closeTimer.current = setTimeout(() => setOpenMenu(null), 400);
   }, []);
 
   const cancelClose = useCallback(() => {
     if (closeTimer.current) clearTimeout(closeTimer.current);
+  }, []);
+
+  // Close the mega menu immediately (used when any link inside is clicked)
+  const closeMenu = useCallback(() => {
+    if (closeTimer.current) clearTimeout(closeTimer.current);
+    setOpenMenu(null);
   }, []);
 
   const handleSearch = (e: React.FormEvent) => {
@@ -391,7 +404,13 @@ export default React.memo(function Header() {
                     </button>
 
                     {userMenuOpen && (
-                      <div className="absolute right-0 top-full mt-1.5 w-60 bg-white rounded-2xl shadow-2xl border border-[#E8EDF2] py-2 z-50">
+                      <div
+                        className="absolute right-0 top-full mt-1.5 w-60 bg-white rounded-2xl shadow-2xl border border-[#E8EDF2] py-2 z-50"
+                        onClick={(e) => {
+                          // Close the dropdown when any link inside it is clicked
+                          if ((e.target as HTMLElement).closest('a')) setUserMenuOpen(false);
+                        }}
+                      >
                         <div className="px-4 py-3 border-b border-[#E8EDF2]">
                           <div className="text-sm font-semibold text-[#1A1A2E]">{user.fullName}</div>
                           <div className="text-xs text-[#4A4A6A] truncate">{user.email}</div>
@@ -495,6 +514,11 @@ export default React.memo(function Header() {
                         : 'opacity-0 scale-95 pointer-events-none -translate-y-2'
                     )}
                     style={{ width: 'min(900px, calc(100vw - 2rem))' }}
+                    onClick={(e) => {
+                      // Close the panel when any link inside it is clicked
+                      // (section rows on the left are buttons, so they only switch sections)
+                      if ((e.target as HTMLElement).closest('a')) closeMenu();
+                    }}
                   >
                     <div className="flex">
                       {/* LEFT: properties listed row-wise */}
@@ -698,9 +722,9 @@ export default React.memo(function Header() {
                         </div>
                         {section.items.map((item) => (
                           <Link
-                            key={item.href}
+                            key={item.href + item.label}
                             href={item.href}
-                            onClick={() => setMobileOpen(false)}
+                            onClick={() => { setMobileOpen(false); setOpenMobile(null); }}
                             className="flex items-center gap-3 px-3 py-3 rounded-lg hover:bg-white transition-colors group min-h-[44px]"
                           >
                             <div className="w-7 h-7 rounded-lg bg-[#E8EDF2] flex items-center justify-center flex-shrink-0 group-hover:bg-[#4F46E5]/10">
@@ -722,7 +746,7 @@ export default React.memo(function Header() {
                 key={item.href}
                 href={item.href}
                 target="_blank"
-                onClick={() => setMobileOpen(false)}
+                onClick={() => { setMobileOpen(false); setOpenMobile(null); }}
                 className="block px-4 py-3.5 text-sm font-semibold text-[#1A1A2E] hover:bg-[#F5F7FA] rounded-xl border border-[#E8EDF2] transition-colors min-h-[44px] flex items-center"
               >
                 {item.label}
