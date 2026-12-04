@@ -133,7 +133,7 @@ export default function HomePage({ params }: { params: Promise<{ country?: strin
   ]
 
   return (
-    <div className="flex flex-col min-h-screen overflow-x-hidden">
+    <div className="flex flex-col min-h-screen overflow-x-clip">
       <SchemaInjector pageKey="homepage" staticSchemas={homepageSchemas} />
       {testimonials.length > 0 && (
         <ReviewJsonLd
@@ -421,7 +421,7 @@ export default function HomePage({ params }: { params: Promise<{ country?: strin
         </div>
       </section>
       <HowItWorks />
-      <ZigZagDivider />
+      {/* <ZigZagDivider /> */}
       <StatsCounter />
 
       <Suspense fallback={

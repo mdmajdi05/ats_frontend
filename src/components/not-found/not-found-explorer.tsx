@@ -323,6 +323,7 @@ export default function NotFoundExplorer({
                     <a
                       href={quoteHref(product.partNumber)}
                       className="flex-1 rounded-lg bg-navy px-2 py-2 text-center text-[10px] font-bold text-white transition hover:bg-navy-light"
+                      target="_blank"
                     >
                       Request a Quote
                     </a>

@@ -46,6 +46,7 @@ export default function FloatingContactButton() {
           <a
             href="https://mail.google.com/mail/?view=cm&fs=1&to=sales@aeroturbinespare.com&su=Gas%20Turbine%20Parts%20Inquiry&body=Hi%20AeroTurbineSpare%20Team%2C%0A%0AI%20need%20a%20quote%20for%3A%0A%0APart%20Number%3A%0AQuantity%3A%0A%0AThank%20you."
             className="flex items-center gap-3 bg-[#4F46E5] shadow-lg rounded-full pl-4 pr-5 py-3 hover:shadow-xl transition-all group"
+            target="_blank"
           >
             <Mail className="w-5 h-5 text-white" />
             <span className="text-sm font-semibold text-white">Send Email</span>

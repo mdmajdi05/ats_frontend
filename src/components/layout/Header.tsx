@@ -291,10 +291,10 @@ export default React.memo(function Header() {
   type MegaMenuData = typeof CATALOG_MENU | typeof INDUSTRIES_MENU | typeof COMPANY_MENU;
 
   return (
-    <>
+    <div className='sticky top-0 z-50'>
       {/* ── Top bar ──────────────────────────────────────── */}
-      <div className="bg-[#060F1A] text-[#C0C9D5] text-[11px] hidden lg:block">
-        <div className="max-w-7xl mx-auto px-4 flex justify-between items-center h-8">
+      <div className=" bg-[#060F1A] text-[#C0C9D5] text-[11px] hidden lg:block">
+        <div className="max-w-7xl mx-auto px-4 flex justify-between items-center h-8  ">
           <div className="flex items-center gap-2 xl:gap-4">
             <CountrySwitcher />
             <span className="hidden xl:inline">
@@ -327,7 +327,7 @@ export default React.memo(function Header() {
       <header
         ref={headerRef}
         className={cn(
-          'sticky top-0 z-50 bg-white border-b border-[#E8EDF2] transition-shadow duration-200 overflow-visible',
+          'bg-white border-b border-[#E8EDF2] transition-shadow duration-200 overflow-visible',
           scrolled && 'shadow-lg'
         )}
       >
@@ -807,7 +807,7 @@ export default React.memo(function Header() {
           </div>
         </div>
       </header>
-    </>
+    </div>
   );
 });
 

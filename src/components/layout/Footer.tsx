@@ -55,7 +55,7 @@ export default React.memo(function Footer() {
             <div className="text-white/85 text-sm">Our team is available 24/7. Get a quote within hours.</div>
           </div>
           <div className="flex flex-col sm:flex-row gap-2 sm:gap-3 w-full sm:w-auto">
-            <Link href="https://mail.google.com/mail/?view=cm&fs=1&to=sales@aeroturbinespare.com" className="inline-flex items-center justify-center gap-2 bg-navy text-white font-semibold px-5 py-2.5 rounded-lg hover:bg-navy-dark transition-colors text-sm flex-1 sm:flex-none">
+            <Link href="https://mail.google.com/mail/?view=cm&fs=1&to=sales@aeroturbinespare.com" target="_blank" className="inline-flex items-center justify-center gap-2 bg-navy text-white font-semibold px-5 py-2.5 rounded-lg hover:bg-navy-dark transition-colors text-sm flex-1 sm:flex-none">
               Submit Urgent RFQ
             </Link>
           </div>

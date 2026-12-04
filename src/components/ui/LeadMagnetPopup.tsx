@@ -271,6 +271,7 @@ export default function LeadMagnetPopup() {
                 </a>
                 <a
                   href={emailHref}
+                  target="_blank"
                   className="inline-flex items-center gap-1.5 text-[11px] font-bold text-navy hover:text-orange"
                 >
                   <Mail className="h-3.5 w-3.5" /> Email the sourcing desk

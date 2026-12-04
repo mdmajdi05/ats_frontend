@@ -28,14 +28,27 @@ const INDUSTRY_IMAGES = [
   '/images/part-cockpit.jpg',
 ];
 
+// 7 cards tile a 12-col grid perfectly:
+// row 1-2: [ 6 (tall) | 3 | 3 ]   row 2: [ 6 (tall) | 6 ]   row 3: [ 4 | 4 | 4 ]
 const GRID_SPANS = [
-  'lg:col-span-5 lg:row-span-2 h-full',
-  'lg:col-span-4 h-full',
-  'lg:col-span-3 h-full',
-  'lg:col-span-3 h-full',
-  'lg:col-span-4 h-full',
-  'lg:col-span-3 h-full',
-  'lg:col-span-4 h-full',
+  'sm:col-span-2 lg:col-span-6 lg:row-span-2',
+  'lg:col-span-3',
+  'lg:col-span-3',
+  'sm:col-span-2 lg:col-span-6',
+  'lg:col-span-4',
+  'lg:col-span-4',
+  'sm:col-span-2 lg:col-span-4',
+];
+
+// Tinted overlay per card
+const ACCENTS = [
+  'from-blue-600/50 via-indigo-900/30',
+  'from-cyan-500/45 via-sky-900/30',
+  'from-indigo-600/50 via-violet-900/30',
+  'from-sky-500/45 via-blue-900/30',
+  'from-teal-500/45 via-cyan-900/30',
+  'from-blue-500/50 via-slate-900/30',
+  'from-violet-500/45 via-indigo-900/30',
 ];
 
 export default function IndustriesGrid() {
@@ -52,7 +65,7 @@ export default function IndustriesGrid() {
 
   return (
     <section
-      className="relative py-20 sm:py-28 overflow-hidden antialiased
+      className="relative py-16 sm:py-24 overflow-hidden antialiased
                  bg-[#f4f8fc] dark:bg-[#0B1220]
                  text-slate-800 dark:text-slate-200
                  [--grid:#e2ecf5] dark:[--grid:#1E293B]"
@@ -61,13 +74,13 @@ export default function IndustriesGrid() {
       <div className="absolute top-[-10%] right-[-5%] w-[600px] h-[600px] bg-[radial-gradient(circle_at_center,_rgba(6,182,212,0.15)_0%,_transparent_65%)] dark:bg-[radial-gradient(circle_at_center,_rgba(6,182,212,0.18)_0%,_transparent_65%)] blur-[100px] pointer-events-none" />
       <div className="absolute bottom-[-10%] left-[-5%] w-[600px] h-[600px] bg-[radial-gradient(circle_at_center,_rgba(37,99,235,0.1)_0%,_transparent_65%)] dark:bg-[radial-gradient(circle_at_center,_rgba(99,102,241,0.2)_0%,_transparent_65%)] blur-[100px] pointer-events-none" />
 
-      {/* Grid pattern (color comes from the --grid variable above) */}
+      {/* Grid pattern */}
       <div className="absolute inset-0 bg-[linear-gradient(to_right,var(--grid)_1px,transparent_1px),linear-gradient(to_bottom,var(--grid)_1px,transparent_1px)] bg-[size:50px_50px] pointer-events-none [mask-image:radial-gradient(ellipse_at_center,black_80%,transparent_100%)]" />
 
       <div className="relative max-w-7xl mx-auto px-6 z-10">
 
         {/* ================= HEADER ================= */}
-        <div className="max-w-3xl mb-14 relative">
+        <div className="max-w-3xl mb-12 relative">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-blue-600/10 dark:bg-blue-400/10 border border-blue-500/20 dark:border-blue-400/30 text-blue-600 dark:text-blue-300 text-[11px] font-black uppercase tracking-wider mb-4 shadow-xs">
             <Target className="w-3.5 h-3.5" /> Sectors & Global Scope
           </div>
@@ -83,77 +96,101 @@ export default function IndustriesGrid() {
         </div>
 
         {/* ================= BENTO GRID ================= */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-6 auto-rows-[240px]">
+        {/* Row heights are in rem so they scale with the root font-size (87.5% / 81.25% / 75%) */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-4 auto-rows-[17rem] lg:auto-rows-[16.5rem]">
           {industries.slice(0, 7).map((ind, idx) => {
             const Icon = (ind.icon && INDUSTRY_ICONS[ind.icon]) || Package;
             const bgImage = INDUSTRY_IMAGES[idx % INDUSTRY_IMAGES.length];
-            const currentSpan = GRID_SPANS[idx % GRID_SPANS.length];
+            const span = GRID_SPANS[idx % GRID_SPANS.length];
+            const accent = ACCENTS[idx % ACCENTS.length];
+            const isFeatured = idx === 0;
+            const isWide = idx === 3;
+            const big = isFeatured || isWide;
 
             return (
               <Link
                 key={ind.slug}
                 href={`/industries/${ind.slug}`}
                 className={cn(
-                  'group relative flex flex-col justify-between p-6 rounded-3xl overflow-hidden border transition-all duration-500 ease-out hover:-translate-y-2',
-                  'bg-white dark:bg-slate-900',
-                  'border-slate-200 dark:border-slate-700/80',
-                  'hover:border-blue-500 dark:hover:border-cyan-400/70',
-                  'shadow-[0_4px_20px_rgba(163,191,222,0.2)] dark:shadow-[0_4px_20px_rgba(0,0,0,0.45)]',
-                  'hover:shadow-[0_20px_40px_rgba(37,99,235,0.18)] dark:hover:shadow-[0_20px_40px_rgba(6,182,212,0.18)]',
-                  currentSpan
+                  'group relative isolate flex flex-col justify-between p-4 rounded-3xl overflow-hidden',
+                  'bg-slate-900 ring-1 ring-inset ring-white/10',
+                  'transition-all duration-500 ease-out hover:-translate-y-1.5',
+                  'shadow-[0_10px_30px_-10px_rgba(15,23,42,0.35)]',
+                  'hover:shadow-[0_30px_60px_-15px_rgba(37,99,235,0.45)] dark:hover:shadow-[0_30px_60px_-15px_rgba(6,182,212,0.35)]',
+                  span
                 )}
               >
-                {/* Image layer (dark overlay keeps text readable in both themes) */}
-                <div className="absolute inset-0 z-0 transition-transform duration-700 ease-out group-hover:scale-105">
+                {/* ── Image layer ── */}
+                <div className="absolute inset-0 -z-10">
                   <img
                     src={bgImage}
                     alt={ind.name}
-                    width={640}
-                    height={400}
-                    className="w-full h-full object-cover opacity-90 dark:opacity-80 group-hover:opacity-100 transition-opacity duration-500"
+                    width={960}
+                    height={640}
                     loading="lazy"
+                    className="w-full h-full object-cover scale-100 saturate-[1.05] transition-transform duration-[1200ms] ease-out group-hover:scale-110 group-hover:saturate-[1.25] will-change-transform"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-900/40 to-black/10 dark:via-slate-950/55 dark:to-black/25 transition-opacity duration-500 group-hover:opacity-95" />
+                  {/* Dark readability gradient */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/50 to-slate-950/10" />
+                  {/* Brand colour wash */}
+                  <div className={cn(
+                    'absolute inset-0 bg-gradient-to-br to-transparent mix-blend-soft-light opacity-70 group-hover:opacity-100 transition-opacity duration-500',
+                    accent
+                  )} />
+                  {/* Vignette */}
+                  <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_55%,rgba(2,6,23,0.55)_100%)]" />
+                  {/* Light sweep on hover */}
+                  <div className="absolute inset-y-0 -left-1/2 w-1/3 -skew-x-12 bg-gradient-to-r from-transparent via-white/20 to-transparent translate-x-[-120%] group-hover:translate-x-[520%] transition-transform duration-[1100ms] ease-out" />
                 </div>
 
-                {/* Top row */}
-                <div className="relative z-10 flex items-center justify-between gap-4">
-                  <div
-                    className="w-11 h-11 rounded-xl flex items-center justify-center border shadow-sm transition-all duration-300
-                               bg-white/95 border-slate-200
-                               dark:bg-slate-900/90 dark:border-slate-600
-                               group-hover:bg-blue-600 dark:group-hover:bg-blue-500
-                               group-hover:border-transparent dark:group-hover:border-transparent
-                               group-hover:shadow-[0_0_15px_rgba(37,99,235,0.4)]"
-                  >
-                    <Icon className="w-5 h-5 text-blue-600 dark:text-blue-300 group-hover:text-white dark:group-hover:text-white transition-colors duration-200" />
+                {/* ── Top row ── */}
+                <div className="flex items-start justify-between gap-3">
+                  <div className="flex items-center gap-2">
+                    <div className="w-10 h-10 rounded-xl flex items-center justify-center bg-white/15 backdrop-blur-md ring-1 ring-inset ring-white/30 transition-all duration-300 group-hover:bg-white group-hover:scale-105">
+                      <Icon className="w-5 h-5 text-white group-hover:text-blue-600 transition-colors duration-300" />
+                    </div>
+                    <span className="font-mono text-[10px] font-bold tracking-[0.2em] text-white/60">
+                      {String(idx + 1).padStart(2, '0')}
+                    </span>
                   </div>
 
                   {ind.partCount != null && (
-                    <span className="px-2.5 py-1 rounded-lg bg-cyan-400 text-slate-950 font-mono text-xs font-black tracking-wide shadow-sm group-hover:bg-white group-hover:text-blue-600 transition-all duration-300">
-                      {ind.partCount.toLocaleString()} Pts
+                    <span className="px-2.5 py-1 rounded-full bg-black/35 backdrop-blur-md ring-1 ring-inset ring-white/20 text-white font-mono text-[10px] font-bold tracking-wide whitespace-nowrap">
+                      <span className="inline-block w-1.5 h-1.5 mr-1.5 rounded-full bg-cyan-400 animate-pulse" />
+                      {ind.partCount.toLocaleString()} parts
                     </span>
                   )}
                 </div>
 
-                {/* Bottom text block */}
-                <div className="relative z-10 space-y-1">
-                  <div className="flex items-center justify-between gap-2">
+                {/* ── Bottom glass panel ── */}
+                <div className="rounded-xl p-3 bg-white/10 backdrop-blur-xl ring-1 ring-inset ring-white/20 transition-all duration-500 group-hover:bg-white/[0.16] group-hover:ring-white/40">
+                  <div className="flex items-center justify-between gap-3">
                     <h3 className={cn(
-                      'font-black tracking-wide text-white group-hover:text-cyan-300 transition-colors duration-200',
-                      idx % 7 === 0 ? 'text-xl sm:text-2xl' : 'text-base'
+                      'font-black tracking-tight text-white leading-tight',
+                      big ? 'text-[1.35rem] lg:text-[1.75rem]' : 'text-[0.95rem] lg:text-[1.15rem]'
                     )}>
                       {ind.name}
                     </h3>
-                    <ArrowUpRight className="w-4 h-4 text-cyan-400 opacity-0 -translate-y-1 translate-x-1 group-hover:opacity-100 group-hover:translate-y-0 group-hover:translate-x-0 transition-all duration-300" />
+                    <span className="shrink-0 w-8 h-8 rounded-full flex items-center justify-center bg-white/90 text-slate-900 -rotate-12 transition-all duration-300 group-hover:rotate-0 group-hover:bg-cyan-400">
+                      <ArrowUpRight className="w-4 h-4" />
+                    </span>
                   </div>
-                  <p className="text-[12px] text-slate-300 font-medium leading-relaxed line-clamp-1 group-hover:text-white transition-colors duration-300">
-                    Precision infrastructure & system modules.
-                  </p>
+
+                  {/* Description: always visible on mobile + big cards, reveals on hover for small cards */}
+                  <div className={cn(
+                    'grid transition-[grid-template-rows] duration-500 ease-out',
+                    big
+                      ? 'grid-rows-[1fr]'
+                      : 'grid-rows-[1fr] lg:grid-rows-[0fr] lg:group-hover:grid-rows-[1fr]'
+                  )}>
+                    <p className="overflow-hidden text-[12px] leading-relaxed text-slate-200 mt-1 line-clamp-2">
+                      {ind.description || 'Precision infrastructure & system modules.'}
+                    </p>
+                  </div>
                 </div>
 
                 {/* Bottom glow edge */}
-                <div className="absolute bottom-0 left-0 right-0 h-[3.5px] bg-gradient-to-r from-cyan-400 via-blue-500 to-indigo-500 scale-x-0 group-hover:scale-x-100 transition-transform duration-500" />
+                <div className="absolute bottom-0 inset-x-0 h-[3px] bg-gradient-to-r from-cyan-400 via-blue-500 to-indigo-500 scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-500" />
               </Link>
             );
           })}
