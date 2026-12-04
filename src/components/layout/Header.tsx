@@ -287,7 +287,7 @@ export default React.memo(function Header() {
     },
   };
 
-  const MEGA_MENUS = [CATALOG_MENU, INDUSTRIES_MENU, COMPANY_MENU] as const;
+  const MEGA_MENUS = [CATALOG_MENU, INDUSTRIES_MENU] as const;
   type MegaMenuData = typeof CATALOG_MENU | typeof INDUSTRIES_MENU | typeof COMPANY_MENU;
 
   return (

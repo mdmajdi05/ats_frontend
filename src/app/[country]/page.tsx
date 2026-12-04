@@ -133,7 +133,7 @@ export default function HomePage({ params }: { params: Promise<{ country?: strin
   ]
 
   return (
-    <div className="flex flex-col min-h-screen overflow-x-clip">
+    <div className="flex flex-col min-h-screen">
       <SchemaInjector pageKey="homepage" staticSchemas={homepageSchemas} />
       {testimonials.length > 0 && (
         <ReviewJsonLd
