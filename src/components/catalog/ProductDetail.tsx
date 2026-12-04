@@ -322,7 +322,8 @@ export default function ProductDetail({ product }: ProductDetailProps) {
                     <Mail className="h-4 w-4" /> Request a Quote
                   </a>
                   {links.whatsappNumber && (
-                    <a href={links.whatsapp} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-2 rounded-lg bg-[#25d366] px-4 py-3 text-[12px] font-bold text-white transition hover:bg-[#1eb857]" target="_blank">
+                    <a href={links.whatsapp} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-2 rounded-lg bg-[#25d366] px-4 py-3 text-[12px] font-bold text-white transition hover:bg-[#1eb857]" 
+                    >
                       <MessageCircle className="h-4 w-4" /> WhatsApp
                     </a>
                   )}
@@ -491,7 +492,7 @@ export default function ProductDetail({ product }: ProductDetailProps) {
                 {brand?.name || product.manufacturer} · {categoryName}
               </p>
             </div>
-            <a href={links.email} className="inline-flex items-center gap-2 rounded-lg bg-orange px-5 py-3 text-xs font-bold text-white transition hover:bg-orange-dark">
+            <a href={links.email} className="inline-flex items-center gap-2 rounded-lg bg-orange px-5 py-3 text-xs font-bold text-white transition hover:bg-orange-dark" target="_blank">
               Send requirement <ArrowRight className="h-4 w-4" />
             </a>
           </section>
