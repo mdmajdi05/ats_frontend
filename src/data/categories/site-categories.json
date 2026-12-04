@@ -311,7 +311,7 @@
     "slug": "sensors",
     "group": "Control & Monitoring",
     "description": "RTD temperature sensors, pressure transmitters, speed pick-up sensors, flame scanners, vibration accelerometers, thermocouple harnesses, level transmitters, flow meters, gas detectors, and position feedback sensors.",
-    "partCount": 6780,
+    "partCount": 6811,
     "image": "/images/categories/sensors.jpg",
     "icon": "activity",
     "features": [
@@ -2079,7 +2079,7 @@
     "slug": "compressor-parts",
     "group": "Turbine Spare Parts",
     "description": "Compressor elements, impellers, casings, air compressors, pumps and overhaul kits for turbine auxiliary systems.",
-    "partCount": 1184,
+    "partCount": 1287,
     "image": "/images/part-turbofan.jpg",
     "icon": "cog",
     "features": [
@@ -2096,7 +2096,7 @@
     "slug": "valves-actuators",
     "group": "Turbine Spare Parts",
     "description": "Control valves, solenoid valves, relief devices, positioners, actuators and flow-control components for turbine systems.",
-    "partCount": 1498,
+    "partCount": 1514,
     "image": "/images/categories/fuel-systems.jpg",
     "icon": "sliders",
     "features": [
@@ -2113,7 +2113,7 @@
     "slug": "automation-controls",
     "group": "Turbine Spare Parts",
     "description": "PLCs, control cards, drives, relays, protection systems, monitoring panels and industrial networking for turbine plants.",
-    "partCount": 5290,
+    "partCount": 5372,
     "image": "/images/categories/control-systems.jpg",
     "icon": "cpu",
     "features": [
@@ -2130,7 +2130,7 @@
     "slug": "instrumentation",
     "group": "Turbine Spare Parts",
     "description": "Probes, sensors, transmitters, gauges, flow meters, analysers and flame detection equipment for turbine monitoring.",
-    "partCount": 5874,
+    "partCount": 5948,
     "image": "/images/categories/sensors.jpg",
     "icon": "gauge",
     "features": [
@@ -2147,7 +2147,7 @@
     "slug": "electrical-motors",
     "group": "Turbine Spare Parts",
     "description": "Electric motors, breakers, contactors, transformers, batteries, chargers and power supplies for turbine auxiliaries.",
-    "partCount": 718,
+    "partCount": 792,
     "image": "/images/categories/generator.jpg",
     "icon": "zap",
     "features": [
@@ -2164,7 +2164,7 @@
     "slug": "mechanical-transmission-bearings",
     "group": "Turbine Spare Parts",
     "description": "Bearings, gearboxes, couplings, reducers, shafts and conveyor components for turbine drive trains.",
-    "partCount": 5773,
+    "partCount": 5787,
     "image": "/images/categories/bearings.jpg",
     "icon": "rotate",
     "features": [
@@ -2181,7 +2181,7 @@
     "slug": "seals-filters",
     "group": "Turbine Spare Parts",
     "description": "Filters, filter elements, seals, gaskets, O-rings, service kits and lubricants for turbine maintenance.",
-    "partCount": 4379,
+    "partCount": 4465,
     "image": "/images/categories/lube-oil.jpg",
     "icon": "shield",
     "features": [
@@ -2198,7 +2198,7 @@
     "slug": "piping-fittings",
     "group": "Turbine Spare Parts",
     "description": "Tube fittings, unions, adapters, nipples, ferrules, bulkheads and instrument piping for turbine installations.",
-    "partCount": 2440,
+    "partCount": 2462,
     "image": "/images/categories/air-inlet.jpg",
     "icon": "pipette",
     "features": [
@@ -2215,7 +2215,7 @@
     "slug": "speed-sensors-tachometers",
     "group": "Turbine Spare Parts",
     "description": "Magnetic and Hall-effect speed sensors, tachometer transducers, passive speed pick-ups, bi-directional sensors, and Tachtrol / TachPak tachometer systems for turbine and rotating-equipment speed monitoring.",
-    "partCount": 125,
+    "partCount": 263,
     "image": "/images/categories/sensors.jpg",
     "icon": "gauge",
     "features": [
@@ -2232,7 +2232,7 @@
     "slug": "analyzer-optics",
     "group": "Turbine Spare Parts",
     "description": "Windows, lenses, mirrors, apertures, spacer cells, lamps, photomultiplier tubes, and photodiode assemblies for process analyzer optical benches and sample cells.",
-    "partCount": 64,
+    "partCount": 66,
     "image": "/images/categories/sensors.jpg",
     "icon": "search",
     "features": [
@@ -2249,7 +2249,7 @@
     "slug": "analyzer-sample-systems",
     "group": "Turbine Spare Parts",
     "description": "Sample conditioning and calibration parts for process analyzers: dryers, moisture generators, aspirators, capillary sets, flow restrictors, separators, manifolds, and calibration gas kits.",
-    "partCount": 45,
+    "partCount": 59,
     "image": "/images/categories/fuel-systems.jpg",
     "icon": "fuel",
     "features": [
@@ -2266,7 +2266,7 @@
     "slug": "fasteners-hardware",
     "group": "Turbine Spare Parts",
     "description": "Screws, set screws, washers, locknuts, springs, retaining clips, mounting brackets, housings, spacers, and inserts for turbine and instrument assemblies.",
-    "partCount": 17,
+    "partCount": 28,
     "image": "/images/categories/bearings.jpg",
     "icon": "settings",
     "features": [
@@ -2275,6 +2275,40 @@
       "Springs & retaining clips",
       "Mounting brackets & housings",
       "Spacers & inserts"
+    ]
+  },
+  {
+    "id": "cat-aerospace-defense",
+    "name": "Aerospace & Defense Components",
+    "slug": "aerospace-defense-components",
+    "group": "Turbine Spare Parts",
+    "description": "Aerodyne Controls centrifuge assemblies, free-fall, shut-off and linear acceleration switches, rail launchers, and TO-5 / TO-18 extended components for aerospace, marine and defense applications.",
+    "partCount": 10,
+    "image": "/images/categories/aviation-test.jpg",
+    "icon": "plane",
+    "features": [
+      "Centrifuge assemblies",
+      "Free-fall & shut-off switches",
+      "Linear acceleration switch assemblies",
+      "Rail launcher assemblies",
+      "TO-5 / TO-18 extended components"
+    ]
+  },
+  {
+    "id": "cat-heaters-thermal",
+    "name": "Heaters & Thermal Control",
+    "slug": "heaters-thermal-control",
+    "group": "Turbine Spare Parts",
+    "description": "Cartridge and ATEX heaters, heat trace kits, thermostats, over-temperature switches, Peltier coolers, cooling fans, and thermal insulation for analyzer ovens, sample lines and enclosures.",
+    "partCount": 28,
+    "image": "/images/categories/lube-oil.jpg",
+    "icon": "thermometer",
+    "features": [
+      "Cartridge & ATEX heaters",
+      "Heat trace replacement kits",
+      "Thermostats & over-temp switches",
+      "Peltier coolers & cooling fans",
+      "Thermal compound & insulation"
     ]
   }
 ]
