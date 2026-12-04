@@ -2208,5 +2208,73 @@
       "Ferrules & compression fittings",
       "Instrument piping components"
     ]
+  },
+  {
+    "id": "cat-speed-sensors-tachometers",
+    "name": "Speed Sensors & Tachometers",
+    "slug": "speed-sensors-tachometers",
+    "group": "Turbine Spare Parts",
+    "description": "Magnetic and Hall-effect speed sensors, tachometer transducers, passive speed pick-ups, bi-directional sensors, and Tachtrol / TachPak tachometer systems for turbine and rotating-equipment speed monitoring.",
+    "partCount": 125,
+    "image": "/images/categories/sensors.jpg",
+    "icon": "gauge",
+    "features": [
+      "Tachometer transducers",
+      "Passive speed sensors",
+      "Hall-effect speed sensors",
+      "Bi-directional (BH series) sensors",
+      "Tachtrol & TachPak systems"
+    ]
+  },
+  {
+    "id": "cat-analyzer-optics",
+    "name": "Analyzer Optics & Light Sources",
+    "slug": "analyzer-optics",
+    "group": "Turbine Spare Parts",
+    "description": "Windows, lenses, mirrors, apertures, spacer cells, lamps, photomultiplier tubes, and photodiode assemblies for process analyzer optical benches and sample cells.",
+    "partCount": 64,
+    "image": "/images/categories/sensors.jpg",
+    "icon": "search",
+    "features": [
+      "Quartz & silica windows",
+      "Lenses, mirrors & apertures",
+      "Spacer cells & cell bodies",
+      "Xenon, mercury & cadmium lamps",
+      "Photomultiplier tubes & photodiodes"
+    ]
+  },
+  {
+    "id": "cat-analyzer-sample-systems",
+    "name": "Analyzer Sample Systems & Conditioning",
+    "slug": "analyzer-sample-systems",
+    "group": "Turbine Spare Parts",
+    "description": "Sample conditioning and calibration parts for process analyzers: dryers, moisture generators, aspirators, capillary sets, flow restrictors, separators, manifolds, and calibration gas kits.",
+    "partCount": 45,
+    "image": "/images/categories/fuel-systems.jpg",
+    "icon": "fuel",
+    "features": [
+      "Dryers & moisture generators",
+      "Aspirators & capillary sets",
+      "Flow restrictors & manifolds",
+      "Liquid separators & traps",
+      "Calibration gas kits & cylinders"
+    ]
+  },
+  {
+    "id": "cat-fasteners-hardware",
+    "name": "Fasteners & Hardware",
+    "slug": "fasteners-hardware",
+    "group": "Turbine Spare Parts",
+    "description": "Screws, set screws, washers, locknuts, springs, retaining clips, mounting brackets, housings, spacers, and inserts for turbine and instrument assemblies.",
+    "partCount": 17,
+    "image": "/images/categories/bearings.jpg",
+    "icon": "settings",
+    "features": [
+      "Screws & set screws",
+      "Washers & locknuts",
+      "Springs & retaining clips",
+      "Mounting brackets & housings",
+      "Spacers & inserts"
+    ]
   }
 ]
