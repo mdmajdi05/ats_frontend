@@ -262,7 +262,7 @@ export default async function AboutPage({ params }: { params: Promise<{ country:
         </section>
 
         {/* ── Countries We Serve ── */}
-        <CountriesWeServe />
+        {/* <CountriesWeServe /> */}
 
         <section className="bg-bg py-16 px-4 border-y border-silver">
           <div className="max-w-5xl mx-auto">
