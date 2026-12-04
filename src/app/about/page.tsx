@@ -338,7 +338,7 @@ export default function AboutPage() {
                       <MapPin className="w-5 h-5 text-orange flex-shrink-0 mt-0.5" />
                       <div>
                         <div className="font-semibold text-text">Headquarters</div>
-                       <span>12436 FM 1960 Rd W Unit #1480, <br />Houston, TX 77065, USA</span>
+                        <span>12436 FM 1960 Rd W Unit #1480, <br />Houston, TX 77065, USA</span>
                       </div>
                     </li>
                     {SITE_PHONE_PRIMARY && (
@@ -366,10 +366,10 @@ export default function AboutPage() {
                     <li className="flex items-center gap-3 text-sm">
                       <Mail className="w-5 h-5 text-orange flex-shrink-0" />
                       <a
-                        href="mailto:contact@aeroturbinespare.com"
+                        href="https://mail.google.com/mail/?view=cm&fs=1&to=contact@aeroturbinespare.com"
                         className="text-text hover:text-orange transition-colors"
                       >
-contact@aeroturbinespare.com
+                        contact@aeroturbinespare.com
                       </a>
                     </li>
                   </ul>

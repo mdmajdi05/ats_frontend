@@ -10,17 +10,17 @@ import toast from 'react-hot-toast';
 const STATUS_OPTIONS = ['Unread', 'Read', 'Replied'] as const;
 
 const STATUS_COLORS: Record<string, string> = {
-  Unread:  'bg-red-100 text-red-800',
-  Read:    'bg-blue-100 text-blue-800',
+  Unread: 'bg-red-100 text-red-800',
+  Read: 'bg-blue-100 text-blue-800',
   Replied: 'bg-emerald-100 text-emerald-800',
 };
 
 const SUBJECT_LABELS: Record<string, string> = {
-  general:   'General Inquiry',
-  rfq:       'RFQ / Quote Request',
+  general: 'General Inquiry',
+  rfq: 'RFQ / Quote Request',
   technical: 'Technical Support',
-  quality:   'Quality / Certificate Issue',
-  other:     'Other',
+  quality: 'Quality / Certificate Issue',
+  other: 'Other',
 };
 
 interface ContactSubmission {
@@ -73,7 +73,7 @@ function ContactDetailModal({
             </div>
             <div>
               <label className="text-xs font-medium text-gray-500 uppercase tracking-wider">Email</label>
-              <a href={`mailto:${submission.email}`} className="text-sm font-semibold text-indigo-600 hover:underline mt-0.5 block">
+              <a href={`https://mail.google.com/mail/?view=cm&fs=1&to=${submission.email}`} className="text-sm font-semibold text-indigo-600 hover:underline mt-0.5 block">
                 {submission.email}
               </a>
             </div>

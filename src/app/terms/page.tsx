@@ -18,7 +18,7 @@ export default function TermsPage() {
 
   return (
     <div className="flex flex-col min-h-screen">
-<BreadcrumbJsonLd items={[
+      <BreadcrumbJsonLd items={[
         { name: 'Home', url: '/' },
         { name: 'Terms & Conditions', url: '/terms' },
       ]} />
@@ -263,12 +263,12 @@ export default function TermsPage() {
                 <p>
                   Questions about these Terms? Contact our legal department at{' '}
                   <a
-                    href="mailto:contact@aeroturbinespare.com"
+                    href="https://mail.google.com/mail/?view=cm&fs=1&to=contact@aeroturbinespare.com"
                     className="text-orange hover:underline"
                   >
-contact@aeroturbinespare.com
+                    contact@aeroturbinespare.com
                   </a>{' '}
-                   or by mail at AeroTurbineSpare, Inc., 12436 FM 1960 Rd W Unit #1480, Houston, TX 77065, USA.
+                  or by mail at AeroTurbineSpare, Inc., 12436 FM 1960 Rd W Unit #1480, Houston, TX 77065, USA.
                 </p>
               </div>
             </div>

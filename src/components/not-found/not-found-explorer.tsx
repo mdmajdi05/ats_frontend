@@ -181,7 +181,7 @@ export default function NotFoundExplorer({
   };
 
   const raw = query.trim();
-  const enquiryHref = `mailto:${SITE_EMAIL}?subject=${encodeURIComponent(
+  const enquiryHref = `https://mail.google.com/mail/?view=cm&fs=1&to=${SITE_EMAIL}?su=${encodeURIComponent(
     raw ? `Part enquiry: ${raw}` : 'Part enquiry from AeroTurbineSpare',
   )}&body=${encodeURIComponent(
     `Hello AeroTurbineSpare,\n\nI am looking for: ${raw || '[part number / description]'}\n\nPlease share availability, condition, documentation and lead time.\n`,
@@ -191,7 +191,7 @@ export default function NotFoundExplorer({
     `Hi AeroTurbineSpare, I am looking for ${raw || 'a gas turbine part'}. Please share availability and lead time.`,
   )}`;
   const quoteHref = (partNumber: string) =>
-    `mailto:${SITE_EMAIL}?subject=${encodeURIComponent(`Quotation request for ${partNumber}`)}`;
+    `https://mail.google.com/mail/?view=cm&fs=1&to=${SITE_EMAIL}?sub=${encodeURIComponent(`Quotation request for ${partNumber}`)}`;
 
   const heading = !hasQuery
     ? 'Popular parts from our product range'

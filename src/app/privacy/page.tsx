@@ -18,7 +18,7 @@ export default function PrivacyPage() {
 
   return (
     <div className="flex flex-col min-h-screen">
-<BreadcrumbJsonLd items={[
+      <BreadcrumbJsonLd items={[
         { name: 'Home', url: '/' },
         { name: 'Privacy Policy', url: '/privacy' },
       ]} />
@@ -55,7 +55,7 @@ export default function PrivacyPage() {
                   have regarding your personal data when you use our website and
                   services. If you have any questions, contact us at{' '}
                   <a
-                    href="mailto:contact@aeroturbinespare.com"
+                    href="https://mail.google.com/mail/?view=cm&fs=1&to=contact@aeroturbinespare.com"
                     className="text-orange hover:underline"
                   >
                     contact@aeroturbinespare.com
@@ -286,7 +286,7 @@ export default function PrivacyPage() {
                   <p>
                     To exercise any of these rights, contact us at{' '}
                     <a
-                      href="mailto:contact@aeroturbinespare.com"
+                      href="https://mail.google.com/mail/?view=cm&fs=1&to=contact@aeroturbinespare.com"
                       className="text-orange hover:underline"
                     >
                       contact@aeroturbinespare.com
@@ -360,7 +360,7 @@ export default function PrivacyPage() {
                     <p className="mt-2">
                       Privacy inquiries:{' '}
                       <a
-                        href="mailto:contact@aeroturbinespare.com"
+                        href="https://mail.google.com/mail/?view=cm&fs=1&to=contact@aeroturbinespare.com"
                         className="text-orange hover:underline"
                       >
                         contact@aeroturbinespare.com
@@ -369,10 +369,10 @@ export default function PrivacyPage() {
                     <p>
                       General contact:{' '}
                       <a
-                        href="mailto:contact@aeroturbinespare.com"
+                        href="https://mail.google.com/mail/?view=cm&fs=1&to=contact@aeroturbinespare.com"
                         className="text-orange hover:underline"
                       >
-contact@aeroturbinespare.com
+                        contact@aeroturbinespare.com
                       </a>
                     </p>
                   </div>

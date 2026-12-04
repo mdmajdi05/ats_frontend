@@ -73,11 +73,10 @@ export default function LeadMagnetPopup() {
   }, [open]);
 
   const whatsappNumber = SITE_PHONE_WHATSAPP.replace(/\D/g, '');
-  const requestText = `Hi AeroTurbineSpare, please help me source ${
-    name.trim() ? `${name.trim()} — ` : ''
-  }a turbine spare part. Email: ${email || 'not provided'}. Phone: ${phone || 'not provided'}.`;
+  const requestText = `Hi AeroTurbineSpare, please help me source ${name.trim() ? `${name.trim()} — ` : ''
+    }a turbine spare part. Email: ${email || 'not provided'}. Phone: ${phone || 'not provided'}.`;
   const whatsappHref = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(requestText)}`;
-  const emailHref = `mailto:${SITE_EMAIL}?subject=${encodeURIComponent(
+  const emailHref = `https://mail.google.com/mail/?view=cm&fs=1&to=${SITE_EMAIL}?su=${encodeURIComponent(
     'Turbine spare parts sourcing request',
   )}&body=${encodeURIComponent(
     `Hello AeroTurbineSpare,\n\nPlease help me source the following part:\n\nName: ${name}\nEmail: ${email}\nPhone: ${phone}\nPart number / description:\nQuantity:\nRequired condition:\nDestination:\n\nThank you.`,
