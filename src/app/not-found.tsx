@@ -95,6 +95,7 @@ export default function NotFound() {
               <a
                 href={`https://mail.google.com/mail/?view=cm&fs=1&to=${SITE_EMAIL}?su=${encodeURIComponent('Part enquiry from AeroTurbineSpare')}`}
                 className="inline-flex items-center justify-center rounded-xl border border-white/30 px-6 py-3 text-sm font-bold text-white transition hover:border-orange-light hover:text-orange-light"
+                target="_blank"
               >
                 Email our team
               </a>

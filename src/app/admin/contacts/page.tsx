@@ -73,7 +73,7 @@ function ContactDetailModal({
             </div>
             <div>
               <label className="text-xs font-medium text-gray-500 uppercase tracking-wider">Email</label>
-              <a href={`https://mail.google.com/mail/?view=cm&fs=1&to=${submission.email}`} className="text-sm font-semibold text-indigo-600 hover:underline mt-0.5 block">
+              <a href={`https://mail.google.com/mail/?view=cm&fs=1&to=${submission.email}`} className="text-sm font-semibold text-indigo-600 hover:underline mt-0.5 block" target="_blank">
                 {submission.email}
               </a>
             </div>

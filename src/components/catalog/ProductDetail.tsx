@@ -318,11 +318,11 @@ export default function ProductDetail({ product }: ProductDetailProps) {
                   documentation change the offer.
                 </p>
                 <div className="mt-4 grid gap-2 sm:grid-cols-2">
-                  <a href={links.email} className="flex items-center justify-center gap-2 rounded-lg bg-navy px-4 py-3 text-[12px] font-bold text-white transition hover:bg-navy-light">
+                  <a href={links.email} className="flex items-center justify-center gap-2 rounded-lg bg-navy px-4 py-3 text-[12px] font-bold text-white transition hover:bg-navy-light" target='_blank'>
                     <Mail className="h-4 w-4" /> Request a Quote
                   </a>
                   {links.whatsappNumber && (
-                    <a href={links.whatsapp} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-2 rounded-lg bg-[#25d366] px-4 py-3 text-[12px] font-bold text-white transition hover:bg-[#1eb857]">
+                    <a href={links.whatsapp} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-2 rounded-lg bg-[#25d366] px-4 py-3 text-[12px] font-bold text-white transition hover:bg-[#1eb857]" target="_blank">
                       <MessageCircle className="h-4 w-4" /> WhatsApp
                     </a>
                   )}

@@ -265,6 +265,7 @@ export default function TermsPage() {
                   <a
                     href="https://mail.google.com/mail/?view=cm&fs=1&to=contact@aeroturbinespare.com"
                     className="text-orange hover:underline"
+                    target='_blank'
                   >
                     contact@aeroturbinespare.com
                   </a>{' '}

@@ -177,6 +177,7 @@ export default function ContactPage() {
                     <a
                       href={`https://mail.google.com/mail/?view=cm&fs=1&to=${card.email}`}
                       className="text-orange text-sm font-medium hover:underline block truncate"
+                      target="_blank"
                     >
                       {card.email}
                     </a>
@@ -250,6 +251,7 @@ export default function ContactPage() {
                       <a
                         href="https://mail.google.com/mail/?view=cm&fs=1&to=sales@aeroturbinespare.com"
                         className="text-text hover:text-orange transition-colors"
+                        target="_blank"
                       >
                         sales@aeroturbinespare.com
                       </a>

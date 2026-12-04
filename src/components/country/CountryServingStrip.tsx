@@ -32,7 +32,7 @@ export default function CountryServingStrip({ country: code }: { country: string
         </p>
         <p className="flex items-center gap-2 text-white/75">
           <span className="hidden sm:inline">Direct sales desk:</span>
-          <a href={`https://mail.google.com/mail/?view=cm&fs=1&to=${SITE_EMAIL}`} className="font-bold text-white hover:text-orange-light">
+          <a href={`https://mail.google.com/mail/?view=cm&fs=1&to=${SITE_EMAIL}`} className="font-bold text-white hover:text-orange-light" target="_blank">
             {SITE_EMAIL}
           </a>
           <Link href="/contact" className="text-white/60 underline-offset-2 hover:text-white hover:underline">

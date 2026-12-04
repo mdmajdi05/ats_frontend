@@ -364,6 +364,7 @@ export default async function AboutPage({ params }: { params: Promise<{ country:
                       <a
                         href="https://mail.google.com/mail/?view=cm&fs=1&to=contact@aeroturbinespare.com"
                         className="text-text hover:text-orange transition-colors"
+                        target="_blank"
                       >
                         contact@aeroturbinespare.com
                       </a>
