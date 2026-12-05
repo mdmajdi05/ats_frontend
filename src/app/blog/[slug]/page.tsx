@@ -10,6 +10,8 @@ export const revalidate = 600;
 
 const API = (process.env.NEXT_PUBLIC_API_URL ?? 'https://localhost:4000/api/v1').replace(/\/$/, '');
 
+// It needs to be updated as "server component" to implement AEO and GEO
+// Here it works perfectly because API request will fail and then local data will be served as SSR.
 async function getPost(slug: string): Promise<BlogPost | null> {
   try {
     const res = await fetch(`${API}/blog/posts/${slug}`, { next: { revalidate: 60 } });

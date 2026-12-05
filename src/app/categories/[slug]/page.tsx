@@ -1,3 +1,4 @@
+import { cache } from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -19,6 +20,7 @@ import {
 } from '@/lib/catalog-data';
 import { toListingProducts } from '@/lib/catalog-view';
 import { buildCategoryProfile } from '@/lib/entity-profile';
+import { buildCategoryFaqs, buildCategoryOverview, fmt } from '@/lib/geo-content';
 import CatalogHero from '@/components/catalog/CatalogHero';
 import CatalogExplorer, {
   type ListingFacet,
@@ -28,6 +30,9 @@ import EntityDeepDive from '@/components/catalog/EntityDeepDive';
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
 import { BreadcrumbJsonLd, ItemListJsonLd } from '@/components/seo/JsonLd';
+import { CollectionPageJsonLd, FaqJsonLd } from '@/components/seo/StructuredData';
+import FaqSection from '@/components/seo/FaqSection';
+import siteCategories from '@/data/categories/site-categories.json';
 
 interface CategoryPageProps {
   params: Promise<{ slug: string }>;
@@ -35,6 +40,22 @@ interface CategoryPageProps {
 }
 
 const SORT_VALUES = ['relevance', 'part', 'name', 'brand'];
+
+/** Request-scoped memo: generateMetadata and the page share one filterCatalog call. */
+const getCategoryProducts = cache((slug: string) => filterCatalog({ category: slug }));
+
+/** True when the URL is a filtered, searched or re-sorted view (these are noindex). */
+function hasActiveFilters(query: Record<string, string | string[] | undefined>) {
+  const sort = toStr(query.sort);
+  return Boolean(
+    toStr(query.search) ||
+      toArray(query.brand).length ||
+      toArray(query.type).length ||
+      toArray(query.condition).length ||
+      toArray(query.stock).length ||
+      (sort && sort !== 'relevance'),
+  );
+}
 
 export async function generateMetadata({
   params,
@@ -52,14 +73,8 @@ export async function generateMetadata({
     });
   }
 
-  const direct = filterCatalog({ category: slug });
-  const isFiltered = Boolean(
-    toStr(query.search) ||
-      toArray(query.brand).length ||
-      toArray(query.type).length ||
-      toArray(query.condition).length ||
-      toArray(query.stock).length,
-  );
+  const direct = getCategoryProducts(slug);
+  const isFiltered = hasActiveFilters(query);
   const pageCount = Math.max(1, Math.ceil(direct.length / CATALOG_PER_PAGE));
   const page = Math.min(toInt(query.page), pageCount);
   const pageLabel = page > 1 ? ` – Page ${page} of ${pageCount}` : '';
@@ -105,12 +120,12 @@ export default async function CategoryPage({ params, searchParams }: CategoryPag
   const sort = SORT_VALUES.includes(toStr(query.sort)) ? toStr(query.sort) : 'relevance';
   const page = toInt(query.page);
 
-  const direct = filterCatalog({ category: slug });
+  const direct = getCategoryProducts(slug);
 
   // Categories that exist in the taxonomy but have no bundled part numbers yet
   // still get a useful page: show keyword-related parts and a sourcing CTA.
   let related = direct;
-  if (related.length === 0) {
+  if (direct.length === 0) {
     const keyword = category.name
       .replace(/gas turbine|turbine|parts|components/gi, '')
       .replace(/\s+/g, ' ')
@@ -118,7 +133,8 @@ export default async function CategoryPage({ params, searchParams }: CategoryPag
     related = keyword ? filterCatalog({ search: keyword.split(' ').slice(0, 2).join(' ') }) : [];
   }
 
-  const scope = filterCatalog({ category: slug });
+  // One source for every facet and summary below (was computed as `scope` and `direct`).
+  const source = direct.length ? direct : related;
 
   const result = searchCatalog({
     search,
@@ -132,41 +148,25 @@ export default async function CategoryPage({ params, searchParams }: CategoryPag
     limit: CATALOG_PER_PAGE,
   });
 
+  // A page number past the end would silently duplicate the last page. 404 it instead.
+  if (direct.length > 0 && page > Math.max(1, result.totalPages)) notFound();
+
   // If the category has no direct inventory, fall back to the keyword results.
   const displayItems = direct.length === 0 ? related.slice(0, CATALOG_PER_PAGE) : result.items;
   const totalMatches = direct.length === 0 ? related.length : result.total;
   const currentPage = direct.length === 0 ? 1 : result.page;
   const totalPages = direct.length === 0 ? 1 : result.totalPages;
 
+  const brandFacets = getBrandFacets(source);
+  const typeFacets = getTypeFacets(source);
+  const conditionFacets = getConditionFacets(source);
+  const stockFacets = getStockFacets(source);
+
   const facets: ListingFacet[] = [
-    {
-      label: 'Brands',
-      param: 'brand',
-      options: getBrandFacets(scope.length ? scope : related),
-      selected: selectedBrands,
-      preview: 6,
-    },
-    {
-      label: 'Part Types',
-      param: 'type',
-      options: getTypeFacets(scope.length ? scope : related),
-      selected: selectedTypes,
-      preview: 5,
-    },
-    {
-      label: 'Condition',
-      param: 'condition',
-      options: getConditionFacets(scope.length ? scope : related),
-      selected: selectedConditions,
-      preview: 4,
-    },
-    {
-      label: 'Availability',
-      param: 'stock',
-      options: getStockFacets(scope.length ? scope : related),
-      selected: selectedStocks,
-      preview: 4,
-    },
+    { label: 'Brands', param: 'brand', options: brandFacets, selected: selectedBrands, preview: 6 },
+    { label: 'Part Types', param: 'type', options: typeFacets, selected: selectedTypes, preview: 5 },
+    { label: 'Condition', param: 'condition', options: conditionFacets, selected: selectedConditions, preview: 4 },
+    { label: 'Availability', param: 'stock', options: stockFacets, selected: selectedStocks, preview: 4 },
   ];
 
   const siblingCategories = getCategories()
@@ -202,11 +202,33 @@ export default async function CategoryPage({ params, searchParams }: CategoryPag
   ];
 
   const products = toListingProducts(displayItems);
-  const categoryBrands = getBrandFacets(scope.length ? scope : related).slice(0, 18);
-  const profile = buildCategoryProfile(category, direct.length > 0 ? direct : related);
+  const categoryBrands = brandFacets.slice(0, 18);
+  const profile = buildCategoryProfile(category, source);
+
   const filteredActive =
     Boolean(search) ||
     selectedBrands.length + selectedTypes.length + selectedConditions.length + selectedStocks.length > 0;
+
+  /* ── AEO / GEO content ───────────────────────────────────────────────── */
+  const isCanonicalView = !hasActiveFilters(query) && currentPage === 1;
+  const features = siteCategories.find((item) => item.slug === category.slug)?.features ?? [];
+  const contentInput = {
+    name: category.name,
+    short: category.short,
+    group: category.group,
+    description: category.description,
+    features,
+    partCount: direct.length,
+    brands: brandFacets,
+    types: typeFacets,
+    conditions: conditionFacets,
+    siblings: siblingCategories.map((item) => item.name),
+  };
+  const overview = buildCategoryOverview(contentInput);
+  // Same array feeds the visible FAQ and the FAQPage JSON-LD, so they always match.
+  const faqs = isCanonicalView ? buildCategoryFaqs(contentInput) : [];
+  // Noindexed (empty) categories get the visible FAQ for users but no extra markup.
+  const emitMarkup = isCanonicalView && direct.length > 0;
 
   return (
     <div className="flex min-h-screen flex-col bg-bg">
@@ -217,6 +239,18 @@ export default async function CategoryPage({ params, searchParams }: CategoryPag
           { name: category.name, url: `/categories/${category.slug}` },
         ]}
       />
+      {emitMarkup && (
+        <>
+          <CollectionPageJsonLd
+            name={`${category.name} | AeroTurbineSpare`}
+            description={overview}
+            path={`/categories/${category.slug}`}
+            about={{ type: 'Thing', name: category.name }}
+            numberOfItems={direct.length}
+          />
+          <FaqJsonLd faqs={faqs} />
+        </>
+      )}
       {products.length > 0 && (
         <ItemListJsonLd
           pageTitle={`${category.name} | AeroTurbineSpare`}
@@ -242,7 +276,7 @@ export default async function CategoryPage({ params, searchParams }: CategoryPag
           description={
             direct.length > 0 ? (
               <>
-                {category.description} {direct.length.toLocaleString('en-US')} part numbers across{' '}
+                {category.description} {fmt(direct.length)} part numbers across{' '}
                 {new Set(direct.map((product) => product.manufacturer)).size} brands, supplied
                 worldwide on request.
               </>
@@ -263,7 +297,7 @@ export default async function CategoryPage({ params, searchParams }: CategoryPag
           showCategory={false}
           image={category.image}
           ribbonTitle={category.short}
-          ribbonSubtitle={`${direct.length.toLocaleString('en-US')} listed part numbers`}
+          ribbonSubtitle={`${fmt(direct.length)} listed part numbers`}
         />
 
         {direct.length === 0 && (
@@ -283,7 +317,7 @@ export default async function CategoryPage({ params, searchParams }: CategoryPag
           basePath={`/categories/${category.slug}`}
           entityName={category.short}
           entityShort={category.short}
-          overview={`OEM, aftermarket and legacy ${category.short.toLowerCase()} part numbers, verified against your requirement and quoted on request.`}
+          overview={overview}
           overviewTitle="Category Overview"
           totalCount={direct.length}
           products={products}
@@ -306,6 +340,9 @@ export default async function CategoryPage({ params, searchParams }: CategoryPag
         />
 
         <EntityDeepDive profile={profile} entityName={category.name} kind="category" />
+
+        {/* Visible FAQ: only on the canonical (unfiltered, first-page) view */}
+        <FaqSection faqs={faqs} title={`${category.name}: frequently asked questions`} />
 
         <section className="border-t border-silver bg-white">
           <div className="mx-auto max-w-[1440px] px-4 py-10 sm:px-6 lg:px-10">
@@ -339,18 +376,18 @@ export default async function CategoryPage({ params, searchParams }: CategoryPag
               </h2>
               <ul className="mt-4 flex flex-wrap gap-2">
                 {relatedCategoryLinks.map((item) => (
-                    <li key={item.slug}>
-                      <Link
-                        href={`/categories/${item.slug}`}
-                        className="inline-flex items-center gap-1.5 rounded-full border border-silver bg-white px-3 py-1.5 text-[11px] font-semibold text-text transition hover:border-orange/40 hover:text-orange"
-                      >
-                        {item.name}
-                        <span className="text-[10px] text-slate-400">
-                          ({item.count.toLocaleString('en-US')})
-                        </span>
-                      </Link>
-                    </li>
-                  ))}
+                  <li key={item.slug}>
+                    <Link
+                      href={`/categories/${item.slug}`}
+                      className="inline-flex items-center gap-1.5 rounded-full border border-silver bg-white px-3 py-1.5 text-[11px] font-semibold text-text transition hover:border-orange/40 hover:text-orange"
+                    >
+                      {item.name}
+                      <span className="text-[10px] text-slate-400">
+                        ({item.count.toLocaleString('en-US')})
+                      </span>
+                    </Link>
+                  </li>
+                ))}
               </ul>
 
               <div className="mt-8 flex flex-wrap items-center gap-4 border-t border-silver pt-6 text-xs text-text-muted">

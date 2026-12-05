@@ -2,9 +2,12 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { seoMeta } from '@/lib/seo';
 import { getBrands, getCategories, getCatalogStats, filterCatalog } from '@/lib/catalog-data';
+import { buildBrandsIndexFaqs, fmt } from '@/lib/geo-content';
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
 import { BreadcrumbJsonLd, ItemListJsonLd } from '@/components/seo/JsonLd';
+import { CollectionPageJsonLd, FaqJsonLd } from '@/components/seo/StructuredData';
+import FaqSection from '@/components/seo/FaqSection';
 
 export const metadata: Metadata = seoMeta({
   title: 'Gas Turbine Parts Brands We Supply',
@@ -23,10 +26,33 @@ export const metadata: Metadata = seoMeta({
   ogImage: '/images/categories/ge-frame.jpg',
 });
 
+const TABLE_ROWS = 12;
+
 export default function BrandsPage() {
   const brands = getBrands();
   const categories = getCategories();
   const stats = getCatalogStats();
+
+  // Computed once and reused for the cards, the table, the FAQ and the JSON-LD.
+  const rows = brands.map((brand) => {
+    const brandProducts = filterCatalog({ brand: brand.slug });
+    const categorySlugs = [...new Set(brandProducts.map((product) => product.category))];
+    const categoryNames = categorySlugs.map(
+      (slug) => categories.find((item) => item.slug === slug)?.short ?? slug,
+    );
+    return { brand, categoryCount: categorySlugs.length, categoryNames };
+  });
+
+  const topRows = [...rows]
+    .sort((a, b) => b.brand.count - a.brand.count || a.brand.name.localeCompare(b.brand.name))
+    .slice(0, TABLE_ROWS);
+
+  const faqs = buildBrandsIndexFaqs({
+    brandCount: brands.length,
+    totalParts: stats.products,
+    categoryCount: categories.length,
+    topBrands: topRows.map(({ brand }) => ({ name: brand.name, count: brand.count })),
+  });
 
   return (
     <div className="flex min-h-screen flex-col bg-bg">
@@ -36,6 +62,14 @@ export default function BrandsPage() {
           { name: 'Brands', url: '/brands' },
         ]}
       />
+      <CollectionPageJsonLd
+        name="Gas Turbine Parts Brands | AeroTurbineSpare"
+        description={`${brands.length} manufacturers and ${fmt(
+          stats.products,
+        )} gas turbine and industrial part numbers.`}
+        path="/brands"
+        numberOfItems={brands.length}
+      />
       <ItemListJsonLd
         pageTitle="Gas Turbine Parts Brands | AeroTurbineSpare"
         items={brands.map((brand) => ({
@@ -44,6 +78,7 @@ export default function BrandsPage() {
           description: `${brand.count.toLocaleString('en-US')} gas turbine and industrial part numbers from ${brand.name}.`,
         }))}
       />
+      <FaqJsonLd faqs={faqs} />
 
       <Header />
 
@@ -89,53 +124,84 @@ export default function BrandsPage() {
 
         <section className="mx-auto max-w-[1440px] px-4 py-10 sm:px-6 lg:px-10">
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {brands.map((brand) => {
-              const brandProducts = filterCatalog({ brand: brand.slug });
-              const brandCategories = new Set(brandProducts.map((product) => product.category));
-              return (
-                <Link
-                  key={brand.slug}
-                  href={`/brands/${brand.slug}`}
-                  className="group flex flex-col rounded-2xl border border-silver bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:border-orange/40 hover:shadow-lg"
-                >
-                  <div className="flex items-center gap-3">
-                    <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-bg">
-                      {brand.logo ? (
-                        <img
-                          src={brand.logo}
-                          alt={brand.name}
-                          className="h-8 w-8 object-contain"
-                          loading="lazy"
-                        />
-                      ) : (
-                        <span className="text-base font-black text-orange">
-                          {brand.name.charAt(0)}
-                        </span>
-                      )}
-                    </span>
-                    <div className="min-w-0">
-                      <h2 className="truncate text-sm font-bold text-navy group-hover:text-orange">
-                        {brand.name}
-                      </h2>
-                      <p className="text-[11px] text-text-muted">
-                        {brand.count.toLocaleString('en-US')} part numbers
-                      </p>
-                    </div>
-                  </div>
-                  <p className="mt-4 line-clamp-2 text-xs leading-relaxed text-text-muted">
-                    {brandCategories.size} categories including{' '}
-                    {[...brandCategories]
-                      .slice(0, 3)
-                      .map((slug) => categories.find((item) => item.slug === slug)?.short ?? slug)
-                      .join(', ')}
-                    .
-                  </p>
-                  <span className="mt-4 inline-flex items-center gap-1 text-[11px] font-bold text-orange">
-                    Browse {brand.name} parts →
+            {rows.map(({ brand, categoryCount, categoryNames }) => (
+              <Link
+                key={brand.slug}
+                href={`/brands/${brand.slug}`}
+                className="group flex flex-col rounded-2xl border border-silver bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:border-orange/40 hover:shadow-lg"
+              >
+                <div className="flex items-center gap-3">
+                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-bg">
+                    {brand.logo ? (
+                      <img
+                        src={brand.logo}
+                        alt={`${brand.name} logo`}
+                        className="h-8 w-8 object-contain"
+                        loading="lazy"
+                      />
+                    ) : (
+                      <span className="text-base font-black text-orange">
+                        {brand.name.charAt(0)}
+                      </span>
+                    )}
                   </span>
-                </Link>
-              );
-            })}
+                  <div className="min-w-0">
+                    <h2 className="truncate text-sm font-bold text-navy group-hover:text-orange">
+                      {brand.name}
+                    </h2>
+                    <p className="text-[11px] text-text-muted">
+                      {brand.count.toLocaleString('en-US')} part numbers
+                    </p>
+                  </div>
+                </div>
+                <p className="mt-4 line-clamp-2 text-xs leading-relaxed text-text-muted">
+                  {categoryCount} categories including {categoryNames.slice(0, 3).join(', ')}.
+                </p>
+                <span className="mt-4 inline-flex items-center gap-1 text-[11px] font-bold text-orange">
+                  Browse {brand.name} parts →
+                </span>
+              </Link>
+            ))}
+          </div>
+
+          {/* Extractable summary: tables are among the easiest formats for answer engines to quote */}
+          <div className="mt-10 rounded-2xl border border-silver bg-white p-6">
+            <h2 className="text-lg font-extrabold text-navy">
+              Top manufacturers by listed part numbers
+            </h2>
+            <div className="mt-4 overflow-x-auto">
+              <table className="w-full min-w-[560px] text-left text-sm">
+                <caption className="sr-only">
+                  Manufacturers ranked by number of listed part numbers
+                </caption>
+                <thead>
+                  <tr className="border-b border-silver text-[11px] uppercase tracking-wider text-text-muted">
+                    <th scope="col" className="py-2 pr-4 font-bold">Manufacturer</th>
+                    <th scope="col" className="py-2 pr-4 text-right font-bold">Part numbers</th>
+                    <th scope="col" className="py-2 pr-4 text-right font-bold">Categories</th>
+                    <th scope="col" className="py-2 font-bold">Main categories</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {topRows.map(({ brand, categoryCount, categoryNames }) => (
+                    <tr key={brand.slug} className="border-b border-silver/60 last:border-0">
+                      <th scope="row" className="py-2.5 pr-4 font-semibold text-navy">
+                        <Link href={`/brands/${brand.slug}`} className="hover:text-orange">
+                          {brand.name}
+                        </Link>
+                      </th>
+                      <td className="py-2.5 pr-4 text-right tabular-nums">
+                        {brand.count.toLocaleString('en-US')}
+                      </td>
+                      <td className="py-2.5 pr-4 text-right tabular-nums">{categoryCount}</td>
+                      <td className="py-2.5 text-text-muted">
+                        {categoryNames.slice(0, 3).join(', ')}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </div>
 
           <div className="mt-10 rounded-2xl border border-silver bg-white p-6">
@@ -157,9 +223,12 @@ export default function BrandsPage() {
             </ul>
           </div>
         </section>
+
+        <FaqSection faqs={faqs} title="Turbine parts brands: frequently asked questions" />
       </main>
 
       <Footer />
     </div>
   );
 }
+

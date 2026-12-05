@@ -1,3 +1,4 @@
+import { cache } from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -19,6 +20,7 @@ import {
 } from '@/lib/catalog-data';
 import { toListingProducts } from '@/lib/catalog-view';
 import { buildBrandProfile } from '@/lib/entity-profile';
+import { buildBrandFaqs, buildBrandOverview, fmt } from '@/lib/geo-content';
 import CatalogHero from '@/components/catalog/CatalogHero';
 import CatalogExplorer, {
   type ListingFacet,
@@ -28,6 +30,8 @@ import EntityDeepDive from '@/components/catalog/EntityDeepDive';
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
 import { BreadcrumbJsonLd, ItemListJsonLd } from '@/components/seo/JsonLd';
+import { CollectionPageJsonLd, FaqJsonLd } from '@/components/seo/StructuredData';
+import FaqSection from '@/components/seo/FaqSection';
 
 interface BrandPageProps {
   params: Promise<{ slug: string }>;
@@ -35,6 +39,49 @@ interface BrandPageProps {
 }
 
 const SORT_VALUES = ['relevance', 'part', 'name', 'brand'];
+
+/** Request-scoped memo: generateMetadata and the page share one filterCatalog call. */
+const getBrandProducts = cache((slug: string) => filterCatalog({ brand: slug }));
+
+/**
+ * The catalog is static data, so "brands sharing categories" never changes between
+ * requests. This loop touches every category, so compute it once per brand per
+ * server process. Move it into lib/catalog-data.ts if you prefer.
+ */
+const relatedBrandsCache = new Map<string, { name: string; slug: string; count: number }[]>();
+
+function getRelatedBrands(brandName: string, slug: string, categorySlugs: string[]) {
+  const cached = relatedBrandsCache.get(slug);
+  if (cached) return cached;
+
+  const counts = new Map<string, number>();
+  for (const categorySlug of categorySlugs) {
+    for (const product of filterCatalog({ category: categorySlug })) {
+      if (product.manufacturer === brandName) continue;
+      counts.set(product.manufacturer, (counts.get(product.manufacturer) ?? 0) + 1);
+    }
+  }
+  const result = [...counts.entries()]
+    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+    .slice(0, 12)
+    .map(([name, count]) => ({ name, slug: brandSlug(name), count }));
+
+  relatedBrandsCache.set(slug, result);
+  return result;
+}
+
+/** True when the URL is a filtered, searched or re-sorted view (these are noindex). */
+function hasActiveFilters(query: Record<string, string | string[] | undefined>) {
+  const sort = toStr(query.sort);
+  return Boolean(
+    toStr(query.search) ||
+      toArray(query.category).length ||
+      toArray(query.type).length ||
+      toArray(query.condition).length ||
+      toArray(query.stock).length ||
+      (sort && sort !== 'relevance'),
+  );
+}
 
 export async function generateMetadata({
   params,
@@ -52,22 +99,19 @@ export async function generateMetadata({
     });
   }
 
-  const brandProducts = filterCatalog({ brand: brand.slug });
+  const brandProducts = getBrandProducts(brand.slug);
+  const allCategories = getCategories();
   const categoryNames = [
     ...new Set(
       brandProducts.map(
-        (product) => getCategories().find((category) => category.slug === product.category)?.name ?? product.category,
+        (product) =>
+          allCategories.find((category) => category.slug === product.category)?.name ??
+          product.category,
       ),
     ),
   ].slice(0, 4);
 
-  const isFiltered = Boolean(
-    toStr(query.search) ||
-      toArray(query.category).length ||
-      toArray(query.type).length ||
-      toArray(query.condition).length ||
-      toArray(query.stock).length,
-  );
+  const isFiltered = hasActiveFilters(query);
   const pageCount = Math.max(1, Math.ceil(brandProducts.length / CATALOG_PER_PAGE));
   const page = Math.min(toInt(query.page), pageCount);
   const pageLabel = page > 1 ? ` – Page ${page} of ${pageCount}` : '';
@@ -108,7 +152,7 @@ export default async function BrandPage({ params, searchParams }: BrandPageProps
   const sort = SORT_VALUES.includes(toStr(query.sort)) ? toStr(query.sort) : 'relevance';
   const page = toInt(query.page);
 
-  const allBrandProducts = filterCatalog({ brand: brand.slug });
+  const allBrandProducts = getBrandProducts(brand.slug);
 
   const result = searchCatalog({
     search,
@@ -122,44 +166,30 @@ export default async function BrandPage({ params, searchParams }: BrandPageProps
     limit: CATALOG_PER_PAGE,
   });
 
+  // A page number past the end would silently duplicate the last page. 404 it instead.
+  if (page > Math.max(1, result.totalPages)) notFound();
+
   const totalMatches = result.total;
   const totalPages = result.totalPages;
   const currentPage = result.page;
   const pageItems = result.items;
 
+  // Facets computed once, reused for the sidebar, the overview and the FAQ.
+  const categoryFacets = getCategoryFacets(allBrandProducts);
+  const typeFacets = getTypeFacets(allBrandProducts);
+  const conditionFacets = getConditionFacets(allBrandProducts);
+  const stockFacets = getStockFacets(allBrandProducts);
+
   const facets: ListingFacet[] = [
-    {
-      label: 'Categories',
-      param: 'category',
-      options: getCategoryFacets(allBrandProducts),
-      selected: selectedCategories,
-      preview: 6,
-    },
-    {
-      label: 'Part Types',
-      param: 'type',
-      options: getTypeFacets(allBrandProducts),
-      selected: selectedTypes,
-      preview: 5,
-    },
-    {
-      label: 'Condition',
-      param: 'condition',
-      options: getConditionFacets(allBrandProducts),
-      selected: selectedConditions,
-      preview: 4,
-    },
-    {
-      label: 'Availability',
-      param: 'stock',
-      options: getStockFacets(allBrandProducts),
-      selected: selectedStocks,
-      preview: 4,
-    },
+    { label: 'Categories', param: 'category', options: categoryFacets, selected: selectedCategories, preview: 6 },
+    { label: 'Part Types', param: 'type', options: typeFacets, selected: selectedTypes, preview: 5 },
+    { label: 'Condition', param: 'condition', options: conditionFacets, selected: selectedConditions, preview: 4 },
+    { label: 'Availability', param: 'stock', options: stockFacets, selected: selectedStocks, preview: 4 },
   ];
 
-  const brandCategories = getCategoryFacets(allBrandProducts)
-    .map((facet) => getCategories().find((category) => category.slug === facet.value))
+  const allCategories = getCategories();
+  const brandCategories = categoryFacets
+    .map((facet) => allCategories.find((category) => category.slug === facet.value))
     .filter((category): category is NonNullable<typeof category> => Boolean(category));
 
   const tiles: ListingTile[] = brandCategories.slice(0, 6).map((category) => ({
@@ -173,27 +203,28 @@ export default async function BrandPage({ params, searchParams }: BrandPageProps
   const products = toListingProducts(pageItems);
   const profile = buildBrandProfile(brand, allBrandProducts);
 
-  // Brands that actually share categories with this brand — a genuinely
-  // different related-brand set per page instead of the same global list.
+  // Brands that actually share categories with this brand: a genuinely different
+  // related-brand set per page instead of the same global list.
   const brandCategorySlugs = [...new Set(allBrandProducts.map((product) => product.category))];
-  const relatedBrandCounts = new Map<string, number>();
-  for (const categorySlug of brandCategorySlugs) {
-    for (const product of filterCatalog({ category: categorySlug })) {
-      if (product.manufacturer === brand.name) continue;
-      relatedBrandCounts.set(
-        product.manufacturer,
-        (relatedBrandCounts.get(product.manufacturer) ?? 0) + 1,
-      );
-    }
-  }
-  const relatedBrands = [...relatedBrandCounts.entries()]
-    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
-    .slice(0, 12)
-    .map(([name, count]) => ({ name, slug: brandSlug(name), count }));
+  const relatedBrands = getRelatedBrands(brand.name, brand.slug, brandCategorySlugs);
 
   const filteredActive =
     Boolean(search) ||
     selectedCategories.length + selectedTypes.length + selectedConditions.length + selectedStocks.length > 0;
+
+  /* ── AEO / GEO content ───────────────────────────────────────────────── */
+  const isCanonicalView = !hasActiveFilters(query) && currentPage === 1;
+  const contentInput = {
+    name: brand.name,
+    partCount: allBrandProducts.length,
+    categories: categoryFacets,
+    types: typeFacets,
+    conditions: conditionFacets,
+    relatedBrands: relatedBrands.map((item) => item.name),
+  };
+  const overview = buildBrandOverview(contentInput);
+  // Same array feeds the visible FAQ and the FAQPage JSON-LD, so they always match.
+  const faqs = isCanonicalView ? buildBrandFaqs(contentInput) : [];
 
   return (
     <div className="flex min-h-screen flex-col bg-bg">
@@ -204,6 +235,18 @@ export default async function BrandPage({ params, searchParams }: BrandPageProps
           { name: brand.name, url: `/brands/${brand.slug}` },
         ]}
       />
+      {isCanonicalView && (
+        <>
+          <CollectionPageJsonLd
+            name={`${brand.name} Parts | AeroTurbineSpare`}
+            description={overview}
+            path={`/brands/${brand.slug}`}
+            about={{ type: 'Brand', name: brand.name }}
+            numberOfItems={allBrandProducts.length}
+          />
+          <FaqJsonLd faqs={faqs} />
+        </>
+      )}
       {products.length > 0 && (
         <ItemListJsonLd
           pageTitle={`${brand.name} Parts | AeroTurbineSpare`}
@@ -228,12 +271,12 @@ export default async function BrandPage({ params, searchParams }: BrandPageProps
           title={`${brand.name} Parts`}
           description={
             <>
-              Browse {allBrandProducts.length.toLocaleString('en-US')} {brand.name} part numbers
+              Browse {fmt(allBrandProducts.length)} {brand.name} part numbers
               across {brandCategories.length} categories. Filter by category, part type, condition
               and availability, then request a verified quote.
             </>
           }
-          categories={getCategories().map((item) => ({
+          categories={allCategories.map((item) => ({
             slug: item.slug,
             name: item.name,
             short: item.short,
@@ -243,14 +286,14 @@ export default async function BrandPage({ params, searchParams }: BrandPageProps
           showCategory={false}
           image={brand.logo || brandCategories[0]?.image || '/images/categories/rotating-support.jpg'}
           ribbonTitle={brand.name}
-          ribbonSubtitle={`${allBrandProducts.length.toLocaleString('en-US')} part numbers`}
+          ribbonSubtitle={`${fmt(allBrandProducts.length)} part numbers`}
         />
 
         <CatalogExplorer
           basePath={`/brands/${brand.slug}`}
           entityName={brand.name}
           entityShort={brand.name}
-          overview={`${brand.name} spare parts across turbine, compressor, control and accessory categories. Availability, condition and documentation are confirmed by quote.`}
+          overview={overview}
           overviewTitle="Brand Overview"
           totalCount={allBrandProducts.length}
           products={products}
@@ -268,6 +311,9 @@ export default async function BrandPage({ params, searchParams }: BrandPageProps
         />
 
         <EntityDeepDive profile={profile} entityName={brand.name} kind="brand" />
+
+        {/* Visible FAQ: only on the canonical (unfiltered, first-page) view */}
+        <FaqSection faqs={faqs} title={`${brand.name} parts: frequently asked questions`} />
 
         <section className="border-t border-silver bg-white">
           <div className="mx-auto max-w-[1440px] px-4 py-10 sm:px-6 lg:px-10">
