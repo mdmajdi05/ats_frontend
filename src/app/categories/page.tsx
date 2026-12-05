@@ -157,7 +157,7 @@ export default function CategoriesPage() {
                     hard-to-source parts guide
                   </Link>{' '}
                   or{' '}
-                  <Link href="/rfq" className="font-bold text-orange hover:underline">
+                  <Link href="https://mail.google.com/mail/?view=cm&fs=1&to=sales@aeroturbinespare.com" className="font-bold text-orange hover:underline">
                     submit an RFQ
                   </Link>
                   .

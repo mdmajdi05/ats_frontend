@@ -411,7 +411,7 @@ export default function CategoriesExplorer({
           </p>
           <div className="flex flex-wrap justify-center gap-3">
             <Link
-              href="/rfq"
+              href="https://mail.google.com/mail/?view=cm&fs=1&to=sales@aeroturbinespare.com"
               className="inline-flex items-center gap-2 px-7 py-3.5 bg-orange text-white text-sm font-bold rounded-xl hover:bg-orange-dark transition-colors shadow-lg shadow-orange/25"
             >
               Submit RFQ
