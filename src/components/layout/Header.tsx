@@ -61,8 +61,8 @@ const COMPANY_MENU = {
 
 const SIMPLE_NAV = [
   { label: 'Rare Parts', href: '/rare-parts', highlight: false },
-  { label: 'Sell Inventory', href: '/inventory', highlight: false },
-  { label: 'Request Quote', href: "https://mail.google.com/mail/?view=cm&fs=1&to=sales@aeroturbinespare.com&su=Gas%20Turbine%20Parts%20Quote%20Request&body=Hi%20AeroTurbineSpare%2C%0A%0AI%20need%20a%20quote%20for%3A%0A%0APart%20Number%3A%0AQuantity%3A%0AThank%20you.", highlight: false },
+  // { label: 'Sell Inventory', href: '/inventory', highlight: false },
+  // { label: 'Request Quote', href: "https://mail.google.com/mail/?view=cm&fs=1&to=sales@aeroturbinespare.com&su=Gas%20Turbine%20Parts%20Quote%20Request&body=Hi%20AeroTurbineSpare%2C%0A%0AI%20need%20a%20quote%20for%3A%0A%0APart%20Number%3A%0AQuantity%3A%0AThank%20you.", highlight: false },
 ];
 
 // ─────────────────────────────────────────────────────────────
