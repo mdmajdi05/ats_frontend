@@ -179,7 +179,7 @@ export default function IndustriesPage() {
             </p>
             <div className="flex flex-col sm:flex-row gap-3 justify-center">
               <Link
-                href="/rfq"
+                href="https://mail.google.com/mail/?view=cm&fs=1&to=sales@aeroturbinespare.com" target='_blank'
                 className="inline-flex items-center justify-center gap-2 bg-orange text-white font-bold px-6 py-3 rounded-xl hover:bg-orange-light transition-colors"
               >
                 Submit an RFQ

@@ -418,7 +418,7 @@ export default function AboutPage() {
           title="Explore AeroTurbineSpare"
           links={[
             { href: '/products', label: 'Products', description: 'Browse gas turbine components by platform, category, or part number.' },
-            { href: '/rfq', label: 'Request a Quote', description: 'Submit your part and application details for sourcing review.' },
+            { href: 'https://mail.google.com/mail/?view=cm&fs=1&to=sales@aeroturbinespare.com', label: 'Request a Quote', description: 'Submit your part and application details for sourcing review.' },
             { href: '/quality', label: 'Quality Assurance', description: 'Review product documentation requirements for a specific part.' },
             { href: '/industries', label: 'Industries We Serve', description: 'Power generation, oil & gas, marine, and industrial operators.' },
             { href: '/cross-reference', label: 'Cross-Reference Tool', description: 'Explore cross-reference information for turbine part numbers.' },

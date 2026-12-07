@@ -209,7 +209,7 @@ export default async function SolarTurbinesPartsPage({ params }: { params: Promi
                 Browse Solar Turbines component categories for Saturn, Centaur, Mercury, Taurus, Mars, and Titan platforms. Confirm fitment, availability, pricing, and documentation for a specific part through an RFQ.
               </p>
               <div className="flex flex-wrap gap-4">
-                <a href={`${prefix}/rfq`}>
+                <a href={`https://mail.google.com/mail/?view=cm&fs=1&to=sales@aeroturbinespare.com`} target='_blank'>
                   <Button variant="blue" size="lg">
                     Request a Quote <ArrowRight className="w-4 h-4" />
                   </Button>
@@ -363,7 +363,7 @@ export default async function SolarTurbinesPartsPage({ params }: { params: Promi
               Share the turbine model, part reference, and component family for a sourcing review.
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-              <a href={`${prefix}/rfq`}>
+              <a href={`https://mail.google.com/mail/?view=cm&fs=1&to=sales@aeroturbinespare.com`} target='_blank'>
                 <Button variant="blue" size="xl" className="shadow-lg shadow-indigo-500/25">
                   Request a Quote <ArrowRight className="w-5 h-5" />
                 </Button>

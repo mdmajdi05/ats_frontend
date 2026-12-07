@@ -169,7 +169,7 @@ export default function RFQsPage() {
 
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <h1 className="text-xl font-bold text-navy">My RFQs</h1>
-        <Link href="/rfq">
+        <Link href="https://mail.google.com/mail/?view=cm&fs=1&to=sales@aeroturbinespare.com" target='_blank'>
           <Button variant="orange" size="sm">
             <Plus className="w-4 h-4" />
             New RFQ
@@ -223,7 +223,7 @@ export default function RFQsPage() {
                 : `You have no RFQs with status "${filter}".`}
             </p>
             {filter === 'All' && (
-              <Link href="/rfq">
+              <Link href="https://mail.google.com/mail/?view=cm&fs=1&to=sales@aeroturbinespare.com" target='_blank'>
                 <Button variant="orange" size="sm">Submit RFQ</Button>
               </Link>
             )}

@@ -219,7 +219,7 @@ export default function RarePartsPage() {
               confirmation of stock or compatibility.
             </p>
             <div className="mt-5 flex flex-col gap-3">
-              <Link href="/rfq" className="text-sm font-semibold text-orange hover:underline">
+              <Link href="https://mail.google.com/mail/?view=cm&fs=1&to=sales@aeroturbinespare.com" target='_blank' className="text-sm font-semibold text-orange hover:underline">
                 Submit a formal RFQ
               </Link>
               <WhatsAppInquiryLink

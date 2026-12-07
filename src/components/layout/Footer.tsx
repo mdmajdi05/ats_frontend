@@ -9,8 +9,8 @@ import { industriesData } from '@/data';
 
 const QUICK_LINKS = [
   { label: 'Products',      href: '/products' },
-  { label: 'Request a Quote',    href: '/rfq' },
-  { label: 'Urgent Buy',         href: '/rfq?urgency=urgent' },
+  { label: 'Request a Quote',    href: 'https://mail.google.com/mail/?view=cm&fs=1&to=sales@aeroturbinespare.com' },
+  { label: 'Urgent Buy',         href: 'https://mail.google.com/mail/?view=cm&fs=1&to=sales@aeroturbinespare.com' },
   { label: 'Sell Excess Inventory', href: '/inventory' },
   { label: 'Order Tracking',     href: '/dashboard/orders' },
   { label: 'Cross-Reference Tool', href: '/cross-reference' },

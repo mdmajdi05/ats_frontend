@@ -143,7 +143,7 @@ export default function QuerySourceCard({
             </a>
           )}
           <Link
-            href="/rfq"
+            href="https://mail.google.com/mail/?view=cm&fs=1&to=sales@aeroturbinespare.com" target='_blank'
             className="inline-flex items-center justify-center gap-1 rounded-lg border border-silver-dark px-4 py-2.5 text-xs font-bold text-navy transition hover:border-orange/40"
           >
             Open RFQ <ArrowUpRight className="h-3.5 w-3.5" />

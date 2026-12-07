@@ -97,7 +97,7 @@ interface HrefOptions {
 }
 
 function quoteHref(id: string) {
-  return `/rfq?partId=${encodeURIComponent(id)}`;
+  return `https://mail.google.com/mail/?view=cm&fs=1&to=sales@aeroturbinespare.com&su=Request-For-Quote&body=partId=${encodeURIComponent(id)}`;
 }
 
 
@@ -381,7 +381,7 @@ export default function CatalogExplorer({
                   {helpText || `Our ${entityShort} specialists are ready to help you source the right component.`}
                 </p>
                 <Link
-                  href="/rfq"
+                  href="https://mail.google.com/mail/?view=cm&fs=1&to=sales@aeroturbinespare.com" target='_blank'
                   className="mt-4 inline-flex items-center gap-2 rounded-full bg-orange px-4 py-2 text-[11px] font-bold text-white transition hover:bg-brand-dark"
                 >
                   Request a Quote <ChevronRight className="h-3.5 w-3.5" />

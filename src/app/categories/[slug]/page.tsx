@@ -305,7 +305,7 @@ export default async function CategoryPage({ params, searchParams }: CategoryPag
             <div className="rounded-2xl border border-amber-200 bg-amber-50 px-5 py-4 text-sm text-amber-900">
               <b>No listed part numbers in this category yet.</b> You can still search the full
               product range for related components, or{' '}
-              <Link href={`/rfq?partNumber=${encodeURIComponent(category.name)}`} className="font-bold underline">
+              <Link href={`https://mail.google.com/mail/?view=cm&fs=1&to=sales@aeroturbinespare.com&su=Request-For-Quote&body=partNumber=${encodeURIComponent(category.name)}`} className="font-bold underline">
                 request sourcing for {category.name}
               </Link>
               .

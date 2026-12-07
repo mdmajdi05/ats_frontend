@@ -203,7 +203,7 @@ export default async function RollsRoyceTurbinePartsPage({ params }: { params: P
                 Browse component categories for Rolls-Royce RB211, Avon, Spey, Tyne, Trent, Olympus, and 501-K platforms. Confirm fitment, availability, pricing, and documentation for a specific part through an RFQ.
               </p>
               <div className="flex flex-wrap gap-4">
-                <a href={`${prefix}/rfq`}>
+                <a href={`https://mail.google.com/mail/?view=cm&fs=1&to=sales@aeroturbinespare.com`}>
                   <Button variant="blue" size="lg">
                     Request a Quote <ArrowRight className="w-4 h-4" />
                   </Button>
@@ -357,7 +357,7 @@ export default async function RollsRoyceTurbinePartsPage({ params }: { params: P
               Share the turbine model, part reference, and component family for a sourcing review.
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-              <a href={`${prefix}/rfq`}>
+              <a href={`https://mail.google.com/mail/?view=cm&fs=1&to=sales@aeroturbinespare.com`} target='_blank'>
                 <Button variant="blue" size="xl" className="shadow-lg shadow-indigo-500/25">
                   Request a Quote <ArrowRight className="w-5 h-5" />
                 </Button>

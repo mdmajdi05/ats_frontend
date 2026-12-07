@@ -368,7 +368,7 @@ export default function QualityPage() {
           title="Part Sourcing Resources"
           links={[
             { href: '/products', label: 'Browse Parts', description: 'Browse components by platform, category, or part number.' },
-            { href: '/rfq', label: 'Request a Quote', description: 'Submit part and equipment details for quote review.' },
+            { href: 'https://mail.google.com/mail/?view=cm&fs=1&to=sales@aeroturbinespare.com', label: 'Request a Quote', description: 'Submit part and equipment details for quote review.' },
             { href: '/cross-reference', label: 'Cross-Reference Lookup', description: 'Explore cross-reference information for turbine part numbers.' },
             { href: '/about', label: 'About Us', description: 'Learn about AeroTurbineSpare and its parts sourcing focus.' },
             { href: '/contact', label: 'Contact Us', description: 'Ask about part details, fitment, or documentation requirements.' },

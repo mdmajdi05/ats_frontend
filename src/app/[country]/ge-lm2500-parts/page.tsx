@@ -152,7 +152,7 @@ export default async function GeLm2500PartsPage({ params }: { params: Promise<{ 
               Browse gas generator, power turbine, and hot section components for LM2500, LM2500+, LM2500+G4, and LM2500 DLE by module and part family.
             </p>
             <a
-              href={`${prefix || ''}/rfq`}
+              href={`https://mail.google.com/mail/?view=cm&fs=1&to=sales@aeroturbinespare.com`}
               className="inline-block bg-orange text-white font-bold px-8 py-3 rounded-lg hover:bg-orange/90 transition-colors"
             >
               Request a Quote
@@ -269,8 +269,9 @@ export default async function GeLm2500PartsPage({ params }: { params: Promise<{ 
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <a
-                href={`${prefix || ''}/rfq`}
+                href={`https://mail.google.com/mail/?view=cm&fs=1&to=sales@aeroturbinespare.com`}
                 className="inline-block bg-orange text-white font-bold px-8 py-3 rounded-lg hover:bg-orange/90 transition-colors"
+                target="_blank"
               >
                 Request a Quote
               </a>

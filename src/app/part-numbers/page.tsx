@@ -138,7 +138,7 @@ export default function PartNumbersPage() {
                 Search the full product range →
               </Link>
               <Link
-                href="/rfq"
+                href="https://mail.google.com/mail/?view=cm&fs=1&to=sales@aeroturbinespare.com" target='_blank'
                 className="rounded-xl border border-orange px-5 py-2.5 text-xs font-bold text-orange transition hover:bg-orange/5"
               >
                 Request a quote →

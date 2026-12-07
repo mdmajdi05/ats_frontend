@@ -96,7 +96,7 @@ export default function OrdersPage() {
                 : `You have no orders with status "${filter}".`}
             </p>
             {filter === 'All' && (
-              <Link href="/rfq">
+              <Link href="https://mail.google.com/mail/?view=cm&fs=1&to=sales@aeroturbinespare.com" target='_blank'>
                 <Button variant="orange" size="sm">Submit Your First RFQ</Button>
               </Link>
             )}

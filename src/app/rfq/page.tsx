@@ -1073,8 +1073,8 @@ export default function RFQPage({
     <div className="flex flex-col min-h-screen">
 <BreadcrumbJsonLd items={[
         { name: 'Home', url: '/' },
-        { name: 'Request Quote', url: '/rfq' },
-        { name: STEPS[step - 1].label, url: '/rfq' },
+        { name: 'Request Quote', url: 'https://mail.google.com/mail/?view=cm&fs=1&to=sales@aeroturbinespare.com' },
+        { name: STEPS[step - 1].label, url: 'https://mail.google.com/mail/?view=cm&fs=1&to=sales@aeroturbinespare.com' },
       ]} />
       <Header />
       <main id="main-content" className="flex-1 bg-bg py-8 px-4">
@@ -1084,7 +1084,7 @@ export default function RFQPage({
             className="mb-6"
             items={[
               { label: 'Home',          href: '/' },
-              { label: 'Request Quote', href: '/rfq' },
+              { label: 'Request Quote', href: 'https://mail.google.com/mail/?view=cm&fs=1&to=sales@aeroturbinespare.com' },
               { label: STEPS[step - 1].label },
             ]}
           />

@@ -202,7 +202,7 @@ export default function PostContentClient({ post, relatedPosts = [] }: Props) {
           title="Explore Turbine Parts & Services"
           links={[
             { href: '/products', label: 'Browse Products', description: 'Search thousands of gas turbine spare parts by part number, NSN, or keyword.' },
-            { href: '/rfq', label: 'Request a Quote', description: 'Get a competitive quote within hours — 24/7 AOG support available.' },
+            { href: 'https://mail.google.com/mail/?view=cm&fs=1&to=sales@aeroturbinespare.com', label: 'Request a Quote', description: 'Get a competitive quote within hours — 24/7 AOG support available.' },
             { href: '/cross-reference', label: 'Cross-Reference Lookup', description: 'Find alternate and equivalent part numbers instantly.' },
             { href: '/ge-gas-turbine-parts', label: 'GE Gas Turbine Parts', description: 'Frame 6B, 7FA, 9E and LM2500/LM6000 aeroderivative spares.' },
             { href: '/siemens-gas-turbine-parts', label: 'Siemens Gas Turbine Parts', description: 'SGT-800 and Siemens industrial turbine components.' },

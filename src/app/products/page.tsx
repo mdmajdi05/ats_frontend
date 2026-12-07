@@ -328,7 +328,7 @@ export default async function CatalogPage({ searchParams }: CatalogPageProps) {
                 <Link href="/cross-reference" className="font-bold text-orange hover:underline">
                   Cross-reference a part number →
                 </Link>
-                <Link href="/rfq" className="font-bold text-orange hover:underline">
+                <Link href="https://mail.google.com/mail/?view=cm&fs=1&to=sales@aeroturbinespare.com" target='_blank' className="font-bold text-orange hover:underline">
                   Request a quotation →
                 </Link>
               </div>

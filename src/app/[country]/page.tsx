@@ -322,7 +322,7 @@ export default function HomePage({ params }: { params: Promise<{ country?: strin
 
             {/* CTA row */}
             <div className="flex flex-wrap gap-3">
-              <Link href={c(site.heroCta1Href || '/rfq')}>
+              <Link href={c(site.heroCta1Href || 'https://mail.google.com/mail/?view=cm&fs=1&to=sales@aeroturbinespare.com')} target="_blank">
                 <Button variant="blue" size="lg">
                   {site.heroCta1Label || 'Request a Quote'} <ArrowRight className="w-4 h-4" />
                 </Button>
@@ -559,7 +559,7 @@ export default function HomePage({ params }: { params: Promise<{ country?: strin
               An unplanned outage doesn't wait for business hours. Our team is on standby around the clock to help you locate, confirm, and ship critical turbine parts — day or night.
             </p>
             <div className="flex flex-col sm:flex-row gap-8 justify-center items-center">
-              <Link href={c('/rfq?urgency=urgent')} className="inline-block">
+              <Link href="https://mail.google.com/mail/?view=cm&fs=1&to=sales@aeroturbinespare.com" target="_blank" className="inline-block">
                 <BlobButton label="URGENT RFQ" />
               </Link>
               <Link href={c('/contact')} className="inline-flex items-center gap-2 px-8 py-4 border-2 border-white/30 text-white font-bold text-lg rounded-xl hover:bg-white/10 hover:border-white/50 transition-all">

@@ -203,7 +203,7 @@ export default async function SiemensSGT800Page({ params }: { params: Promise<{ 
               Browse combustion liners, burner modules, rotor blades, compressor vanes, fuel nozzles, and control system components for the Siemens SGT-800 by part family and reference.
             </p>
             <div className="flex flex-wrap justify-center gap-4">
-              <a href={`${prefix}/rfq`} className="inline-flex items-center gap-2 px-8 py-3 bg-[#4F46E5] text-white font-semibold rounded-xl hover:bg-[#4338CA] transition-colors">
+              <a href={`https://mail.google.com/mail/?view=cm&fs=1&to=sales@aeroturbinespare.com`} className="inline-flex items-center gap-2 px-8 py-3 bg-[#4F46E5] text-white font-semibold rounded-xl hover:bg-[#4338CA] transition-colors" target='_blank'>
                 Request a Quote
                 <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg>
               </a>
@@ -290,7 +290,7 @@ export default async function SiemensSGT800Page({ params }: { params: Promise<{ 
               Submit the part number, turbine model, quantity, and required date for a sourcing review. Availability and pricing are confirmed by quote.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <a href={`${prefix}/rfq`} className="inline-flex items-center gap-2 px-8 py-4 bg-[#4F46E5] text-white font-bold rounded-xl hover:bg-[#4338CA] transition-colors text-lg">
+              <a href={`https://mail.google.com/mail/?view=cm&fs=1&to=sales@aeroturbinespare.com`} className="inline-flex items-center gap-2 px-8 py-4 bg-[#4F46E5] text-white font-bold rounded-xl hover:bg-[#4338CA] transition-colors text-lg" target='_blank'>
                 Request a Quote
               </a>
               <a href={`${prefix}/products`} className="inline-flex items-center gap-2 px-8 py-4 border-2 border-white/30 text-white font-bold rounded-xl hover:bg-white/10 hover:border-white/50 transition-colors text-lg">

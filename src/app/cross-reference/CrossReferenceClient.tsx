@@ -161,7 +161,7 @@ export default function CrossReferencePage() {
               View Part
             </Button>
           </Link>
-          <Link href={`/rfq?partNumber=${encodeURIComponent(product.partNumber)}`}>
+          <Link href={`https://mail.google.com/mail/?view=cm&fs=1&to=sales@aeroturbinespare.com&su=Request-Quoute&body=partNumber=${encodeURIComponent(product.partNumber)}`}>
             <Button variant="outline" size="sm">Request Quote</Button>
           </Link>
         </div>

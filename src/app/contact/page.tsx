@@ -432,7 +432,7 @@ export default function ContactPage() {
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 text-center text-sm font-semibold">
               {[
                 { href: '/products', label: 'Products' },
-                { href: '/rfq', label: 'Request a Quote' },
+                { href: 'https://mail.google.com/mail/?view=cm&fs=1&to=sales@aeroturbinespare.com', label: 'Request a Quote' },
                 { href: '/cross-reference', label: 'Cross-Reference' },
                 { href: '/quality', label: 'Quality Assurance' },
                 { href: '/about', label: 'About Us' },

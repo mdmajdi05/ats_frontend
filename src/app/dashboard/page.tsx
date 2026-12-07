@@ -103,7 +103,7 @@ export default function DashboardPage() {
           </h1>
           <p className="text-sm text-text-muted mt-0.5">{user?.company}</p>
         </div>
-        <Link href="/rfq">
+        <Link href="https://mail.google.com/mail/?view=cm&fs=1&to=sales@aeroturbinespare.com" target='_blank'>
           <Button variant="orange" size="md">
             <Plus className="w-4 h-4" />
             Submit New RFQ
@@ -140,7 +140,7 @@ export default function DashboardPage() {
             <p className="text-xs text-text-muted mb-4 max-w-xs">
               Submit your first Request for Quotation to get certified aerospace parts priced fast.
             </p>
-            <Link href="/rfq">
+            <Link href="https://mail.google.com/mail/?view=cm&fs=1&to=sales@aeroturbinespare.com" target='_blank'>
               <Button variant="orange" size="sm">Submit Your First RFQ</Button>
             </Link>
           </div>

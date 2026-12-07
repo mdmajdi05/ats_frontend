@@ -249,7 +249,7 @@ export default function ProductDetailClient({
               {/* Action buttons */}
               <div className="flex flex-col sm:flex-row gap-3">
                 <Link
-                  href={`/rfq?partId=${product.id}&partNumber=${encodeURIComponent(product.partNumber)}`}
+                  href={`https://mail.google.com/mail/?view=cm&fs=1&to=sales@aeroturbinespare.com&su=Purchase-Product&body=partId=${product.id}&partNumber=${encodeURIComponent(product.partNumber)}`}
                   className="flex-1"
                 >
                   <Button variant="orange" size="lg" className="w-full">
@@ -418,7 +418,7 @@ export default function ProductDetailClient({
                       <FileText className="w-6 h-6 text-text-muted" />
                     </div>
                     <p className="text-text-muted text-sm">No documentation available for this part.</p>
-                    <Link href={`/rfq?partId=${product.id}&partNumber=${encodeURIComponent(product.partNumber)}`}>
+                    <Link href={`https://mail.google.com/mail/?view=cm&fs=1&to=sales@aeroturbinespare.com&su=Purchase-Product&body=partId=${product.id}&partNumber=${encodeURIComponent(product.partNumber)}`} target='_blank'>
                       <Button variant="outline" size="sm">Request Documentation</Button>
                     </Link>
                   </div>
