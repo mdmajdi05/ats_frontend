@@ -625,7 +625,6 @@ export default React.memo(function Header() {
               <Link
                 key={item.href}
                 href={item.href}
-                target="_blank"
                 className={cn(
                   'px-4 h-11 flex items-center text-sm font-medium transition-colors rounded-t-lg',
                   item.highlight
