@@ -24,6 +24,8 @@ import siteCategories from '@/data/categories/site-categories.json';
  */
 
 const PAGE_TITLE = 'Gas Turbine Spare Parts by Category';
+const RFQ_HREF =
+  'https://mail.google.com/mail/?view=cm&fs=1&to=sales@aeroturbinespare.com';
 
 export const metadata: Metadata = seoMeta({
   title: PAGE_TITLE,
@@ -45,6 +47,26 @@ export const metadata: Metadata = seoMeta({
 /** The JSON stores one image path without the /images prefix; normalize defensively. */
 const normalizeImage = (src: string) =>
   src && src.startsWith('/categories/') ? `/images${src}` : src;
+
+/** Sourcing steps are a true sequence, so they get a numbered timeline. */
+const STEPS = [
+  {
+    title: 'Search or submit an RFQ',
+    body: 'Search by part number, or share the turbine model, quantity and application.',
+  },
+  {
+    title: 'Review the quote',
+    body: 'Confirm current pricing, availability, lead time and documentation for the specific part.',
+  },
+  {
+    title: 'Check fitment and documents',
+    body: 'Review supporting documents, shipping details and terms before ordering.',
+  },
+  {
+    title: 'Confirm delivery',
+    body: 'Provide the destination so shipping options can be reviewed with the order.',
+  },
+];
 
 export default function CategoriesPage() {
   const stats = getCatalogStats();
@@ -80,6 +102,12 @@ export default function CategoriesPage() {
     totalParts: stats.products,
     groups: groupSummaries,
   });
+
+  const headlineStats = [
+    { value: stats.products.toLocaleString('en-US'), label: 'part numbers indexed' },
+    { value: categories.length.toLocaleString('en-US'), label: 'categories' },
+    { value: groups.length.toLocaleString('en-US'), label: 'platform and system groups' },
+  ];
 
   return (
     <div className="flex min-h-screen flex-col bg-[#F8F9FC]">
@@ -122,64 +150,138 @@ export default function CategoriesPage() {
           groups={groups}
           totalParts={stats.products}
         >
-          {/* Server-rendered: answer-first guide + group summary */}
-          <section className="border-t border-slate-200 bg-white">
-            <div className="mx-auto grid max-w-7xl gap-10 px-4 py-12 sm:px-6 lg:grid-cols-2 lg:px-8">
-              <div>
-                <h2 className="text-xl font-extrabold text-[#0A1628]">
-                  How to source a turbine spare part
+          {/* Server-rendered: sourcing guide on a light panel */}
+          <section
+            aria-labelledby="sourcing-heading"
+            className="relative overflow-hidden border-t border-slate-200 bg-[#F8F9FC] text-[#0A1628]"
+          >
+            {/* One soft glow, the only decorative effect on the page */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -right-40 -top-40 h-[28rem] w-[28rem] rounded-full bg-orange/15 blur-3xl"
+            />
+
+            <div className="relative mx-auto grid max-w-7xl gap-14 px-4 py-16 sm:px-6 lg:grid-cols-5 lg:gap-16 lg:px-8 lg:py-24">
+              <div className="lg:col-span-2">
+                <h2
+                  id="sourcing-heading"
+                  className="text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl"
+                >
+                  From part number to purchase order in four steps
                 </h2>
-                <p className="mt-3 text-sm leading-6 text-slate-600">
+                <p className="mt-4 max-w-md text-base leading-7 text-slate-600">
                   Find the category for your platform, confirm the part number, then request a
                   quote. Availability is confirmed per request, not assumed from the listing.
                 </p>
-                <ol className="mt-5 list-decimal space-y-3 pl-5 text-sm leading-6 text-slate-600">
-                  <li>
-                    <strong className="text-[#0A1628]">Search or submit an RFQ.</strong> Search by
-                    part number, or share the turbine model, quantity and application.
-                  </li>
-                  <li>
-                    <strong className="text-[#0A1628]">Review the quote.</strong> Confirm current
-                    pricing, availability, lead time and documentation for the specific part.
-                  </li>
-                  <li>
-                    <strong className="text-[#0A1628]">Check fitment and documents.</strong>{' '}
-                    Review supporting documents, shipping details and terms before ordering.
-                  </li>
-                  <li>
-                    <strong className="text-[#0A1628]">Confirm delivery.</strong> Provide the
-                    destination so shipping options can be reviewed with the order.
-                  </li>
-                </ol>
-                <p className="mt-5 text-sm text-slate-600">
-                  Need a legacy or discontinued item? Read the{' '}
-                  <Link href="/rare-parts" className="font-bold text-orange hover:underline">
-                    hard-to-source parts guide
-                  </Link>{' '}
-                  or{' '}
-                  <Link href="https://mail.google.com/mail/?view=cm&fs=1&to=sales@aeroturbinespare.com" className="font-bold text-orange hover:underline">
-                    submit an RFQ
+
+                <div className="mt-8 flex flex-wrap gap-3">
+                  <a
+                    href={RFQ_HREF}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center rounded-lg bg-orange px-5 py-3 text-sm font-bold text-white shadow-lg shadow-orange/25 transition hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A1628]"
+                  >
+                    Submit an RFQ
+                  </a>
+                  <Link
+                    href="/rare-parts"
+                    className="inline-flex items-center rounded-lg border border-slate-300 bg-white px-5 py-3 text-sm font-bold text-[#0A1628] transition hover:border-[#0A1628] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A1628]"
+                  >
+                    Hard-to-source parts guide
                   </Link>
-                  .
+                </div>
+                <p className="mt-4 text-sm text-slate-500">
+                  Need a legacy or discontinued item? Start with the guide.
                 </p>
               </div>
 
-              <div>
-                <h2 className="text-xl font-extrabold text-[#0A1628]">Category groups</h2>
-                <dl className="mt-5 space-y-4">
-                  {groupSummaries.map((group) => (
-                    <div key={group.name}>
-                      <dt className="text-sm font-bold text-[#0A1628]">
-                        {group.name}{' '}
-                        <span className="font-medium text-slate-400">({group.count})</span>
-                      </dt>
-                      <dd className="mt-0.5 text-sm leading-6 text-slate-600">
-                        {GROUP_DESCRIPTIONS[group.name] ?? 'Turbine parts and components'}
-                      </dd>
+              {/* Timeline: a real sequence, so numbered markers are justified */}
+              <ol className="relative lg:col-span-3">
+                <span
+                  aria-hidden="true"
+                  className="absolute bottom-6 left-[1.4rem] top-6 w-px bg-gradient-to-b from-orange via-slate-300 to-transparent"
+                />
+                {STEPS.map((step, index) => (
+                  <li key={step.title} className="relative flex gap-5 pb-8 last:pb-0">
+                    <span className="relative z-10 flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-orange/60 bg-white text-sm font-extrabold text-orange shadow-sm">
+                      {index + 1}
+                    </span>
+                    <div className="flex-1 rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition hover:border-orange/50 hover:shadow-md">
+                      <h3 className="text-base font-bold text-[#0A1628]">{step.title}</h3>
+                      <p className="mt-1.5 text-sm leading-6 text-slate-600">{step.body}</p>
                     </div>
-                  ))}
-                </dl>
+                  </li>
+                ))}
+              </ol>
+            </div>
+
+            {/* Real catalog figures, pinned to the bottom edge of the panel */}
+            <dl className="relative border-t border-slate-200 bg-white/70 backdrop-blur-sm">
+              <div className="mx-auto grid max-w-7xl grid-cols-1 divide-y divide-slate-200 px-4 sm:grid-cols-3 sm:divide-x sm:divide-y-0 sm:px-6 lg:px-8">
+                {headlineStats.map((stat) => (
+                  <div key={stat.label} className="flex items-baseline gap-3 px-2 py-6 sm:px-8">
+                    <dd className="order-1 text-3xl font-extrabold tabular-nums text-[#0A1628]">
+                      {stat.value}
+                    </dd>
+                    <dt className="order-2 text-sm text-slate-500">{stat.label}</dt>
+                  </div>
+                ))}
               </div>
+            </dl>
+          </section>
+
+          {/* Server-rendered: category groups */}
+          <section aria-labelledby="groups-heading" className="bg-white">
+            <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
+              <div className="max-w-2xl">
+                <h2
+                  id="groups-heading"
+                  className="text-2xl font-extrabold tracking-tight text-[#0A1628] sm:text-3xl"
+                >
+                  Browse by platform and system
+                </h2>
+                <p className="mt-3 text-base leading-7 text-slate-600">
+                  Every category belongs to one of {groups.length} groups. Pick the group that
+                  matches your turbine or subsystem.
+                </p>
+              </div>
+
+              <dl className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                {groupSummaries.map((group) => (
+                  <div
+                    key={group.name}
+                    className="group relative overflow-hidden rounded-2xl border border-slate-200 bg-[#F8F9FC] p-6 transition hover:-translate-y-0.5 hover:border-orange/50 hover:bg-white hover:shadow-xl hover:shadow-slate-900/5"
+                  >
+                    <span
+                      aria-hidden="true"
+                      className="absolute inset-y-0 left-0 w-1 bg-orange/0 transition group-hover:bg-orange"
+                    />
+                    <div className="flex items-start justify-between gap-4">
+                      <dt className="text-base font-bold leading-snug text-[#0A1628]">
+                        {group.name}
+                      </dt>
+                      <span className="shrink-0 rounded-full bg-[#0A1628] px-2.5 py-1 text-xs font-bold tabular-nums text-white">
+                        {group.count} {group.count === 1 ? 'category' : 'categories'}
+                      </span>
+                    </div>
+                    <dd className="mt-3 text-sm leading-6 text-slate-600">
+                      {GROUP_DESCRIPTIONS[group.name] ?? 'Turbine parts and components'}
+                    </dd>
+                    {group.examples.length > 0 && (
+                      <dd className="mt-4 flex flex-wrap gap-1.5">
+                        {group.examples.map((name) => (
+                          <span
+                            key={name}
+                            className="rounded-md border border-slate-200 bg-white px-2 py-1 text-xs font-medium text-slate-600"
+                          >
+                            {name}
+                          </span>
+                        ))}
+                      </dd>
+                    )}
+                  </div>
+                ))}
+              </dl>
             </div>
           </section>
 

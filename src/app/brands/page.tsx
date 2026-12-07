@@ -8,7 +8,7 @@ import Footer from '@/components/layout/Footer';
 import { BreadcrumbJsonLd, ItemListJsonLd } from '@/components/seo/JsonLd';
 import { CollectionPageJsonLd, FaqJsonLd } from '@/components/seo/StructuredData';
 import FaqSection from '@/components/seo/FaqSection';
-import BrandsArticle from '@/app/brands/BrandsArticle';
+import BrandsArticle from '@/app/brands/AboutCompanyArticle';
 
 export const metadata: Metadata = seoMeta({
   title: 'Gas Turbine Parts Brands We Supply',

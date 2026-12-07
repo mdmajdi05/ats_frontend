@@ -115,8 +115,8 @@ export default React.memo(function Footer() {
           <div>
             <h3 className="text-white font-semibold text-sm uppercase tracking-wider mb-4">Quick Links</h3>
             <ul className="space-y-2.5">
-              {QUICK_LINKS.map((l) => (
-                <li key={l.href}>
+              {QUICK_LINKS.map((l,i) => (
+                <li key={i}>
                   <Link href={l.href} className="text-sm hover:text-orange transition-colors flex items-center gap-1.5">
                     {l.label}
                   </Link>
