@@ -185,7 +185,7 @@ export default function QuickContactDrawer() {
       `Message:\n${messageData.message}`
     );
 
-    const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=sales@aeroturbine.com&su=${subject}&body=${body}`;
+    const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=sales@aeroturbinespare.com&su=${subject}&body=${body}`;
 
     // Opens Gmail in a new tab
 

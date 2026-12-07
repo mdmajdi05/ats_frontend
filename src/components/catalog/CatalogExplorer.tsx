@@ -635,7 +635,7 @@ export default function CatalogExplorer({
                           View <ArrowRight className="h-3 w-3" />
                         </Link>
                         <Link
-                          href={`https://mail.google.com/mail/?view=cm&fs=1&to=sales@aeroturbines.com&su=${product.title}`}
+                          href={`https://mail.google.com/mail/?view=cm&fs=1&to=sales@aeroturbinespare.com&su=${product.title}`}
                           target='_blank'
                           className="flex-1 rounded-lg bg-navy py-2 text-center text-[10px] font-bold text-white transition hover:bg-navy-light"
                         >
