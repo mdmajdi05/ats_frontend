@@ -125,13 +125,18 @@ export default function LeadMagnetPopup() {
         aria-describedby="lead-popup-copy"
         className="relative flex max-h-[94vh] w-full max-w-[940px] overflow-hidden rounded-t-[24px] bg-white shadow-[0_30px_100px_rgba(0,0,0,0.45)] sm:rounded-[24px]"
       >
+        {/*
+          Close button. The image panel is hidden on mobile, so the button always sits on
+          a white surface there. It uses dark-on-light colours at every size (the old
+          white-on-white mobile style made the icon invisible).
+        */}
         <button
           type="button"
           onClick={() => setOpen(false)}
           aria-label="Close sourcing prompt"
-          className="absolute right-3 top-3 z-20 flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-white/10 text-white transition hover:bg-white/20 sm:bg-slate-100 sm:text-slate-500 sm:hover:bg-slate-200"
+          className="absolute right-3 top-3 z-20 flex h-10 w-10 items-center justify-center rounded-full border border-slate-200 bg-slate-100 text-slate-600 shadow-sm transition hover:bg-slate-200 hover:text-navy focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange sm:h-9 sm:w-9"
         >
-          <X className="h-4 w-4" />
+          <X className="h-5 w-5 sm:h-4 sm:w-4" strokeWidth={2.5} />
         </button>
 
         {/* Related imagery panel */}
@@ -186,7 +191,8 @@ export default function LeadMagnetPopup() {
             </div>
           ) : (
             <>
-              <p className="flex items-center gap-2 text-[10px] font-extrabold uppercase tracking-[1.3px] text-orange">
+              {/* pr-10 keeps the label clear of the close button on small screens */}
+              <p className="flex items-center gap-2 pr-10 text-[10px] font-extrabold uppercase tracking-[1.3px] text-orange sm:pr-0">
                 <Clock3 className="h-3.5 w-3.5" /> Personal sourcing help
               </p>
               <h2 id="lead-popup-title" className="mt-3 text-[27px] font-extrabold leading-[1.12] tracking-tight text-navy sm:text-[30px]">

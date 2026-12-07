@@ -99,7 +99,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${jetbrainsMono.variable} h-full text-[87.5%] md:text-[81.25%] lg:text-[75%]`}
+      className={`${inter.variable} ${jetbrainsMono.variable} h-full text-[87.5%] md:text-[87.5%] lg:text-[93.75%]`}
     >
       <head>
         <link rel="preconnect" href="https://googletagmanager.com" />
