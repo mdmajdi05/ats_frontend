@@ -442,24 +442,24 @@ export default function CatalogExplorer({
                 <Link
                   key={tile.slug}
                   href={tile.href}
-                  className="group flex min-h-[132px] flex-col overflow-hidden rounded-xl border border-silver bg-white text-center transition hover:-translate-y-1 hover:border-orange/40 hover:shadow-lg"
+                  className="group flex min-h-[132px] flex-col rounded-xl border border-silver bg-white p-3 text-left transition hover:-translate-y-1 hover:border-orange/40 hover:shadow-lg"
                 >
-                  {tile.image ? (
-                    <img
-                      src={tile.image}
-                      alt={tile.name}
-                      loading="lazy"
-                      className="h-[72px] w-full object-cover transition duration-300 group-hover:scale-105"
+                  {/* Title: top left */}
+                  <span className="text-[11px] font-bold leading-tight text-navy">{tile.name}</span>
+
+                  {/* Icon: centred in the space between the title and the count */}
+                  <span
+                    aria-hidden="true"
+                    className="flex flex-1 items-center justify-center py-2 text-orange"
+                  >
+                    <Package
+                      className="h-9 w-9 transition-transform duration-300 group-hover:scale-110"
+                      strokeWidth={1.4}
                     />
-                  ) : (
-                    <span className="flex h-[72px] w-full items-center justify-center bg-bg text-orange">
-                      <Package className="h-8 w-8" strokeWidth={1.2} />
-                    </span>
-                  )}
-                  <span className="px-2 pt-2 text-[11px] font-bold leading-tight text-navy">
-                    {tile.name}
                   </span>
-                  <span className="mt-auto px-2 pb-2 pt-1 text-[10px] text-text-muted">
+
+                  {/* Count: bottom left */}
+                  <span className="text-[10px] text-text-muted">
                     {tile.count.toLocaleString('en-US')} {tile.count === 1 ? 'part' : 'parts'}
                   </span>
                 </Link>
@@ -570,159 +570,154 @@ export default function CatalogExplorer({
                   <QuerySourceCard query={search} brand={fallbackBrand} compact />
                 )}
                 {view === 'grid' ? (
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-                {products.map((product) => (
-                  <article
-                    key={product.id}
-                    className="group relative flex min-h-[250px] flex-col rounded-2xl border border-silver bg-white p-3 shadow-sm transition hover:-translate-y-1 hover:border-orange/40 hover:shadow-lg"
-                  >
-                    <button
-                      type="button"
-                      onClick={() => toggleFavorite(product.id)}
-                      aria-label={favorites.includes(product.id) ? 'Remove from shortlist' : 'Add to shortlist'}
-                      aria-pressed={favorites.includes(product.id)}
-                      className="absolute right-3 top-3 z-10 rounded-full border border-silver bg-white p-1.5 text-slate-400 shadow-sm hover:text-red-500"
-                    >
-                      <Heart
-                        className={cn('h-4 w-4', favorites.includes(product.id) && 'text-red-500')}
-                        fill={favorites.includes(product.id) ? '#ef4444' : 'none'}
-                      />
-                    </button>
+                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+                    {products.map((product) => (
+                      <article
+                        key={product.id}
+                        className="group relative flex min-h-[250px] flex-col rounded-2xl border border-silver bg-white p-3 shadow-sm transition hover:-translate-y-1 hover:border-orange/40 hover:shadow-lg"
+                      >
+                        <button
+                          type="button"
+                          onClick={() => toggleFavorite(product.id)}
+                          aria-label={favorites.includes(product.id) ? 'Remove from shortlist' : 'Add to shortlist'}
+                          aria-pressed={favorites.includes(product.id)}
+                          className="absolute right-3 top-3 z-10 rounded-full border border-silver bg-white p-1.5 text-slate-400 shadow-sm hover:text-red-500"
+                        >
+                          <Heart
+                            className={cn('h-4 w-4', favorites.includes(product.id) && 'text-red-500')}
+                            fill={favorites.includes(product.id) ? '#ef4444' : 'none'}
+                          />
+                        </button>
 
-                    <Link
-                      href={`/products/${product.slug || product.id}`}
-                      className="flex h-[118px] w-full items-center justify-center overflow-hidden rounded-xl bg-bg"
-                    >
-                      <img
-                        src={product.image}
-                        alt={product.title}
-                        loading="lazy"
-                        className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
-                      />
-                    </Link>
-
-                    <div className="flex min-w-0 flex-1 flex-col px-1">
-                      <Link href={`/products/${product.slug || product.id}`}>
-                        <h3 className="mt-2 line-clamp-2 min-h-[34px] pr-5 text-xs font-extrabold leading-relaxed text-navy hover:text-orange">
-                          {product.title}
-                        </h3>
-                      </Link>
-                      <p className="mt-1 truncate font-mono text-[11px] text-text-muted">
-                        {product.partNumber}
-                      </p>
-                      {showBrand && (
-                        <div className="mt-2">
-                          <Link
-                            href={`/brands/${product.brandSlug}`}
-                            className="inline-flex max-w-full truncate rounded-md border border-orange/20 bg-orange/5 px-2 py-0.5 text-[10px] font-semibold text-orange hover:border-orange/40"
-                          >
-                            {product.brand}
-                          </Link>
-                        </div>
-                      )}
-                      <p className="mt-1.5 truncate text-[10px] text-slate-400">
-                        {product.categoryName} · {product.condition}
-                      </p>
-                      <div className="mt-2 flex items-center gap-1 text-[10px] font-semibold text-emerald-600">
-                        <CheckCircle2 className="h-3 w-3" />
-                        {product.stock === 'In Stock' ? 'In stock' : 'Available on request'}
-                      </div>
-                      <div className="mt-2 flex gap-1.5">
                         <Link
                           href={`/products/${product.slug || product.id}`}
-                          className="flex flex-1 items-center justify-center gap-1 rounded-lg border border-orange py-2 text-[10px] font-bold text-orange transition hover:bg-orange hover:text-white"
+                          className="flex h-[118px] w-full items-center justify-center overflow-hidden rounded-xl bg-bg"
                         >
-                          View <ArrowRight className="h-3 w-3" />
+                          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-package preview-icon"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z" /><path d="M12 22V12" /><polyline points="3.29 7 12 12 20.71 7" /><path d="m7.5 4.27 9 5.15" /></svg>
                         </Link>
-                        <Link
-                          href={`https://mail.google.com/mail/?view=cm&fs=1&to=sales@aeroturbinespare.com&su=${product.title}`}
-                          target='_blank'
-                          className="flex-1 rounded-lg bg-navy py-2 text-center text-[10px] font-bold text-white transition hover:bg-navy-light"
-                        >
-                          Quote
-                        </Link>
-                      </div>
-                    </div>
-                  </article>
-                ))}
-              </div>
-            ) : (
-              <div className="relative overflow-x-auto rounded-2xl border border-silver bg-white shadow-sm">
-                <table className="w-full min-w-[880px] border-collapse text-left text-xs">
-                  <caption className="sr-only">
-                    {entityName} part numbers with part type, condition, availability and links to request a quote.
-                  </caption>
-                  <thead className="bg-bg text-[10px] uppercase tracking-wider text-text-muted">
-                    <tr>
-                      <th scope="col" className="sticky left-0 z-10 border-r border-silver bg-bg px-4 py-3 font-bold">
-                        Part Number
-                      </th>
-                      <th scope="col" className="px-4 py-3 font-bold">Description</th>
-                      {showBrand && <th scope="col" className="px-4 py-3 font-bold">Brand</th>}
-                      <th scope="col" className="px-4 py-3 font-bold">Type</th>
-                      <th scope="col" className="px-4 py-3 font-bold">Condition</th>
-                      <th scope="col" className="px-4 py-3 font-bold">Availability</th>
-                      <th scope="col" className="px-4 py-3 text-right font-bold">
-                        <span className="sr-only">Actions</span>
-                      </th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-silver">
-                    {products.map((product) => (
-                      <tr key={product.id} className="group align-middle transition hover:bg-bg">
-                        <td className="sticky left-0 z-[1] whitespace-nowrap border-r border-silver bg-white px-4 py-3 font-mono text-[11px] font-semibold text-navy group-hover:bg-bg">
-                          <Link href={`/products/${product.slug || product.id}`} className="hover:text-orange">
+
+                        <div className="flex min-w-0 flex-1 flex-col px-1">
+                          <Link href={`/products/${product.slug || product.id}`}>
+                            <h3 className="mt-2 line-clamp-2 min-h-[34px] pr-5 text-xs font-extrabold leading-relaxed text-navy hover:text-orange">
+                              {product.title}
+                            </h3>
+                          </Link>
+                          <p className="mt-1 truncate font-mono text-[11px] text-text-muted">
                             {product.partNumber}
-                          </Link>
-                        </td>
-                        <td className="px-4 py-3">
-                          <Link href={`/products/${product.slug || product.id}`} className="font-semibold text-navy hover:text-orange">
-                            {product.title}
-                          </Link>
-                          <span className="mt-0.5 block text-[10px] text-slate-400">
-                            NSN {product.nsn} · CAGE {product.cage}
-                          </span>
-                        </td>
-                        {showBrand && (
-                          <td className="whitespace-nowrap px-4 py-3">
-                            <Link
-                              href={`/brands/${product.brandSlug}`}
-                              className="inline-flex rounded-md border border-orange/20 bg-orange/5 px-2 py-0.5 text-[10px] font-semibold text-orange hover:border-orange/40"
-                            >
-                              {product.brand}
-                            </Link>
-                          </td>
-                        )}
-                        <td className="whitespace-nowrap px-4 py-3 text-text-muted">{product.type}</td>
-                        <td className="whitespace-nowrap px-4 py-3 text-text-muted">{product.condition}</td>
-                        <td className="whitespace-nowrap px-4 py-3">
-                          <span className="inline-flex items-center gap-1.5 text-[10px] font-semibold text-emerald-600">
+                          </p>
+                          {showBrand && (
+                            <div className="mt-2">
+                              <Link
+                                href={`/brands/${product.brandSlug}`}
+                                className="inline-flex max-w-full truncate rounded-md border border-orange/20 bg-orange/5 px-2 py-0.5 text-[10px] font-semibold text-orange hover:border-orange/40"
+                              >
+                                {product.brand}
+                              </Link>
+                            </div>
+                          )}
+                          <p className="mt-1.5 truncate text-[10px] text-slate-400">
+                            {product.categoryName} · {product.condition}
+                          </p>
+                          <div className="mt-2 flex items-center gap-1 text-[10px] font-semibold text-emerald-600">
                             <CheckCircle2 className="h-3 w-3" />
-                            {product.stock}
-                          </span>
-                        </td>
-                        <td className="whitespace-nowrap px-4 py-3">
-                          <div className="flex items-center justify-end gap-1.5">
-                            <Link
-                              href={quoteHref(product.id)}
-                              className="rounded-md bg-navy px-2.5 py-1.5 text-[10px] font-bold text-white hover:bg-navy-light"
-                            >
-                              Quote
-                            </Link>
+                            {product.stock === 'In Stock' ? 'In stock' : 'Available on request'}
+                          </div>
+                          <div className="mt-2 flex gap-1.5">
                             <Link
                               href={`/products/${product.slug || product.id}`}
-                              className="inline-flex items-center gap-1 rounded-md border border-silver-dark px-2.5 py-1.5 text-[10px] font-bold text-navy hover:border-orange/40"
+                              className="flex flex-1 items-center justify-center gap-1 rounded-lg border border-orange py-2 text-[10px] font-bold text-orange transition hover:bg-orange hover:text-white"
                             >
                               View <ArrowRight className="h-3 w-3" />
                             </Link>
+                            <Link
+                              href={`https://mail.google.com/mail/?view=cm&fs=1&to=sales@aeroturbinespare.com&su=${product.title}`}
+                              target='_blank'
+                              className="flex-1 rounded-lg bg-navy py-2 text-center text-[10px] font-bold text-white transition hover:bg-navy-light"
+                            >
+                              Quote
+                            </Link>
                           </div>
-                        </td>
-                      </tr>
+                        </div>
+                      </article>
                     ))}
-                  </tbody>
-                </table>
-              </div>
-              )}
+                  </div>
+                ) : (
+                  <div className="relative overflow-x-auto rounded-2xl border border-silver bg-white shadow-sm">
+                    <table className="w-full min-w-[880px] border-collapse text-left text-xs">
+                      <caption className="sr-only">
+                        {entityName} part numbers with part type, condition, availability and links to request a quote.
+                      </caption>
+                      <thead className="bg-bg text-[10px] uppercase tracking-wider text-text-muted">
+                        <tr>
+                          <th scope="col" className="sticky left-0 z-10 border-r border-silver bg-bg px-4 py-3 font-bold">
+                            Part Number
+                          </th>
+                          <th scope="col" className="px-4 py-3 font-bold">Description</th>
+                          {showBrand && <th scope="col" className="px-4 py-3 font-bold">Brand</th>}
+                          <th scope="col" className="px-4 py-3 font-bold">Type</th>
+                          <th scope="col" className="px-4 py-3 font-bold">Condition</th>
+                          <th scope="col" className="px-4 py-3 font-bold">Availability</th>
+                          <th scope="col" className="px-4 py-3 text-right font-bold">
+                            <span className="sr-only">Actions</span>
+                          </th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-silver">
+                        {products.map((product) => (
+                          <tr key={product.id} className="group align-middle transition hover:bg-bg">
+                            <td className="sticky left-0 z-[1] whitespace-nowrap border-r border-silver bg-white px-4 py-3 font-mono text-[11px] font-semibold text-navy group-hover:bg-bg">
+                              <Link href={`/products/${product.slug || product.id}`} className="hover:text-orange">
+                                {product.partNumber}
+                              </Link>
+                            </td>
+                            <td className="px-4 py-3">
+                              <Link href={`/products/${product.slug || product.id}`} className="font-semibold text-navy hover:text-orange">
+                                {product.title}
+                              </Link>
+                              <span className="mt-0.5 block text-[10px] text-slate-400">
+                                NSN {product.nsn} · CAGE {product.cage}
+                              </span>
+                            </td>
+                            {showBrand && (
+                              <td className="whitespace-nowrap px-4 py-3">
+                                <Link
+                                  href={`/brands/${product.brandSlug}`}
+                                  className="inline-flex rounded-md border border-orange/20 bg-orange/5 px-2 py-0.5 text-[10px] font-semibold text-orange hover:border-orange/40"
+                                >
+                                  {product.brand}
+                                </Link>
+                              </td>
+                            )}
+                            <td className="whitespace-nowrap px-4 py-3 text-text-muted">{product.type}</td>
+                            <td className="whitespace-nowrap px-4 py-3 text-text-muted">{product.condition}</td>
+                            <td className="whitespace-nowrap px-4 py-3">
+                              <span className="inline-flex items-center gap-1.5 text-[10px] font-semibold text-emerald-600">
+                                <CheckCircle2 className="h-3 w-3" />
+                                {product.stock}
+                              </span>
+                            </td>
+                            <td className="whitespace-nowrap px-4 py-3">
+                              <div className="flex items-center justify-end gap-1.5">
+                                <Link
+                                  href={quoteHref(product.id)}
+                                  className="rounded-md bg-navy px-2.5 py-1.5 text-[10px] font-bold text-white hover:bg-navy-light"
+                                >
+                                  Quote
+                                </Link>
+                                <Link
+                                  href={`/products/${product.slug || product.id}`}
+                                  className="inline-flex items-center gap-1 rounded-md border border-silver-dark px-2.5 py-1.5 text-[10px] font-bold text-navy hover:border-orange/40"
+                                >
+                                  View <ArrowRight className="h-3 w-3" />
+                                </Link>
+                              </div>
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                )}
               </>
             )}
           </div>

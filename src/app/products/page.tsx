@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { seoMeta } from '@/lib/seo';
+import { Package } from 'lucide-react';
 import {
   CATALOG_PER_PAGE,
   filterCatalog,
@@ -160,8 +161,8 @@ export default async function CatalogPage({ searchParams }: CatalogPageProps) {
 
   const fallbackBrand = effectiveSearch
     ? brands.find((item) =>
-        effectiveSearch.toLowerCase().includes(item.name.toLowerCase()),
-      )?.name
+      effectiveSearch.toLowerCase().includes(item.name.toLowerCase()),
+    )?.name
     : undefined;
 
   const filteredActive = Boolean(
@@ -241,22 +242,28 @@ export default async function CatalogPage({ searchParams }: CatalogPageProps) {
                 <Link
                   key={item.slug}
                   href={`/categories/${item.slug}`}
-                  className="group overflow-hidden rounded-xl border border-silver bg-white transition hover:-translate-y-1 hover:border-orange/40 hover:shadow-lg"
+                  className="group flex min-h-[132px] flex-col rounded-xl border border-silver bg-white p-3 text-left transition hover:-translate-y-1 hover:border-orange/40 hover:shadow-lg"
                 >
-                  <img
-                    src={item.image}
-                    alt={item.name}
-                    loading="lazy"
-                    className="h-24 w-full object-cover transition duration-300 group-hover:scale-105"
-                  />
-                  <div className="p-3">
-                    <strong className="line-clamp-2 block text-xs font-bold leading-tight text-navy">
-                      {item.name}
-                    </strong>
-                    <small className="mt-1 block text-[10px] text-text-muted">
-                      {item.count.toLocaleString('en-US')} parts
-                    </small>
-                  </div>
+                  {/* Title: top left */}
+                  <strong className="line-clamp-2 block text-xs font-bold leading-tight text-navy">
+                    {item.name}
+                  </strong>
+
+                  {/* Icon: centred in the space between the title and the count */}
+                  <span
+                    aria-hidden="true"
+                    className="flex flex-1 items-center justify-center py-2 text-orange"
+                  >
+                    <Package
+                      className="h-9 w-9 transition-transform duration-300 group-hover:scale-110"
+                      strokeWidth={1.4}
+                    />
+                  </span>
+
+                  {/* Count: bottom left */}
+                  <small className="block text-[10px] text-text-muted">
+                    {item.count.toLocaleString('en-US')} {item.count === 1 ? 'part' : 'parts'}
+                  </small>
                 </Link>
               ))}
             </div>
