@@ -363,7 +363,7 @@ export default async function BrandPage({ params, searchParams }: BrandPageProps
                 <Link href="/categories" className="font-bold text-orange hover:underline">
                   All categories →
                 </Link>
-                <Link href="/rfq" className="font-bold text-orange hover:underline">
+                <Link href="https://mail.google.com/mail/?view=cm&fs=1&to=sales@aeroturbinespare.com" target='_blank' className="font-bold text-orange hover:underline">
                   Request a quote →
                 </Link>
               </div>

@@ -8,6 +8,7 @@ import Footer from '@/components/layout/Footer';
 import { BreadcrumbJsonLd, ItemListJsonLd } from '@/components/seo/JsonLd';
 import { CollectionPageJsonLd, FaqJsonLd } from '@/components/seo/StructuredData';
 import FaqSection from '@/components/seo/FaqSection';
+import BrandsArticle from '@/app/brands/BrandsArticle';
 
 export const metadata: Metadata = seoMeta({
   title: 'Gas Turbine Parts Brands We Supply',
@@ -223,6 +224,12 @@ export default function BrandsPage() {
             </ul>
           </div>
         </section>
+        <BrandsArticle
+          brandCount={brands.length}
+          totalParts={stats.products}
+          categoryCount={categories.length}
+          topBrands={topRows.slice(0, 6).map(({ brand }) => brand.name)}
+        />
 
         <FaqSection faqs={faqs} title="Turbine parts brands: frequently asked questions" />
       </main>
