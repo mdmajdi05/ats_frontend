@@ -1336,3 +1336,38 @@ body {
   .text-\[34px\] { font-size: calc(34px * (1 + (var(--fs-scale) - 1) * 0.6)); }
   .md\:text-\[46px\] { font-size: calc(46px * (1 + (var(--fs-scale) - 1) * 0.6)); }
 }
+
+/* ══════════════════════════════════════════════════════════════
+   LARGE-SCREEN PADDING TRIM  (viewport wider than 1536px only)
+   Shrinks vertical section padding, card padding and big gaps/margins.
+   Keep at the very end, unlayered, so it beats Tailwind utilities.
+   Tune the --pad-scale values to taste (1 = original spacing).
+   ══════════════════════════════════════════════════════════════ */
+@media (min-width: 1536px) { :root { --pad-scale: 0.8;  } }  /* EliteBook+ */
+@media (min-width: 1700px) { :root { --pad-scale: 0.7;  } }
+@media (min-width: 1920px) { :root { --pad-scale: 0.65; } }  /* Full HD+ */
+@media (min-width: 2560px) { :root { --pad-scale: 0.55; } }  /* root is 18px here */
+
+@media (min-width: 1536px) {
+  /* Section vertical padding */
+  .py-10 { padding-block: calc(2.5rem * var(--pad-scale)); }
+  .py-12 { padding-block: calc(3rem   * var(--pad-scale)); }
+  .py-14, .md\:py-14 { padding-block: calc(3.5rem * var(--pad-scale)); }
+  .py-16, .md\:py-16, .lg\:py-16 { padding-block: calc(4rem * var(--pad-scale)); }
+  .py-20, .md\:py-20, .lg\:py-20 { padding-block: calc(5rem * var(--pad-scale)); }
+  .py-24, .md\:py-24, .lg\:py-24 { padding-block: calc(6rem * var(--pad-scale)); }
+
+  /* Card / panel padding */
+  .p-5 { padding: calc(1.25rem * var(--pad-scale)); }
+  .p-6 { padding: calc(1.5rem  * var(--pad-scale)); }
+  .md\:p-8 { padding: calc(2rem * var(--pad-scale)); }
+
+  /* Large gaps between grid columns and stacked blocks */
+  .gap-10, .lg\:gap-10 { gap: calc(2.5rem  * var(--pad-scale)); }
+  .gap-14, .lg\:gap-14 { gap: calc(3.5rem  * var(--pad-scale)); }
+  .gap-16, .lg\:gap-16 { gap: calc(4rem    * var(--pad-scale)); }
+
+  /* Large top margins between blocks */
+  .mt-10 { margin-top: calc(2.5rem * var(--pad-scale)); }
+  .mt-12 { margin-top: calc(3rem   * var(--pad-scale)); }
+}
