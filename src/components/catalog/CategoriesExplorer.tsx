@@ -409,7 +409,7 @@ export default function CategoriesExplorer({
             We source parts across any category, platform, or manufacturer.
             Submit an RFQ and our team responds within 24 hours.
           </p>
-          <div className="flex flex-wrap justify-center gap-3">
+          <div className="flex fBrowse by Product Categorylex-wrap justify-center gap-3">
             <Link
               href="https://mail.google.com/mail/?view=cm&fs=1&to=sales@aeroturbinespare.com"
               className="inline-flex items-center gap-2 px-7 py-3.5 bg-orange text-white text-sm font-bold rounded-xl hover:bg-orange-dark transition-colors shadow-lg shadow-orange/25"
@@ -443,14 +443,24 @@ function CategoryCard({
       href={`/categories/${cat.slug}`}
       className="group relative bg-white rounded-2xl border border-slate-200/80 overflow-hidden hover:border-blue-500/40 hover:shadow-[0_8px_30px_-12px_rgba(79,70,229,0.18)] hover:-translate-y-0.5 transition-all duration-300"
     >
-      <div className="relative h-36 overflow-hidden bg-slate-100">
-        <img
-          src={cat.image || `/images/categories/banner-${groupSlug(cat.group)}.jpg`}
-          alt={cat.name}
-          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
-          loading="lazy"
-          onError={(e) => { (e.target as HTMLImageElement).style.display = 'none'; }}
-        />
+      <div className="relative h-36 overflow-hidden bg-slate-100 flex items-center justify-center">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          className="lucide lucide-package preview-icon w-12 h-12 text-slate-400 group-hover:text-blue-500/70 transition-colors duration-300"
+        >
+          <path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z" />
+          <path d="M12 22V12" />
+          <polyline points="3.29 7 12 12 20.71 7" />
+          <path d="m7.5 4.27 9 5.15" />
+        </svg>
 
         <div className="absolute top-3 left-3">
           <span className={cn(

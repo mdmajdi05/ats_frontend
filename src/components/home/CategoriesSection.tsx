@@ -181,16 +181,24 @@ export default function CategoriesSection() {
                 className="group relative bg-white dark:bg-slate-800 rounded-2xl border border-silver/80 hover:border-brand/30 dark:hover:border-indigo-400/50 transition-all duration-300 hover:shadow-[0_8px_30px_-12px_rgba(79,70,229,0.15)] dark:hover:shadow-[0_8px_30px_-12px_rgba(0,0,0,0.6)] hover:-translate-y-0.5 overflow-hidden"
               >
                 {/* Category image as card header */}
-                <div className="relative h-36 overflow-hidden bg-silver/30">
-                  <img
-                    src={cat.image || `/images/categories/banner-${groupSlug(cat.group)}.jpg`}
-                    alt={cat.name}
-                    width={640}
-                    height={360}
-                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
-                    loading="lazy"
-                    onError={(e) => { (e.target as HTMLImageElement).style.display = 'none' }}
-                  />
+                <div className="relative h-36 overflow-hidden bg-silver/30 flex items-center justify-center">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    className="lucide lucide-package preview-icon w-12 h-12 text-[#4A4A6A]/40 dark:text-slate-500 group-hover:text-brand/60 dark:group-hover:text-indigo-300/70 transition-colors duration-300"
+                  >
+                    <path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z" />
+                    <path d="M12 22V12" />
+                    <polyline points="3.29 7 12 12 20.71 7" />
+                    <path d="m7.5 4.27 9 5.15" />
+                  </svg>
                   <div className="absolute top-3 left-3">
                     <span className={cn('text-[10px] font-semibold uppercase tracking-wider px-2 py-1 rounded-full shadow-sm', colors.bg, colors.text)}>
                       {cat.group}

@@ -1241,3 +1241,10 @@ body {
   background-color: #0A1628;
   color-scheme: dark;
 }
+
+@media (min-width: 1536px) {
+  [class*='max-w-[1280px]'] { max-width: 1680px; }
+}
+@media (min-width: 1920px) {
+  [class*='max-w-[1280px]'] { max-width: 1840px; }
+}
