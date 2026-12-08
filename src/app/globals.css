@@ -1698,7 +1698,7 @@ body {
   --large-font-scale: 1;
 }
 
-@media (min-width: 1920px) {
+@media (min-width: 1925px) {
   :root {
     --large-pad-scale: 0.68;
     --large-font-scale: 1.1;
