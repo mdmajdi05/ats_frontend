@@ -14,12 +14,16 @@ const API = (process.env.NEXT_PUBLIC_API_URL ?? 'https://localhost:4000/api/v1')
 // Here it works perfectly because API request will fail and then local data will be served as SSR.
 async function getPost(slug: string): Promise<BlogPost | null> {
   try {
-    const res = await fetch(`${API}/blog/posts/${slug}`, { next: { revalidate: 60 } });
-    if (res.ok) {
-      const json = await res.json();
-      if (json.data) return json.data as BlogPost;
-    }
-  } catch {}
+    // const res = await fetch(`${API}/blog/posts/${slug}`, { next: { revalidate: 60 } });
+    // if (res.ok) {
+    //   const json = await res.json();
+    //   if (json.data) return json.data as BlogPost;
+    // }
+    const local = localPosts.find((p) => p.slug === slug);
+    if (local) return local as unknown as BlogPost;
+    return null;
+
+  } catch { }
   const local = localPosts.find((p) => p.slug === slug);
   if (local) return local as unknown as BlogPost;
   return null;
@@ -27,14 +31,18 @@ async function getPost(slug: string): Promise<BlogPost | null> {
 
 async function getRelatedPosts(currentSlug: string, limit = 3): Promise<BlogPost[]> {
   try {
-    const res = await fetch(`${API}/blog/posts?limit=12&sort=publishedAt:desc`, { next: { revalidate: 300 } });
-    if (res.ok) {
-      const json = await res.json();
-      const posts = (json.data ?? []) as BlogPost[];
-      const filtered = posts.filter((p) => p.slug !== currentSlug).slice(0, limit);
-      if (filtered.length > 0) return filtered;
-    }
-  } catch {}
+    // const res = await fetch(`${API}/blog/posts?limit=12&sort=publishedAt:desc`, { next: { revalidate: 300 } });
+    // if (res.ok) {
+    //   const json = await res.json();
+    //   const posts = (json.data ?? []) as BlogPost[];
+    //   const filtered = posts.filter((p) => p.slug !== currentSlug).slice(0, limit);
+    //   if (filtered.length > 0) return filtered;
+    // }
+     return localPosts
+    .filter((p) => p.slug !== currentSlug)
+    .slice(0, limit)
+    .map((p) => p as unknown as BlogPost);
+  } catch { }
   return localPosts
     .filter((p) => p.slug !== currentSlug)
     .slice(0, limit)

@@ -1338,17 +1338,63 @@ body {
 }
 
 /* ══════════════════════════════════════════════════════════════
-   LARGE-SCREEN PADDING TRIM  (viewport wider than 1536px only)
-   Shrinks vertical section padding, card padding and big gaps/margins.
-   Keep at the very end, unlayered, so it beats Tailwind utilities.
-   Tune the --pad-scale values to taste (1 = original spacing).
+   LAYOUT SPACING  (keep at the very end, unlayered)
+   1. --gutter / --pad-scale tokens
+   2. Utilities for new markup: page-container, section-y, card-pad
+   3. Large-screen (>1536px) trim for existing Tailwind classes
    ══════════════════════════════════════════════════════════════ */
+
+/* ── 1. Tokens ─────────────────────────────────────────────── */
+:root {
+  --gutter: clamp(16px, 3vw, 40px);   /* 16px phones, 40px from ~1334px up */
+  --page-cap: 120rem;                 /* content max width */
+  --pad-scale: 1;
+}
 @media (min-width: 1536px) { :root { --pad-scale: 0.8;  } }  /* EliteBook+ */
 @media (min-width: 1700px) { :root { --pad-scale: 0.7;  } }
 @media (min-width: 1920px) { :root { --pad-scale: 0.65; } }  /* Full HD+ */
-@media (min-width: 2560px) { :root { --pad-scale: 0.55; } }  /* root is 18px here */
+@media (min-width: 2560px) { :root { --pad-scale: 0.55; --gutter: 56px; --page-cap: 150rem; } }
 
+/* ── 2. Utilities (use these in new/updated markup) ────────── */
+/* One wrapper replaces "mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10" */
+.page-container {
+  width: 100%;
+  max-width: var(--page-cap);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+/* Vertical section rhythm: 56px mobile, 80px desktop, trimmed on large screens */
+.section-y { padding-block: calc(3.5rem * var(--pad-scale)); }
+@media (min-width: 768px) { .section-y { padding-block: calc(5rem * var(--pad-scale)); } }
+/* Card/panel padding that scales without touching buttons or inputs */
+.card-pad { padding: calc(1.5rem * var(--pad-scale)); }
+@media (min-width: 768px) { .card-pad { padding: calc(2rem * var(--pad-scale)); } }
+
+/* ── 3. Large-screen trim for classes that already exist ───── */
 @media (min-width: 1536px) {
+  /* Legacy wrappers: explicit list only, so small max-w-[…] elements are safe */
+  :is(
+    [class*='max-w-7xl'], [class*='max-w-6xl'], [class*='max-w-screen'],
+    [class*='max-w-[1440px]'], [class*='max-w-[1400px]'],
+    [class*='max-w-[1320px]'], [class*='max-w-[1280px]'], .container
+  ):not(.page-container, [class*='my-auto']) {
+    max-width: min(calc(100% - 2 * var(--gutter)), var(--page-cap));
+  }
+  :is(
+    [class*='max-w-7xl'], [class*='max-w-6xl'], [class*='max-w-screen'],
+    [class*='max-w-[1440px]'], [class*='max-w-[1400px]'],
+    [class*='max-w-[1320px]'], [class*='max-w-[1280px]'], .container
+  ):not(.page-container, [class*='my-auto']):is(
+    [class*='px-3'], [class*='px-4'], [class*='px-5'], [class*='px-6'],
+    [class*='px-8'], [class*='px-10'], [class*='px-12']
+  ) {
+    max-width: min(100%, var(--page-cap));
+    padding-inline: var(--gutter);
+  }
+
+  /* Full-width hero bands with percentage side padding */
+  .md\:px-\[7\%\] { padding-inline: var(--gutter); }
+
   /* Section vertical padding */
   .py-10 { padding-block: calc(2.5rem * var(--pad-scale)); }
   .py-12 { padding-block: calc(3rem   * var(--pad-scale)); }
@@ -1363,9 +1409,9 @@ body {
   .md\:p-8 { padding: calc(2rem * var(--pad-scale)); }
 
   /* Large gaps between grid columns and stacked blocks */
-  .gap-10, .lg\:gap-10 { gap: calc(2.5rem  * var(--pad-scale)); }
-  .gap-14, .lg\:gap-14 { gap: calc(3.5rem  * var(--pad-scale)); }
-  .gap-16, .lg\:gap-16 { gap: calc(4rem    * var(--pad-scale)); }
+  .gap-10, .lg\:gap-10 { gap: calc(2.5rem * var(--pad-scale)); }
+  .gap-14, .lg\:gap-14 { gap: calc(3.5rem * var(--pad-scale)); }
+  .gap-16, .lg\:gap-16 { gap: calc(4rem   * var(--pad-scale)); }
 
   /* Large top margins between blocks */
   .mt-10 { margin-top: calc(2.5rem * var(--pad-scale)); }
