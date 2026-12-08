@@ -19,9 +19,9 @@ import { SITE_EMAIL, SITE_PHONE_WHATSAPP } from '@/lib/constants';
 const POPUP_DELAY_MS = 5000;
 
 /* Mobile: 40px tall, 16px text (stops iOS zooming into the field), tighter icon inset.
-   sm and up: the original 48px / 13px look. */
+   sm and up: the original 48px / 13px look. Dark-surface styling for the navy card. */
 const INPUT_CLASS =
-  'h-10 w-full rounded-lg border border-slate-200 bg-slate-50/70 pl-9 pr-3 text-base text-navy outline-none transition placeholder:text-slate-400 hover:border-slate-300 focus:border-orange focus:bg-white focus:ring-4 focus:ring-orange/10 sm:h-12 sm:rounded-xl sm:pl-11 sm:pr-4 sm:text-[13px]';
+  'h-10 w-full rounded-lg border border-white/15 bg-white/5 pl-9 pr-3 text-base text-white outline-none transition placeholder:text-slate-400 hover:border-white/30 focus:border-orange focus:bg-white/10 focus:ring-4 focus:ring-orange/20 sm:h-12 sm:rounded-xl sm:pl-11 sm:pr-4 sm:text-[13px] min-[2560px]:h-14 min-[2560px]:pl-12 min-[2560px]:text-[15px]';
 const ICON_CLASS =
   'pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400 transition-colors group-focus-within:text-orange sm:left-4';
 
@@ -122,7 +122,7 @@ export default function LeadMagnetPopup() {
 
   return (
     <div
-      className="fixed inset-0 z-[9999] flex items-end justify-center bg-slate-900/50 p-0 backdrop-blur-sm sm:items-center sm:p-5"
+      className="fixed inset-0 z-[9999] flex items-end justify-center bg-slate-900/60 p-0 backdrop-blur-sm sm:items-center sm:p-5 min-[2560px]:p-16"
       onMouseDown={(event) => {
         if (event.target === event.currentTarget) setOpen(false);
       }}
@@ -132,77 +132,77 @@ export default function LeadMagnetPopup() {
         aria-modal="true"
         aria-labelledby="lead-popup-title"
         aria-describedby="lead-popup-copy"
-        className="relative max-h-[88vh] w-full max-w-[480px] overflow-hidden overflow-y-auto rounded-t-2xl bg-white shadow-[0_30px_90px_-20px_rgba(10,22,40,0.35)] ring-1 ring-slate-900/5 sm:max-h-[94vh] sm:rounded-[28px]"
+        className="relative max-h-[88vh] w-full max-w-[480px] overflow-hidden overflow-y-auto rounded-t-2xl bg-navy shadow-[0_30px_90px_-20px_rgba(0,0,0,0.6)] ring-1 ring-white/10 sm:max-h-[94vh] sm:rounded-[28px] min-[2560px]:max-w-[640px]"
       >
         {/* Soft orange wash behind the header: the one decorative moment */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-orange/[0.12] via-orange/[0.04] to-transparent sm:h-48"
+          className="pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-orange/[0.18] via-orange/[0.06] to-transparent sm:h-48"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -right-16 -top-20 hidden h-56 w-56 rounded-full bg-orange/15 blur-3xl sm:block"
+          className="pointer-events-none absolute -right-16 -top-20 hidden h-56 w-56 rounded-full bg-orange/20 blur-3xl sm:block"
         />
 
         <button
           type="button"
           onClick={() => setOpen(false)}
           aria-label="Close sourcing prompt"
-          className="absolute right-2.5 top-2.5 z-20 flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 bg-white/90 text-slate-600 shadow-sm backdrop-blur transition hover:bg-slate-100 hover:text-navy focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange sm:right-3 sm:top-3"
+          className="absolute right-2.5 top-2.5 z-20 flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-white/10 text-white shadow-sm backdrop-blur transition hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange sm:right-3 sm:top-3 min-[2560px]:right-6 min-[2560px]:top-6"
         >
           <X className="h-4 w-4" strokeWidth={2.5} />
         </button>
 
-        <div className="relative px-4 pb-4 pt-5 sm:px-8 sm:pb-6 sm:pt-10">
+        <div className="relative px-4 pb-4 pt-5 sm:px-8 sm:pb-6 sm:pt-10 min-[2560px]:px-16 min-[2560px]:pb-10 min-[2560px]:pt-14">
           {sent ? (
             <div className="flex min-h-[220px] flex-col items-center justify-center text-center sm:min-h-[340px]">
-              <span className="flex h-14 w-14 items-center justify-center rounded-full bg-emerald-50 text-emerald-600 ring-4 ring-emerald-50/60 sm:h-20 sm:w-20 sm:ring-8">
+              <span className="flex h-14 w-14 items-center justify-center rounded-full bg-emerald-500/15 text-emerald-400 ring-4 ring-emerald-500/10 sm:h-20 sm:w-20 sm:ring-8">
                 <Check className="h-7 w-7 sm:h-9 sm:w-9" strokeWidth={2.5} />
               </span>
               <h2
                 id="lead-popup-title"
-                className="mt-4 text-xl font-extrabold tracking-tight text-navy sm:mt-6 sm:text-2xl"
+                className="mt-4 text-xl font-extrabold tracking-tight text-white sm:mt-6 sm:text-2xl"
               >
                 Request received
               </h2>
               <p
                 id="lead-popup-copy"
-                className="mx-auto mt-2 max-w-sm text-xs leading-relaxed text-text-muted sm:mt-3 sm:text-sm"
+                className="mx-auto mt-2 max-w-sm text-xs leading-relaxed text-slate-300 sm:mt-3 sm:text-sm"
               >
                 Our sourcing desk will review your request and reply to{' '}
-                <strong className="break-all text-navy">{email}</strong> with availability,
+                <strong className="break-all text-white">{email}</strong> with availability,
                 condition options and lead time.
               </p>
               <button
                 type="button"
                 onClick={() => setOpen(false)}
-                className="mt-5 rounded-lg bg-navy px-6 py-2.5 text-xs font-bold text-white shadow-lg shadow-navy/20 transition hover:bg-navy-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange focus-visible:ring-offset-2 sm:mt-7 sm:rounded-xl sm:px-7 sm:py-3"
+                className="mt-5 rounded-lg bg-gradient-to-r from-[#F28A33] to-[#D2620D] px-6 py-2.5 text-xs font-bold text-white shadow-lg shadow-orange/30 transition hover:brightness-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange focus-visible:ring-offset-2 focus-visible:ring-offset-navy sm:mt-7 sm:rounded-xl sm:px-7 sm:py-3"
               >
                 Continue browsing
               </button>
             </div>
           ) : (
             <>
-              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-[#F28A33] to-[#D2620D] text-white shadow-lg shadow-orange/30 ring-2 ring-white sm:h-14 sm:w-14 sm:rounded-2xl sm:ring-4">
+              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-[#F28A33] to-[#D2620D] text-white shadow-lg shadow-orange/30 ring-2 ring-navy sm:h-14 sm:w-14 sm:rounded-2xl sm:ring-4">
                 <PackageSearch className="h-5 w-5 sm:h-7 sm:w-7" />
               </span>
 
               <h2
                 id="lead-popup-title"
-                className="mt-3 pr-10 text-xl font-extrabold leading-tight tracking-tight text-navy sm:mt-5 sm:pr-8 sm:text-[30px] sm:leading-[1.1]"
+                className="mt-3 pr-10 text-xl font-extrabold leading-tight tracking-tight text-white sm:mt-5 sm:pr-8 sm:text-[30px] sm:leading-[1.1]"
               >
                 Can&apos;t find your part number?
               </h2>
               <p
                 id="lead-popup-copy"
-                className="mt-1.5 text-xs leading-relaxed text-text-muted sm:mt-3 sm:text-[13px]"
+                className="mt-1.5 text-xs leading-relaxed text-slate-300 sm:mt-3 sm:text-[13px]"
               >
                 Give us a few details and a sourcing specialist will check the exact reference for
                 you, with a part-by-part answer on condition, paperwork and lead time.
               </p>
 
               {/* Hidden on phones to keep the sheet short */}
-              <p className="mt-4 hidden items-center gap-1.5 rounded-full border border-orange/20 bg-orange/[0.07] px-3 py-1.5 text-[11px] font-semibold text-orange sm:inline-flex">
+              <p className="mt-4 hidden items-center gap-1.5 rounded-full border border-orange/30 bg-orange/10 px-3 py-1.5 text-[11px] font-semibold text-orange sm:inline-flex">
                 <Clock3 className="h-3.5 w-3.5" />
                 Typical reply within one business day
               </p>
@@ -252,7 +252,7 @@ export default function LeadMagnetPopup() {
                 <button
                   type="submit"
                   disabled={sending}
-                  className="group flex h-10 w-full items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-[#F28A33] to-[#D2620D] text-[13px] font-extrabold text-white shadow-lg shadow-orange/30 transition hover:shadow-xl hover:shadow-orange/40 hover:brightness-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-65 sm:h-12 sm:rounded-xl"
+                  className="group flex h-10 w-full items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-[#F28A33] to-[#D2620D] text-[13px] font-extrabold text-white shadow-lg shadow-orange/30 transition hover:shadow-xl hover:shadow-orange/40 hover:brightness-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange focus-visible:ring-offset-2 focus-visible:ring-offset-navy disabled:cursor-not-allowed disabled:opacity-65 sm:h-12 sm:rounded-xl min-[2560px]:h-14 min-[2560px]:text-[15px]"
                 >
                   {sending ? (
                     <>
@@ -271,16 +271,16 @@ export default function LeadMagnetPopup() {
               {error && (
                 <p
                   role="alert"
-                  className="mt-2 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-[11px] text-red-700 sm:mt-3"
+                  className="mt-2 rounded-lg border border-red-400/30 bg-red-500/10 px-3 py-2 text-[11px] text-red-200 sm:mt-3"
                 >
                   {error}
                 </p>
               )}
 
               <div className="my-3 flex items-center gap-3 text-[11px] text-slate-400 sm:my-5">
-                <span className="h-px flex-1 bg-slate-200" />
+                <span className="h-px flex-1 bg-white/15" />
                 or reach us directly
-                <span className="h-px flex-1 bg-slate-200" />
+                <span className="h-px flex-1 bg-white/15" />
               </div>
 
               {/* Two short buttons side by side on phones */}
@@ -289,7 +289,7 @@ export default function LeadMagnetPopup() {
                   href={whatsappHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex h-9 items-center justify-center gap-1.5 rounded-lg border border-emerald-200 bg-emerald-50 text-[12px] font-bold text-[#128c4a] transition hover:border-emerald-300 hover:bg-emerald-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 sm:h-11 sm:gap-2 sm:rounded-xl"
+                  className="inline-flex h-9 items-center justify-center gap-1.5 rounded-lg border border-emerald-400/30 bg-emerald-500/10 text-[12px] font-bold text-emerald-300 transition hover:border-emerald-400/50 hover:bg-emerald-500/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 sm:h-11 sm:gap-2 sm:rounded-xl min-[2560px]:h-12 min-[2560px]:text-[14px]"
                 >
                   <MessageCircle className="h-4 w-4" />
                   <span className="sm:hidden">WhatsApp</span>
@@ -299,7 +299,7 @@ export default function LeadMagnetPopup() {
                   href={emailHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex h-9 items-center justify-center gap-1.5 rounded-lg border border-slate-200 bg-white text-[12px] font-bold text-navy transition hover:border-orange/50 hover:text-orange focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange sm:h-11 sm:gap-2 sm:rounded-xl"
+                  className="inline-flex h-9 items-center justify-center gap-1.5 rounded-lg border border-white/15 bg-white/5 text-[12px] font-bold text-white transition hover:border-orange/60 hover:text-orange focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange sm:h-11 sm:gap-2 sm:rounded-xl min-[2560px]:h-12 min-[2560px]:text-[14px]"
                 >
                   <Mail className="h-4 w-4" />
                   <span className="sm:hidden">Email us</span>
@@ -311,9 +311,9 @@ export default function LeadMagnetPopup() {
         </div>
 
         {!sent && (
-          <div className="relative flex items-start gap-2 border-t border-slate-100 bg-slate-50/80 px-4 py-2.5 sm:px-8 sm:py-4">
-            <ShieldCheck className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-600 sm:h-4 sm:w-4" />
-            <p className="text-[10px] leading-snug text-text-muted sm:text-[11px]">
+          <div className="relative flex items-start gap-2 border-t border-white/10 bg-black/20 px-4 py-2.5 sm:px-8 sm:py-4 min-[2560px]:px-16 min-[2560px]:py-5">
+            <ShieldCheck className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-400 sm:h-4 sm:w-4" />
+            <p className="text-[10px] leading-snug text-slate-300 sm:text-[11px]">
               Part number and documentation are checked before any offer is made.
             </p>
           </div>

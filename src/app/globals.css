@@ -1698,15 +1698,14 @@ body {
   --large-font-scale: 1;
 }
 
-@media (min-width: 1536px) {
+@media (min-width: 1920px) {
   :root {
-    --large-pad-scale: 0.78;
-    --large-font-scale: 1.05;
+    --large-pad-scale: 0.68;
+    --large-font-scale: 1.1;
   }
 
-  /* Slightly larger overall reading size on wide screens */
   html {
-    font-size: 106.25%; /* 17px base */
+    font-size: 112.5%; /* 18px base on Full HD+ and 2K displays */
   }
 
   /* Fixed-pixel UI text commonly used in the app */
@@ -1842,16 +1841,7 @@ body {
   }
 }
 
-@media (min-width: 1920px) {
-  :root {
-    --large-pad-scale: 0.68;
-    --large-font-scale: 1.1;
-  }
 
-  html {
-    font-size: 112.5%; /* 18px base on Full HD+ and 2K displays */
-  }
-}
 
 @media (min-width: 2560px) {
   :root {
