@@ -171,14 +171,14 @@ export default function CategoriesSection() {
         )}
 
         {/* Categories grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+        <div className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,16rem),20rem))] justify-center gap-5">
           {filtered.slice(0, 12).map((cat) => {
             const colors = getGroupColor(cat.group);
             return (
               <Link
                 key={cat.id}
                 href={`/categories/${cat.slug}`}
-                className="group relative bg-white dark:bg-slate-800 rounded-2xl border border-silver/80 hover:border-brand/30 dark:hover:border-indigo-400/50 transition-all duration-300 hover:shadow-[0_8px_30px_-12px_rgba(79,70,229,0.15)] dark:hover:shadow-[0_8px_30px_-12px_rgba(0,0,0,0.6)] hover:-translate-y-0.5 overflow-hidden"
+                className="group relative w-full max-w-[20rem] bg-white dark:bg-slate-800 rounded-2xl border border-silver/80 hover:border-brand/30 dark:hover:border-indigo-400/50 transition-all duration-300 hover:shadow-[0_8px_30px_-12px_rgba(79,70,229,0.15)] dark:hover:shadow-[0_8px_30px_-12px_rgba(0,0,0,0.6)] hover:-translate-y-0.5 overflow-hidden"
               >
                 {/* Category image as card header */}
                 <div className="relative h-36 overflow-hidden bg-silver/30 flex items-center justify-center">

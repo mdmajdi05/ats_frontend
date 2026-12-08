@@ -90,8 +90,11 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  themeColor: '#0A1628',
-  colorScheme: 'dark',
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#F5F7FA' },
+    { media: '(prefers-color-scheme: dark)', color: '#0A1628' },
+  ],
+  colorScheme: 'light dark',
   interactiveWidget: 'resizes-visual',
 };
 
@@ -99,7 +102,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${jetbrainsMono.variable} h-full text-[87.5%] md:text-[81.25%] lg:text-[75%] min-[1440px]:text-[81.25%] min-[1536px]:text-[87.5%] min-[1920px]:text-[100%] min-[2560px]:text-[112.5%]`}
+      suppressHydrationWarning
+      className={`${inter.variable} ${jetbrainsMono.variable} h-full`}
     >
       <head>
         <link rel="preconnect" href="https://googletagmanager.com" />
@@ -109,7 +113,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="dns-prefetch" href="https://google-analytics.com" />
         <link rel="dns-prefetch" href="https://aeroturbinespare.com" />
       </head>
-      <body className="min-h-full flex flex-col antialiased">
+      <body className="min-h-full flex flex-col font-sans antialiased">
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[9999] focus:px-4 focus:py-2 focus:bg-[#4F46E5] focus:text-white focus:rounded-lg focus:text-sm focus:font-semibold"

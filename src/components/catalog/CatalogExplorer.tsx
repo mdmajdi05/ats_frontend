@@ -437,7 +437,7 @@ export default function CatalogExplorer({
           </div>
 
           {tiles.length > 0 && (
-            <div className="mb-7 grid grid-cols-2 gap-2.5 sm:grid-cols-3 xl:grid-cols-6">
+            <div className="mb-7 grid grid-cols-2 gap-2.5 sm:grid-cols-[repeat(auto-fill,minmax(min(100%,8.5rem),11rem))] sm:justify-start">
               {tiles.map((tile) => (
                 <Link
                   key={tile.slug}
@@ -570,7 +570,7 @@ export default function CatalogExplorer({
                   <QuerySourceCard query={search} brand={fallbackBrand} compact />
                 )}
                 {view === 'grid' ? (
-                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-[repeat(auto-fill,minmax(min(100%,15rem),17.5rem))] sm:justify-start">
                     {products.map((product) => (
                       <article
                         key={product.id}

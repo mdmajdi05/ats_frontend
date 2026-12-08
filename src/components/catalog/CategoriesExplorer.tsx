@@ -141,7 +141,7 @@ export default function CategoriesExplorer({
         <div className="absolute top-1/4 right-[10%] w-[28rem] h-[28rem] bg-[#4F46E5]/20 rounded-full blur-[120px] pointer-events-none" />
         <div className="absolute bottom-1/3 left-[5%] w-[20rem] h-[20rem] bg-[#1D4ED8]/15 rounded-full blur-[100px] pointer-events-none" />
 
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
+        <div className="relative max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
           <Breadcrumb
             items={[{ label: 'Home', href: '/' }, { label: 'Categories' }]}
             className="mb-8 [&_a]:text-white/40 [&_a:hover]:text-white/80 [&_.text-text]:text-white/60"
@@ -210,7 +210,7 @@ export default function CategoriesExplorer({
 
       {/* ── Filter Tabs ── */}
       <section className="sticky top-0 z-20 border-b border-slate-200/80 bg-white/90 backdrop-blur-xl">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center gap-1.5 overflow-x-auto py-3 scrollbar-none -mx-4 px-4 sm:mx-0 sm:px-0">
             <button
               onClick={() => setActiveGroup(null)}
@@ -248,7 +248,7 @@ export default function CategoriesExplorer({
 
       {/* ── Active Group Banner ── */}
       {activeGroup && (
-        <section className="relative h-48 sm:h-56 overflow-hidden">
+        <section className="relative h-48 sm:h-56 w-full max-w-[1920px] mx-auto overflow-hidden">
           <img
             src={getGroupMeta(activeGroup).banner || `/images/categories/banner-${groupSlug(activeGroup)}.jpg`}
             alt={activeGroup}
@@ -256,7 +256,7 @@ export default function CategoriesExplorer({
             onError={(e) => { (e.target as HTMLImageElement).style.display = 'none'; }}
           />
           <div className="absolute inset-0 bg-gradient-to-r from-[#0A1628]/90 via-[#0A1628]/60 to-transparent flex items-center">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+            <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 w-full">
               <div className="flex items-center gap-4">
                 {(() => {
                   const meta = getGroupMeta(activeGroup);
@@ -281,7 +281,7 @@ export default function CategoriesExplorer({
 
       {/* ── Results ── */}
       <section className="py-10 sm:py-14">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
           {(search || activeGroup) && (
             <div className="mb-6 flex items-center gap-3 text-sm text-slate-500">
               <span>
@@ -365,7 +365,7 @@ export default function CategoriesExplorer({
                         </button>
                       </>
                     ) : (
-                      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+                      <div className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,16rem),20rem))] justify-start gap-5">
                         {cats.map((cat) => (
                           <CategoryCard key={cat.id} cat={cat} groupMeta={meta} />
                         ))}
@@ -396,7 +396,7 @@ export default function CategoriesExplorer({
         </div>
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[30rem] h-[20rem] bg-[#4F46E5]/15 rounded-full blur-[100px] pointer-events-none" />
 
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16 text-center">
+        <div className="relative max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16 text-center">
           <div className="inline-flex items-center gap-2 bg-white/5 border border-white/10 rounded-full px-4 py-1.5 text-xs font-semibold text-white/50 mb-6">
             <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
             {/* Matches the certifications shown in the site footer. */}
@@ -409,7 +409,7 @@ export default function CategoriesExplorer({
             We source parts across any category, platform, or manufacturer.
             Submit an RFQ and our team responds within 24 hours.
           </p>
-          <div className="flex fBrowse by Product Categorylex-wrap justify-center gap-3">
+          <div className="flex flex-wrap justify-center gap-3">
             <Link
               href="https://mail.google.com/mail/?view=cm&fs=1&to=sales@aeroturbinespare.com"
               className="inline-flex items-center gap-2 px-7 py-3.5 bg-orange text-white text-sm font-bold rounded-xl hover:bg-orange-dark transition-colors shadow-lg shadow-orange/25"
@@ -441,7 +441,7 @@ function CategoryCard({
   return (
     <Link
       href={`/categories/${cat.slug}`}
-      className="group relative bg-white rounded-2xl border border-slate-200/80 overflow-hidden hover:border-blue-500/40 hover:shadow-[0_8px_30px_-12px_rgba(79,70,229,0.18)] hover:-translate-y-0.5 transition-all duration-300"
+      className="group relative w-full max-w-[20rem] bg-white rounded-2xl border border-slate-200/80 overflow-hidden hover:border-blue-500/40 hover:shadow-[0_8px_30px_-12px_rgba(79,70,229,0.18)] hover:-translate-y-0.5 transition-all duration-300"
     >
       <div className="relative h-36 overflow-hidden bg-slate-100 flex items-center justify-center">
         <svg
