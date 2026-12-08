@@ -208,7 +208,7 @@ export default function HomePage({ params }: { params: Promise<{ country?: strin
               {/* Heading */}
               <h1 className="seo-heading text-[clamp(1.1rem,5.3vw,1.875rem)] sm:text-4xl lg:text-5xl 2xl:text-6xl font-black text-white leading-[1.1] mb-6 tracking-tight">
                 <span className="block whitespace-nowrap">
-                  <span className="gradient-text">Gas Turbine</span> Parts &amp; Services
+                  <span className="gradient-text">Gas Turbine </span> Parts &amp; Services
                 </span>
                 <span className="block whitespace-nowrap">When You Need Them Most</span>
               </h1>
