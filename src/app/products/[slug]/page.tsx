@@ -1,4 +1,6 @@
 import { notFound } from 'next/navigation';
+import Header from '@/components/layout/Header';
+import Footer from '@/components/layout/Footer';
 import ProductDetail from '@/components/catalog/ProductDetail';
 import { getProductBySlug } from '@/lib/catalog-data';
 import ProductCategoryClient from './ProductCategoryClient';
@@ -17,7 +19,15 @@ export default async function ProductRoutePage({
   const { slug } = await params;
 
   const product = getProductBySlug(slug);
-  if (product) return <ProductDetail product={product} />;
+  if (product) {
+    return (
+      <>
+        <Header />
+        <ProductDetail product={product} />
+        <Footer />
+      </>
+    );
+  }
 
   const category = await getProductCategory(slug);
   if (!category) notFound();

@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { seoMeta } from '@/lib/seo';
+import { TYPE } from '@/lib/typography';
 import { getBrands, getCategories, getCatalogStats, filterCatalog } from '@/lib/catalog-data';
 import { buildBrandsIndexFaqs, fmt } from '@/lib/geo-content';
 import Header from '@/components/layout/Header';
@@ -94,13 +95,9 @@ export default function BrandsPage() {
             />
           </div>
           <div className="relative mx-auto max-w-[1440px]">
-            <p className="text-[11px] font-extrabold uppercase tracking-[0.18em] text-orange-light">
-              Brands
-            </p>
-            <h1 className="mt-3 max-w-3xl text-3xl font-bold leading-tight md:text-5xl">
-              Brands We Supply
-            </h1>
-            <p className="mt-4 max-w-2xl text-sm leading-7 text-white/70 md:text-base">
+            <p className={`${TYPE.eyebrow} text-orange-light`}>Brands</p>
+            <h1 className={`mt-3 max-w-3xl ${TYPE.h1}`}>Brands We Supply</h1>
+            <p className={`mt-4 max-w-2xl text-white/70 ${TYPE.lead}`}>
               Gas turbine and industrial spare parts from {brands.length} manufacturers across{' '}
               {stats.products.toLocaleString('en-US')} part numbers and {categories.length}{' '}
               categories. Choose a brand to filter its product range by category, part type and
@@ -109,13 +106,13 @@ export default function BrandsPage() {
             <div className="mt-6 flex flex-wrap gap-3">
               <Link
                 href="/products"
-                className="inline-flex items-center gap-2 rounded-xl bg-orange px-5 py-3 text-sm font-bold text-white transition hover:bg-brand-dark"
+                className={`inline-flex items-center gap-2 rounded-xl bg-orange px-5 py-3 text-white transition hover:bg-brand-dark ${TYPE.button}`}
               >
                 Browse the full product range →
               </Link>
               <Link
                 href="/part-numbers"
-                className="inline-flex items-center gap-2 rounded-xl border border-white/20 px-5 py-3 text-sm font-bold text-white transition hover:bg-white/10"
+                className={`inline-flex items-center gap-2 rounded-xl border border-white/20 px-5 py-3 text-white transition hover:bg-white/10 ${TYPE.button}`}
               >
                 A–Z part number index
               </Link>
@@ -147,18 +144,18 @@ export default function BrandsPage() {
                     )}
                   </span>
                   <div className="min-w-0">
-                    <h2 className="truncate text-sm font-bold text-navy group-hover:text-orange">
+                    <h2 className={`truncate text-navy group-hover:text-orange ${TYPE.h3}`}>
                       {brand.name}
                     </h2>
-                    <p className="text-[11px] text-text-muted">
+                    <p className={`text-text-muted ${TYPE.small}`}>
                       {brand.count.toLocaleString('en-US')} part numbers
                     </p>
                   </div>
                 </div>
-                <p className="mt-4 line-clamp-2 text-xs leading-relaxed text-text-muted">
+                <p className={`mt-4 line-clamp-2 text-text-muted ${TYPE.body}`}>
                   {categoryCount} categories including {categoryNames.slice(0, 3).join(', ')}.
                 </p>
-                <span className="mt-4 inline-flex items-center gap-1 text-[11px] font-bold text-orange">
+                <span className={`mt-4 inline-flex items-center gap-1 text-orange ${TYPE.small} font-bold`}>
                   Browse {brand.name} parts →
                 </span>
               </Link>
@@ -167,16 +164,16 @@ export default function BrandsPage() {
 
           {/* Extractable summary: tables are among the easiest formats for answer engines to quote */}
           <div className="mt-10 rounded-2xl border border-silver bg-white p-6">
-            <h2 className="text-lg font-extrabold text-navy">
+            <h2 className={`text-navy ${TYPE.h2Panel}`}>
               Top manufacturers by listed part numbers
             </h2>
             <div className="mt-4 overflow-x-auto">
-              <table className="w-full min-w-[560px] text-left text-sm">
+              <table className={`w-full min-w-[560px] text-left ${TYPE.body}`}>
                 <caption className="sr-only">
                   Manufacturers ranked by number of listed part numbers
                 </caption>
                 <thead>
-                  <tr className="border-b border-silver text-[11px] uppercase tracking-wider text-text-muted">
+                  <tr className={`border-b border-silver uppercase tracking-wider text-text-muted ${TYPE.small}`}>
                     <th scope="col" className="py-2 pr-4 font-bold">Manufacturer</th>
                     <th scope="col" className="py-2 pr-4 text-right font-bold">Part numbers</th>
                     <th scope="col" className="py-2 pr-4 text-right font-bold">Categories</th>
@@ -206,16 +203,16 @@ export default function BrandsPage() {
           </div>
 
           <div className="mt-10 rounded-2xl border border-silver bg-white p-6">
-            <h2 className="text-lg font-extrabold text-navy">Browse by category instead</h2>
+            <h2 className={`text-navy ${TYPE.h2Panel}`}>Browse by category instead</h2>
             <ul className="mt-4 flex flex-wrap gap-2">
               {categories.map((category) => (
                 <li key={category.slug}>
                   <Link
                     href={`/categories/${category.slug}`}
-                    className="inline-flex items-center gap-1.5 rounded-full border border-silver bg-bg px-3 py-1.5 text-[11px] font-semibold text-text transition hover:border-orange/40 hover:text-orange"
+                    className={`inline-flex items-center gap-1.5 rounded-full border border-silver bg-bg px-3 py-1.5 text-text transition hover:border-orange/40 hover:text-orange ${TYPE.pill}`}
                   >
                     {category.name}
-                    <span className="text-[10px] text-slate-400">
+                    <span className="font-normal text-slate-400">
                       ({category.count.toLocaleString('en-US')})
                     </span>
                   </Link>
@@ -238,4 +235,3 @@ export default function BrandsPage() {
     </div>
   );
 }
-

@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { seoMeta } from '@/lib/seo';
+import { TYPE } from '@/lib/typography';
 import {
   CATALOG_PER_PAGE,
   brandSlug,
@@ -39,6 +40,11 @@ interface BrandPageProps {
 }
 
 const SORT_VALUES = ['relevance', 'part', 'name', 'brand'];
+
+/** Shared classes so every pill/chip link on this page is the same size. */
+const PILL_LINK = `inline-flex items-center gap-1.5 rounded-full border border-silver bg-white px-3 py-1.5 text-text transition hover:border-orange/40 hover:text-orange ${TYPE.pill}`;
+const PILL_COUNT = 'font-normal text-slate-400';
+const TEXT_LINK = `${TYPE.small} font-bold text-orange hover:underline`;
 
 /** Request-scoped memo: generateMetadata and the page share one filterCatalog call. */
 const getBrandProducts = cache((slug: string) => filterCatalog({ brand: slug }));
@@ -318,18 +324,16 @@ export default async function BrandPage({ params, searchParams }: BrandPageProps
         <section className="border-t border-silver bg-white">
           <div className="mx-auto max-w-[1440px] px-4 py-10 sm:px-6 lg:px-10">
             <div className="rounded-2xl border border-silver bg-bg p-6 md:p-8">
-              <h2 className="text-xl font-extrabold text-navy">
-                {brand.name} parts by category
-              </h2>
+              <h2 className={`text-navy ${TYPE.h2Panel}`}>{brand.name} parts by category</h2>
               <ul className="mt-4 flex flex-wrap gap-2">
                 {brandCategories.map((category) => (
                   <li key={category.slug}>
                     <Link
                       href={`/brands/${brand.slug}?category=${category.slug}`}
-                      className="inline-flex items-center gap-1.5 rounded-full border border-silver bg-white px-3 py-1.5 text-[11px] font-semibold text-text transition hover:border-orange/40 hover:text-orange"
+                      className={PILL_LINK}
                     >
                       {brand.name} {category.short}
-                      <span className="text-[10px] text-slate-400">
+                      <span className={PILL_COUNT}>
                         ({category.count.toLocaleString('en-US')})
                       </span>
                     </Link>
@@ -337,33 +341,30 @@ export default async function BrandPage({ params, searchParams }: BrandPageProps
                 ))}
               </ul>
 
-              <h2 className="mt-8 text-xl font-extrabold text-navy">
-                Brands sharing these categories
-              </h2>
+              <h2 className={`mt-8 text-navy ${TYPE.h2Panel}`}>Brands sharing these categories</h2>
               <ul className="mt-4 flex flex-wrap gap-2">
                 {relatedBrands.map((item) => (
                   <li key={item.slug}>
-                    <Link
-                      href={`/brands/${item.slug}`}
-                      className="inline-flex items-center gap-1.5 rounded-full border border-silver bg-white px-3 py-1.5 text-[11px] font-semibold text-text transition hover:border-orange/40 hover:text-orange"
-                    >
+                    <Link href={`/brands/${item.slug}`} className={PILL_LINK}>
                       {item.name}
-                      <span className="text-[10px] text-slate-400">
-                        ({item.count.toLocaleString('en-US')})
-                      </span>
+                      <span className={PILL_COUNT}>({item.count.toLocaleString('en-US')})</span>
                     </Link>
                   </li>
                 ))}
               </ul>
 
-              <div className="mt-8 flex flex-wrap items-center gap-4 border-t border-silver pt-6 text-xs text-text-muted">
-                <Link href="/products" className="font-bold text-orange hover:underline">
+              <div className="mt-8 flex flex-wrap items-center gap-4 border-t border-silver pt-6 text-text-muted">
+                <Link href="/products" className={TEXT_LINK}>
                   Full product range →
                 </Link>
-                <Link href="/categories" className="font-bold text-orange hover:underline">
+                <Link href="/categories" className={TEXT_LINK}>
                   All categories →
                 </Link>
-                <Link href="https://mail.google.com/mail/?view=cm&fs=1&to=sales@aeroturbinespare.com" target='_blank' className="font-bold text-orange hover:underline">
+                <Link
+                  href="https://mail.google.com/mail/?view=cm&fs=1&to=sales@aeroturbinespare.com"
+                  target="_blank"
+                  className={TEXT_LINK}
+                >
                   Request a quote →
                 </Link>
               </div>

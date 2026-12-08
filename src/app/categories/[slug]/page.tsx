@@ -1,409 +1,287 @@
-import { cache } from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { notFound } from 'next/navigation';
 import { seoMeta } from '@/lib/seo';
-import {
-  CATALOG_PER_PAGE,
-  filterCatalog,
-  getBrandFacets,
-  getBrands,
-  getCategories,
-  getCategoryBySlug,
-  getConditionFacets,
-  getStockFacets,
-  getTypeFacets,
-  searchCatalog,
-  toArray,
-  toInt,
-  toStr,
-} from '@/lib/catalog-data';
-import { toListingProducts } from '@/lib/catalog-view';
-import { buildCategoryProfile } from '@/lib/entity-profile';
-import { buildCategoryFaqs, buildCategoryOverview, fmt } from '@/lib/geo-content';
-import CatalogHero from '@/components/catalog/CatalogHero';
-import CatalogExplorer, {
-  type ListingFacet,
-  type ListingTile,
-} from '@/components/catalog/CatalogExplorer';
-import EntityDeepDive from '@/components/catalog/EntityDeepDive';
+import { TYPE } from '@/lib/typography';
+import { getCategories, getCatalogStats } from '@/lib/catalog-data';
+import { orderGroups, GROUP_DESCRIPTIONS } from '@/lib/category-groups';
+import { buildCategoriesIndexFaqs, type GroupSummary } from '@/lib/geo-content';
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
 import { BreadcrumbJsonLd, ItemListJsonLd } from '@/components/seo/JsonLd';
 import { CollectionPageJsonLd, FaqJsonLd } from '@/components/seo/StructuredData';
 import FaqSection from '@/components/seo/FaqSection';
+import CategoriesExplorer, {
+  type CategoryCardData,
+} from '@/components/catalog/CategoriesExplorer';
 import siteCategories from '@/data/categories/site-categories.json';
 
-interface CategoryPageProps {
-  params: Promise<{ slug: string }>;
-  searchParams: Promise<Record<string, string | string[] | undefined>>;
-}
+/**
+ * No 'use client' here: this page owns its metadata and structured data.
+ * Only the interactive search/tabs live in <CategoriesExplorer />, which is
+ * still server-rendered on first load, so crawlers receive every category link.
+ *
+ * Delete the metadata export from app/categories/layout.tsx (or the whole file if it
+ * only passes children through) so there is one source of truth.
+ */
 
-const SORT_VALUES = ['relevance', 'part', 'name', 'brand'];
+const PAGE_TITLE = 'Gas Turbine Spare Parts by Category';
+const RFQ_HREF =
+  'https://mail.google.com/mail/?view=cm&fs=1&to=sales@aeroturbinespare.com';
 
-/** Request-scoped memo: generateMetadata and the page share one filterCatalog call. */
-const getCategoryProducts = cache((slug: string) => filterCatalog({ category: slug }));
+export const metadata: Metadata = seoMeta({
+  title: PAGE_TITLE,
+  description: `Browse ${siteCategories.length} categories of gas turbine and industrial spare parts: aero-derivative LM platforms, GE Frame, Siemens SGT, hot gas path, control systems, bearings and NSN-referenced parts. Search part numbers or request a quote.`,
+  path: '/categories',
+  keywords: [
+    'turbine parts categories',
+    'gas turbine components',
+    'aero-derivative parts',
+    'heavy-duty turbine parts',
+    'hot gas path components',
+    'turbine control systems',
+    'NSN turbine parts',
+  ],
+  ogDescription:
+    'Browse gas turbine spare parts by category: aero-derivative, heavy-duty, hot gas path, controls, rotating components and more.',
+});
 
-/** True when the URL is a filtered, searched or re-sorted view (these are noindex). */
-function hasActiveFilters(query: Record<string, string | string[] | undefined>) {
-  const sort = toStr(query.sort);
-  return Boolean(
-    toStr(query.search) ||
-      toArray(query.brand).length ||
-      toArray(query.type).length ||
-      toArray(query.condition).length ||
-      toArray(query.stock).length ||
-      (sort && sort !== 'relevance'),
-  );
-}
+/** The JSON stores one image path without the /images prefix; normalize defensively. */
+const normalizeImage = (src: string) =>
+  src && src.startsWith('/categories/') ? `/images${src}` : src;
 
-export async function generateMetadata({
-  params,
-  searchParams,
-}: CategoryPageProps): Promise<Metadata> {
-  const { slug } = await params;
-  const query = await searchParams;
-  const category = getCategoryBySlug(slug);
-  if (!category) {
-    return seoMeta({
-      title: 'Category Not Found',
-      description: 'The requested product category could not be found.',
-      path: `/categories/${slug}`,
-      noIndex: true,
-    });
-  }
+/** Sourcing steps are a true sequence, so they get a numbered timeline. */
+const STEPS = [
+  {
+    title: 'Search or submit an RFQ',
+    body: 'Search by part number, or share the turbine model, quantity and application.',
+  },
+  {
+    title: 'Review the quote',
+    body: 'Confirm current pricing, availability, lead time and documentation for the specific part.',
+  },
+  {
+    title: 'Check fitment and documents',
+    body: 'Review supporting documents, shipping details and terms before ordering.',
+  },
+  {
+    title: 'Confirm delivery',
+    body: 'Provide the destination so shipping options can be reviewed with the order.',
+  },
+];
 
-  const direct = getCategoryProducts(slug);
-  const isFiltered = hasActiveFilters(query);
-  const pageCount = Math.max(1, Math.ceil(direct.length / CATALOG_PER_PAGE));
-  const page = Math.min(toInt(query.page), pageCount);
-  const pageLabel = page > 1 ? ` – Page ${page} of ${pageCount}` : '';
-  const brandCount = new Set(direct.map((product) => product.manufacturer)).size;
+export default function CategoriesPage() {
+  const stats = getCatalogStats();
+  const live = new Map(getCategories().map((category) => [category.slug, category]));
 
-  return seoMeta({
-    title:
-      direct.length > 0
-        ? `${category.name} – ${direct.length.toLocaleString('en-US')} Part Numbers`
-        : `${category.name} – Gas Turbine Spare Parts`,
-    description:
-      direct.length > 0
-        ? `Browse ${direct.length.toLocaleString('en-US')} ${category.name.toLowerCase()} part numbers from ${brandCount} brands. Filter by brand, part type, condition and availability, then request a verified quote from AeroTurbineSpare.${pageLabel}`
-        : `Source ${category.name.toLowerCase()} for gas turbine and industrial plants. Search by part number or request a sourcing review from AeroTurbineSpare.`,
-    path:
-      isFiltered || page <= 1
-        ? `/categories/${category.slug}`
-        : `/categories/${category.slug}?page=${page}`,
-    noIndex: isFiltered || direct.length === 0,
-    keywords: [
-      `${category.name} spare parts`,
-      `${category.name.toLowerCase()} gas turbine`,
-      `buy ${category.name.toLowerCase()}`,
-      ...getBrands()
-        .slice(0, 5)
-        .map((brand) => `${brand.name} ${category.name.toLowerCase()}`),
-    ],
-    ogImage: category.image,
-  });
-}
+  // Merge the static JSON (descriptions, features) with live catalog counts so the
+  // index never disagrees with the individual category pages.
+  const categories: CategoryCardData[] = siteCategories.map((item) => ({
+    id: item.id,
+    slug: item.slug,
+    name: item.name,
+    description: item.description,
+    group: item.group,
+    image: normalizeImage(item.image),
+    features: item.features ?? [],
+    count: live.get(item.slug)?.count ?? item.partCount ?? 0,
+  }));
 
-export default async function CategoryPage({ params, searchParams }: CategoryPageProps) {
-  const { slug } = await params;
-  const query = await searchParams;
-  const category = getCategoryBySlug(slug);
-  if (!category) notFound();
+  const groups = orderGroups(categories.map((category) => category.group));
 
-  const search = toStr(query.search);
-  const selectedBrands = toArray(query.brand);
-  const selectedTypes = toArray(query.type);
-  const selectedConditions = toArray(query.condition);
-  const selectedStocks = toArray(query.stock);
-  const sort = SORT_VALUES.includes(toStr(query.sort)) ? toStr(query.sort) : 'relevance';
-  const page = toInt(query.page);
-
-  const direct = getCategoryProducts(slug);
-
-  // Categories that exist in the taxonomy but have no bundled part numbers yet
-  // still get a useful page: show keyword-related parts and a sourcing CTA.
-  let related = direct;
-  if (direct.length === 0) {
-    const keyword = category.name
-      .replace(/gas turbine|turbine|parts|components/gi, '')
-      .replace(/\s+/g, ' ')
-      .trim();
-    related = keyword ? filterCatalog({ search: keyword.split(' ').slice(0, 2).join(' ') }) : [];
-  }
-
-  // One source for every facet and summary below (was computed as `scope` and `direct`).
-  const source = direct.length ? direct : related;
-
-  const result = searchCatalog({
-    search,
-    category: slug,
-    brand: selectedBrands,
-    type: selectedTypes,
-    condition: selectedConditions,
-    stock: selectedStocks,
-    page,
-    sort,
-    limit: CATALOG_PER_PAGE,
+  const groupSummaries: GroupSummary[] = groups.map((group) => {
+    const members = categories.filter((category) => category.group === group);
+    return {
+      name: group,
+      count: members.length,
+      // Short, human names for FAQ examples; skip the boilerplate-heavy aviation group.
+      examples: group === 'Aviation Test Equipment' ? [] : members.slice(0, 3).map((m) => m.name),
+    };
   });
 
-  // A page number past the end would silently duplicate the last page. 404 it instead.
-  if (direct.length > 0 && page > Math.max(1, result.totalPages)) notFound();
+  const faqs = buildCategoriesIndexFaqs({
+    categoryCount: categories.length,
+    totalParts: stats.products,
+    groups: groupSummaries,
+  });
 
-  // If the category has no direct inventory, fall back to the keyword results.
-  const displayItems = direct.length === 0 ? related.slice(0, CATALOG_PER_PAGE) : result.items;
-  const totalMatches = direct.length === 0 ? related.length : result.total;
-  const currentPage = direct.length === 0 ? 1 : result.page;
-  const totalPages = direct.length === 0 ? 1 : result.totalPages;
-
-  const brandFacets = getBrandFacets(source);
-  const typeFacets = getTypeFacets(source);
-  const conditionFacets = getConditionFacets(source);
-  const stockFacets = getStockFacets(source);
-
-  const facets: ListingFacet[] = [
-    { label: 'Brands', param: 'brand', options: brandFacets, selected: selectedBrands, preview: 6 },
-    { label: 'Part Types', param: 'type', options: typeFacets, selected: selectedTypes, preview: 5 },
-    { label: 'Condition', param: 'condition', options: conditionFacets, selected: selectedConditions, preview: 4 },
-    { label: 'Availability', param: 'stock', options: stockFacets, selected: selectedStocks, preview: 4 },
+  const headlineStats = [
+    { value: stats.products.toLocaleString('en-US'), label: 'part numbers indexed' },
+    { value: categories.length.toLocaleString('en-US'), label: 'categories' },
+    { value: groups.length.toLocaleString('en-US'), label: 'platform and system groups' },
   ];
-
-  const siblingCategories = getCategories()
-    .filter((item) => item.group === category.group && item.slug !== category.slug)
-    .slice(0, 5);
-
-  // Unique per category: siblings from the same group first, then a few
-  // complementary categories to fill the row.
-  const relatedCategoryLinks = [
-    ...siblingCategories,
-    ...getCategories().filter(
-      (item) =>
-        item.slug !== category.slug &&
-        !siblingCategories.some((sibling) => sibling.slug === item.slug),
-    ),
-  ].slice(0, 10);
-
-  const tiles: ListingTile[] = [
-    {
-      slug: 'all',
-      name: `All ${category.short}`,
-      count: direct.length,
-      href: `/categories/${category.slug}`,
-      image: category.image,
-    },
-    ...siblingCategories.map((item) => ({
-      slug: item.slug,
-      name: item.short,
-      count: item.count,
-      href: `/categories/${item.slug}`,
-      image: item.image,
-    })),
-  ];
-
-  const products = toListingProducts(displayItems);
-  const categoryBrands = brandFacets.slice(0, 18);
-  const profile = buildCategoryProfile(category, source);
-
-  const filteredActive =
-    Boolean(search) ||
-    selectedBrands.length + selectedTypes.length + selectedConditions.length + selectedStocks.length > 0;
-
-  /* ── AEO / GEO content ───────────────────────────────────────────────── */
-  const isCanonicalView = !hasActiveFilters(query) && currentPage === 1;
-  const features = siteCategories.find((item) => item.slug === category.slug)?.features ?? [];
-  const contentInput = {
-    name: category.name,
-    short: category.short,
-    group: category.group,
-    description: category.description,
-    features,
-    partCount: direct.length,
-    brands: brandFacets,
-    types: typeFacets,
-    conditions: conditionFacets,
-    siblings: siblingCategories.map((item) => item.name),
-  };
-  const overview = buildCategoryOverview(contentInput);
-  // Same array feeds the visible FAQ and the FAQPage JSON-LD, so they always match.
-  const faqs = isCanonicalView ? buildCategoryFaqs(contentInput) : [];
-  // Noindexed (empty) categories get the visible FAQ for users but no extra markup.
-  const emitMarkup = isCanonicalView && direct.length > 0;
 
   return (
-    <div className="flex min-h-screen flex-col bg-bg">
+    <div className="flex min-h-screen flex-col bg-[#F8F9FC]">
       <BreadcrumbJsonLd
         items={[
           { name: 'Home', url: '/' },
-          { name: 'Products', url: '/products' },
-          { name: category.name, url: `/categories/${category.slug}` },
+          { name: 'Categories', url: '/categories' },
         ]}
       />
-      {emitMarkup && (
-        <>
-          <CollectionPageJsonLd
-            name={`${category.name} | AeroTurbineSpare`}
-            description={overview}
-            path={`/categories/${category.slug}`}
-            about={{ type: 'Thing', name: category.name }}
-            numberOfItems={direct.length}
-          />
-          <FaqJsonLd faqs={faqs} />
-        </>
-      )}
-      {products.length > 0 && (
-        <ItemListJsonLd
-          pageTitle={`${category.name} | AeroTurbineSpare`}
-          items={products.map((product) => ({
-            name: `${product.partNumber} — ${product.title}`,
-            url: `/products/${product.slug || product.id}`,
-            description: `${product.title} by ${product.brand}`,
-            image: product.image,
+      <CollectionPageJsonLd
+        name={`${PAGE_TITLE} | AeroTurbineSpare`}
+        description={`${categories.length} categories and ${stats.products.toLocaleString(
+          'en-US',
+        )} part numbers of gas turbine and industrial spare parts.`}
+        path="/categories"
+        numberOfItems={categories.length}
+      />
+      {/* Capped so the JSON-LD stays small; groups are already in priority order. */}
+      <ItemListJsonLd
+        pageTitle={`${PAGE_TITLE} | AeroTurbineSpare`}
+        items={groups
+          .flatMap((group) => categories.filter((category) => category.group === group))
+          .slice(0, 60)
+          .map((category) => ({
+            name: category.name,
+            url: `/categories/${category.slug}`,
+            description:
+              category.count > 0
+                ? `${category.count.toLocaleString('en-US')} part numbers in ${category.name}.`
+                : category.description,
           }))}
-        />
-      )}
+      />
+      <FaqJsonLd faqs={faqs} />
 
       <Header />
 
       <main id="main-content" className="flex-1">
-        <CatalogHero
-          breadcrumbs={[
-            { label: 'Products', href: '/products' },
-            { label: category.short },
-          ]}
-          kicker={category.group}
-          title={category.name}
-          description={
-            direct.length > 0 ? (
-              <>
-                {category.description} {fmt(direct.length)} part numbers across{' '}
-                {new Set(direct.map((product) => product.manufacturer)).size} brands, supplied
-                worldwide on request.
-              </>
-            ) : (
-              <>
-                {category.description} Search the product range or send us the part number and our team
-                will review sourcing options for you.
-              </>
-            )
-          }
-          categories={getCategories().map((item) => ({
-            slug: item.slug,
-            name: item.name,
-            short: item.short,
-          }))}
-          basePath={`/categories/${category.slug}`}
-          searchDefault={search}
-          showCategory={false}
-          image={category.image}
-          ribbonTitle={category.short}
-          ribbonSubtitle={`${fmt(direct.length)} listed part numbers`}
-        />
+        <CategoriesExplorer
+          categories={categories}
+          groups={groups}
+          totalParts={stats.products}
+        >
+          {/* Server-rendered: sourcing guide on a light panel */}
+          <section
+            aria-labelledby="sourcing-heading"
+            className="relative overflow-hidden border-t border-slate-200 bg-[#F8F9FC] text-[#0A1628]"
+          >
+            {/* One soft glow, the only decorative effect on the page */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -right-40 -top-40 h-[28rem] w-[28rem] rounded-full bg-orange/15 blur-3xl"
+            />
 
-        {direct.length === 0 && (
-          <div className="mx-auto max-w-[1440px] px-4 pt-6 sm:px-6 lg:px-10">
-            <div className="rounded-2xl border border-amber-200 bg-amber-50 px-5 py-4 text-sm text-amber-900">
-              <b>No listed part numbers in this category yet.</b> You can still search the full
-              product range for related components, or{' '}
-              <Link href={`https://mail.google.com/mail/?view=cm&fs=1&to=sales@aeroturbinespare.com&su=Request-For-Quote&body=partNumber=${encodeURIComponent(category.name)}`} className="font-bold underline">
-                request sourcing for {category.name}
-              </Link>
-              .
-            </div>
-          </div>
-        )}
-
-        <CatalogExplorer
-          basePath={`/categories/${category.slug}`}
-          entityName={category.short}
-          entityShort={category.short}
-          overview={overview}
-          overviewTitle="Category Overview"
-          totalCount={direct.length}
-          products={products}
-          totalMatches={totalMatches}
-          page={currentPage}
-          pageCount={totalPages}
-          perPage={result.pageSize}
-          facets={facets}
-          tiles={tiles}
-          search={search}
-          sort={sort}
-          resultsTitle={
-            direct.length === 0
-              ? `Related parts for ${category.short}`
-              : filteredActive
-                ? `Matching ${category.short} parts`
-                : `Available ${category.name}`
-          }
-          fallbackBrand={category.name}
-        />
-
-        <EntityDeepDive profile={profile} entityName={category.name} kind="category" />
-
-        {/* Visible FAQ: only on the canonical (unfiltered, first-page) view */}
-        <FaqSection faqs={faqs} title={`${category.name}: frequently asked questions`} />
-
-        <section className="border-t border-silver bg-white">
-          <div className="mx-auto max-w-[1440px] px-4 py-10 sm:px-6 lg:px-10">
-            <div className="rounded-2xl border border-silver bg-bg p-6 md:p-8">
-              <h2 className="text-xl font-extrabold text-navy">
-                Brands in {category.name}
-              </h2>
-              {categoryBrands.length > 0 ? (
-                <ul className="mt-4 flex flex-wrap gap-2">
-                  {categoryBrands.map((brand) => (
-                    <li key={brand.value}>
-                      <Link
-                        href={`/brands/${brand.value}`}
-                        className="inline-flex items-center gap-1.5 rounded-full border border-silver bg-white px-3 py-1.5 text-[11px] font-semibold text-text transition hover:border-orange/40 hover:text-orange"
-                      >
-                        {brand.label}
-                        <span className="text-[10px] text-slate-400">({brand.count})</span>
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              ) : (
-                <p className="mt-3 text-sm text-text-muted">
-                  No brand-specific inventory is listed for this category yet. Our team can still
-                  review your requirement.
+            <div className="relative mx-auto grid max-w-7xl gap-14 px-4 py-16 sm:px-6 lg:grid-cols-5 lg:gap-16 lg:px-8 lg:py-24">
+              <div className="lg:col-span-2">
+                <h2 id="sourcing-heading" className={TYPE.h2}>
+                  From part number to purchase order in four steps
+                </h2>
+                <p className={`mt-4 max-w-md text-slate-600 ${TYPE.lead}`}>
+                  Find the category for your platform, confirm the part number, then request a
+                  quote. Availability is confirmed per request, not assumed from the listing.
                 </p>
-              )}
 
-              <h2 className="mt-8 text-xl font-extrabold text-navy">
-                More in {category.group}
-              </h2>
-              <ul className="mt-4 flex flex-wrap gap-2">
-                {relatedCategoryLinks.map((item) => (
-                  <li key={item.slug}>
-                    <Link
-                      href={`/categories/${item.slug}`}
-                      className="inline-flex items-center gap-1.5 rounded-full border border-silver bg-white px-3 py-1.5 text-[11px] font-semibold text-text transition hover:border-orange/40 hover:text-orange"
+                <div className="mt-8 flex flex-wrap gap-3">
+                  <a
+                    href={RFQ_HREF}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`inline-flex items-center rounded-lg bg-orange px-5 py-3 text-white shadow-lg shadow-orange/25 transition hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A1628] ${TYPE.button}`}
+                  >
+                    Submit an RFQ
+                  </a>
+                  <Link
+                    href="/rare-parts"
+                    className={`inline-flex items-center rounded-lg border border-slate-300 bg-white px-5 py-3 text-[#0A1628] transition hover:border-[#0A1628] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A1628] ${TYPE.button}`}
+                  >
+                    Hard-to-source parts guide
+                  </Link>
+                </div>
+                <p className={`mt-4 text-slate-500 ${TYPE.body}`}>
+                  Need a legacy or discontinued item? Start with the guide.
+                </p>
+              </div>
+
+              {/* Timeline: a real sequence, so numbered markers are justified */}
+              <ol className="relative lg:col-span-3">
+                <span
+                  aria-hidden="true"
+                  className="absolute bottom-6 left-[1.4rem] top-6 w-px bg-gradient-to-b from-orange via-slate-300 to-transparent"
+                />
+                {STEPS.map((step, index) => (
+                  <li key={step.title} className="relative flex gap-5 pb-8 last:pb-0">
+                    <span
+                      className={`relative z-10 flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-orange/60 bg-white font-extrabold text-orange shadow-sm ${TYPE.body}`}
                     >
-                      {item.name}
-                      <span className="text-[10px] text-slate-400">
-                        ({item.count.toLocaleString('en-US')})
-                      </span>
-                    </Link>
+                      {index + 1}
+                    </span>
+                    <div className="flex-1 rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition hover:border-orange/50 hover:shadow-md">
+                      <h3 className={`text-[#0A1628] ${TYPE.h3}`}>{step.title}</h3>
+                      <p className={`mt-1.5 text-slate-600 ${TYPE.body}`}>{step.body}</p>
+                    </div>
                   </li>
                 ))}
-              </ul>
-
-              <div className="mt-8 flex flex-wrap items-center gap-4 border-t border-silver pt-6 text-xs text-text-muted">
-                <Link href="/products" className="font-bold text-orange hover:underline">
-                  Browse the full product range →
-                </Link>
-                <Link href="/part-numbers" className="font-bold text-orange hover:underline">
-                  A–Z part number index →
-                </Link>
-                <Link href="/brands" className="font-bold text-orange hover:underline">
-                  All brands →
-                </Link>
-              </div>
+              </ol>
             </div>
-          </div>
-        </section>
+
+            {/* Real catalog figures, pinned to the bottom edge of the panel */}
+            <dl className="relative border-t border-slate-200 bg-white/70 backdrop-blur-sm">
+              <div className="mx-auto grid max-w-7xl grid-cols-1 divide-y divide-slate-200 px-4 sm:grid-cols-3 sm:divide-x sm:divide-y-0 sm:px-6 lg:px-8">
+                {headlineStats.map((stat) => (
+                  <div key={stat.label} className="flex items-baseline gap-3 px-2 py-6 sm:px-8">
+                    <dd className={`order-1 text-[#0A1628] ${TYPE.stat}`}>{stat.value}</dd>
+                    <dt className={`order-2 text-slate-500 ${TYPE.body}`}>{stat.label}</dt>
+                  </div>
+                ))}
+              </div>
+            </dl>
+          </section>
+
+          {/* Server-rendered: category groups */}
+          <section aria-labelledby="groups-heading" className="bg-white">
+            <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
+              <div className="max-w-2xl">
+                <h2 id="groups-heading" className={`text-[#0A1628] ${TYPE.h2}`}>
+                  Browse by platform and system
+                </h2>
+                <p className={`mt-3 text-slate-600 ${TYPE.lead}`}>
+                  Every category belongs to one of {groups.length} groups. Pick the group that
+                  matches your turbine or subsystem.
+                </p>
+              </div>
+
+              <dl className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                {groupSummaries.map((group) => (
+                  <div
+                    key={group.name}
+                    className="group relative overflow-hidden rounded-2xl border border-slate-200 bg-[#F8F9FC] p-6 transition hover:-translate-y-0.5 hover:border-orange/50 hover:bg-white hover:shadow-xl hover:shadow-slate-900/5"
+                  >
+                    <span
+                      aria-hidden="true"
+                      className="absolute inset-y-0 left-0 w-1 bg-orange/0 transition group-hover:bg-orange"
+                    />
+                    <div className="flex items-start justify-between gap-4">
+                      <dt className={`text-[#0A1628] ${TYPE.h3}`}>{group.name}</dt>
+                      <span
+                        className={`shrink-0 rounded-full bg-[#0A1628] px-2.5 py-1 font-bold tabular-nums text-white ${TYPE.small}`}
+                      >
+                        {group.count} {group.count === 1 ? 'category' : 'categories'}
+                      </span>
+                    </div>
+                    <dd className={`mt-3 text-slate-600 ${TYPE.body}`}>
+                      {GROUP_DESCRIPTIONS[group.name] ?? 'Turbine parts and components'}
+                    </dd>
+                    {group.examples.length > 0 && (
+                      <dd className="mt-4 flex flex-wrap gap-1.5">
+                        {group.examples.map((name) => (
+                          <span
+                            key={name}
+                            className={`rounded-md border border-slate-200 bg-white px-2 py-1 text-slate-600 ${TYPE.pill}`}
+                          >
+                            {name}
+                          </span>
+                        ))}
+                      </dd>
+                    )}
+                  </div>
+                ))}
+              </dl>
+            </div>
+          </section>
+
+          <FaqSection faqs={faqs} title="Turbine parts categories: frequently asked questions" />
+        </CategoriesExplorer>
       </main>
 
       <Footer />

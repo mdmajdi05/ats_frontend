@@ -1242,9 +1242,97 @@ body {
   color-scheme: dark;
 }
 
-@media (min-width: 1536px) {
-  [class*='max-w-[1280px]'] { max-width: 1680px; }
+/* ══════════════════════════════════════════════════════════════
+   LARGE-SCREEN SCALING  (only screens LARGER than a 14" laptop:
+   viewport wider than ~1536px = EliteBook 840 G5 / MacBook Pro 14" size
+   and everything bigger)
+   Keep at the very end, unlayered, so it beats Tailwind utilities.
+
+   • Below 1536px (14" laptops and smaller, tablets, phones, Nest Hub
+     Max): nothing here applies, layout is exactly as before.
+   • 1536–1699px (EliteBook size): a little more side padding.
+   • 1700px and up: LESS side padding, wider page cap.
+   • Root font-size steps up gradually; fixed-px text (text-[10px] ...)
+     follows via --fs-scale.
+   ══════════════════════════════════════════════════════════════ */
+
+@media (min-width: 1536px) {           /* EliteBook 840 G5 */
+  html {
+    font-size: 93.75%;                 /* 15px */
+    --fs-scale: 1.25;                  /* root size / 12px design base */
+    --page-gutter: clamp(1rem, 1.6vw, 1.75rem);   /* about 24px */
+    --page-max: 120rem;                /* widest page container (7xl and 6xl alike) */
+  }
 }
-@media (min-width: 1920px) {
-  [class*='max-w-[1280px]'] { max-width: 1840px; }
+@media (min-width: 1700px) {           /* MacBook Pro 16", 1080p+ */
+  html {
+    font-size: 93.75%; --fs-scale: 1.25;          /* 15px */
+    --page-gutter: clamp(0.5rem, 0.6vw, 0.75rem); /* about 10px */
+  }
+}
+@media (min-width: 1920px) {           /* Full HD / large monitors */
+  html { font-size: 100%; --fs-scale: 1.333; }    /* 16px */
+}
+@media (min-width: 2560px) {           /* 2K / 4K monitors */
+  html { font-size: 112.5%; --fs-scale: 1.5; --page-max: 140rem; }  /* 18px, about 2520px cap */
+}
+
+/* ── Page containers: wider cap, small side gutter ───────────── */
+@media (min-width: 1536px) {
+  /* Containers WITHOUT their own horizontal padding keep a gutter via max-width */
+  [class*='max-w-7xl'],
+  [class*='max-w-[1440px]'],
+  [class*='max-w-[1320px]'],
+  [class*='max-w-[1280px]'] {
+    max-width: min(calc(100% - 2 * var(--page-gutter)), var(--page-max));
+  }
+  [class*='max-w-6xl']:not([class*='my-auto']) {
+    max-width: min(calc(100% - 2 * var(--page-gutter)), var(--page-max));
+  }
+
+  /* Containers WITH their own px-* padding: full width + small gutter */
+  :is(
+    [class*='max-w-7xl'],
+    [class*='max-w-[1440px]'],
+    [class*='max-w-[1320px]'],
+    [class*='max-w-[1280px]']
+  ):is(
+    [class*='px-3'], [class*='px-4'], [class*='px-5'], [class*='px-6'],
+    [class*='px-8'], [class*='px-10'], [class*='px-12']
+  ) {
+    max-width: min(100%, var(--page-max));
+    padding-left: var(--page-gutter);
+    padding-right: var(--page-gutter);
+  }
+  [class*='max-w-6xl']:not([class*='my-auto']):is(
+    [class*='px-3'], [class*='px-4'], [class*='px-5'], [class*='px-6'],
+    [class*='px-8'], [class*='px-10'], [class*='px-12']
+  ) {
+    max-width: min(100%, var(--page-max));
+    padding-left: var(--page-gutter);
+    padding-right: var(--page-gutter);
+  }
+}
+
+/* ── Fixed-px text sizes: scale with the screen ──────────────────
+   Small UI text (8–15px) follows --fs-scale fully.
+   Headline sizes (17px+) follow it at 60% so they stay in proportion
+   with the rem-based headings.                                    */
+@media (min-width: 1536px) {
+  .text-\[8px\]  { font-size: calc(8px  * var(--fs-scale)); }
+  .text-\[9px\]  { font-size: calc(9px  * var(--fs-scale)); }
+  .text-\[10px\], .md\:text-\[10px\] { font-size: calc(10px * var(--fs-scale)); }
+  .text-\[11px\] { font-size: calc(11px * var(--fs-scale)); }
+  .text-\[12px\] { font-size: calc(12px * var(--fs-scale)); }
+  .text-\[13px\] { font-size: calc(13px * var(--fs-scale)); }
+  .text-\[14px\] { font-size: calc(14px * var(--fs-scale)); }
+  .md\:text-\[15px\] { font-size: calc(15px * var(--fs-scale)); }
+
+  .text-\[17px\] { font-size: calc(17px * (1 + (var(--fs-scale) - 1) * 0.6)); }
+  .text-\[20px\] { font-size: calc(20px * (1 + (var(--fs-scale) - 1) * 0.6)); }
+  .text-\[21px\] { font-size: calc(21px * (1 + (var(--fs-scale) - 1) * 0.6)); }
+  .text-\[28px\], .md\:text-\[28px\] { font-size: calc(28px * (1 + (var(--fs-scale) - 1) * 0.6)); }
+  .sm\:text-\[30px\] { font-size: calc(30px * (1 + (var(--fs-scale) - 1) * 0.6)); }
+  .text-\[34px\] { font-size: calc(34px * (1 + (var(--fs-scale) - 1) * 0.6)); }
+  .md\:text-\[46px\] { font-size: calc(46px * (1 + (var(--fs-scale) - 1) * 0.6)); }
 }
