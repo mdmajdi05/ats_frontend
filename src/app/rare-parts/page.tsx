@@ -115,19 +115,19 @@ export default function RarePartsPage() {
 
       <main id="main-content" className="flex-1 bg-bg">
         <section className="bg-gradient-to-br from-navy via-[#0B1A33] to-[#0D2247] py-16">
-          <div className="mx-auto max-w-7xl px-4">
+          <div className="mx-auto max-w-7xl px-4 2xl:px-[40px]">
             <Breadcrumb
               items={[{ label: 'Home', href: '/' }, { label: 'Hard-to-Source Parts' }]}
               className="mb-6 [&_a]:text-silver/60 [&_a:hover]:text-orange [&_.text-text]:text-silver/90"
             />
             <div className="max-w-3xl">
-              <p className="mb-3 text-sm font-semibold uppercase tracking-[0.18em] text-orange">
+              <p className="mb-3 text-sm font-semibold uppercase tracking-[0.18em] text-orange 2xl:text-base">
                 Legacy turbine sourcing
               </p>
-              <h1 className="mb-5 text-4xl font-black tracking-tight text-white sm:text-5xl">
+              <h1 className="mb-5 text-4xl font-black tracking-tight text-white sm:text-5xl 2xl:text-6xl">
                 Looking for a hard-to-source gas turbine part?
               </h1>
-              <p className="mb-8 max-w-2xl text-base leading-7 text-silver/80">
+              <p className="mb-8 max-w-2xl text-base leading-7 text-silver/80 2xl:text-lg">
                 Search by OEM, turbine model, part number, NSN, or CAGE code. If an item
                 is not listed, send the details to our team for a sourcing review.
                 Unlisted parts are not represented as available inventory.
@@ -149,10 +149,10 @@ export default function RarePartsPage() {
           </div>
         </section>
 
-        <section className="mx-auto grid max-w-7xl gap-10 px-4 py-12 lg:grid-cols-[minmax(0,2fr)_minmax(260px,1fr)]">
+        <section className="mx-auto grid max-w-7xl gap-10 px-4 py-12 lg:grid-cols-[minmax(0,2fr)_minmax(260px,1fr)] 2xl:px-[40px]">
           <div>
             <div className="mb-8">
-              <h2 className="mb-3 text-2xl font-bold text-text">Browse by manufacturer and platform</h2>
+              <h2 className="mb-3 text-2xl font-bold text-text 2xl:text-3xl">Browse by manufacturer and platform</h2>
               <p className="max-w-3xl leading-7 text-text-muted">
                 Start with the turbine family, then include the exact part number,
                 applicable build or serial details, and required quantity in your
@@ -164,13 +164,13 @@ export default function RarePartsPage() {
             <div className="space-y-5">
               {platforms.map((group) => (
                 <section key={group.manufacturer} className="rounded-xl border border-silver bg-white p-5">
-                  <h3 className="mb-4 text-lg font-semibold text-navy">{group.manufacturer}</h3>
+                  <h3 className="mb-4 text-lg font-semibold text-navy 2xl:text-xl">{group.manufacturer}</h3>
                   <ul className="grid gap-2 sm:grid-cols-2">
                     {group.models.map((model) => (
                       <li key={model.href}>
                         <Link
                           href={model.href}
-                          className="flex items-center justify-between gap-3 rounded-lg bg-bg px-4 py-3 text-sm font-medium text-text transition-colors hover:bg-orange/10 hover:text-orange"
+                          className="flex items-center justify-between gap-3 rounded-lg bg-bg px-4 py-3 text-sm font-medium text-text transition-colors hover:bg-orange/10 hover:text-orange 2xl:text-base"
                         >
                           {model.name}
                           <ArrowRight className="h-4 w-4 shrink-0" />
@@ -183,7 +183,7 @@ export default function RarePartsPage() {
             </div>
 
             <section className="mt-10">
-              <h2 className="mb-3 text-2xl font-bold text-text">Browse by component family</h2>
+              <h2 className="mb-3 text-2xl font-bold text-text 2xl:text-3xl">Browse by component family</h2>
               <p className="mb-5 max-w-3xl leading-7 text-text-muted">
                 These categories help narrow a search for hot-gas-path, combustion,
                 and rotating hardware. Confirm the exact configuration against your
@@ -208,35 +208,35 @@ export default function RarePartsPage() {
 
           <aside className="h-fit rounded-xl border border-silver bg-white p-6">
             <ShieldCheck className="mb-4 h-8 w-8 text-orange" />
-            <h2 className="mb-3 text-xl font-bold text-navy">What happens next?</h2>
-            <ol className="space-y-3 text-sm leading-6 text-text-muted">
+            <h2 className="mb-3 text-xl font-bold text-navy 2xl:text-2xl">What happens next?</h2>
+            <ol className="space-y-3 text-sm leading-6 text-text-muted 2xl:text-base">
               <li><strong className="text-text">1. Share identifying details.</strong> Include the part number, model, serial/build details if available, quantity, and documentation requirements.</li>
               <li><strong className="text-text">2. We review the request.</strong> Our team checks whether a sourcing option can be identified.</li>
               <li><strong className="text-text">3. Get a quote.</strong> Price, availability, lead time, and documentation are confirmed directly with you.</li>
             </ol>
-            <p className="mt-5 border-t border-silver pt-4 text-xs leading-5 text-text-muted">
+            <p className="mt-5 border-t border-silver pt-4 text-xs leading-5 text-text-muted 2xl:text-sm">
               No product prices are published on this site. A product match is not a
               confirmation of stock or compatibility.
             </p>
             <div className="mt-5 flex flex-col gap-3">
-              <Link href="https://mail.google.com/mail/?view=cm&fs=1&to=sales@aeroturbinespare.com" target='_blank' className="text-sm font-semibold text-orange hover:underline">
+              <Link href="https://mail.google.com/mail/?view=cm&fs=1&to=sales@aeroturbinespare.com" target='_blank' className="text-sm font-semibold text-orange hover:underline 2xl:text-base">
                 Submit a formal RFQ
               </Link>
               <WhatsAppInquiryLink
-                className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#25D366] px-4 py-3 text-sm font-semibold text-white hover:bg-[#1fb95a]"
+                className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#25D366] px-4 py-3 text-sm font-semibold text-white hover:bg-[#1fb95a] 2xl:text-base"
               />
             </div>
           </aside>
         </section>
 
         <section className="border-t border-silver bg-white">
-          <div className="mx-auto max-w-7xl px-4 py-12">
-            <h2 className="mb-6 text-2xl font-bold text-text">Hard-to-source parts: common questions</h2>
+          <div className="mx-auto max-w-7xl px-4 py-12 2xl:px-[40px]">
+            <h2 className="mb-6 text-2xl font-bold text-text 2xl:text-3xl">Hard-to-source parts: common questions</h2>
             <div className="grid gap-4 md:grid-cols-2">
               {sourcingFaqs.map(({ question, answer }) => (
                 <article key={question} className="rounded-xl border border-silver bg-bg p-5">
                   <h3 className="mb-2 font-semibold text-navy">{question}</h3>
-                  <p className="text-sm leading-6 text-text-muted">{answer}</p>
+                  <p className="text-sm leading-6 text-text-muted 2xl:text-base">{answer}</p>
                 </article>
               ))}
             </div>

@@ -54,23 +54,23 @@ export default function IndustriesPage() {
 
       <main className="flex-1">
         {/* ── Hero ──────────────────────────────────────────────────────── */}
-        <section className="bg-navy text-white py-20 px-4">
-          <div className="max-w-4xl mx-auto text-center">
-            <div className="inline-flex items-center gap-2 text-orange text-sm font-semibold uppercase tracking-wider mb-4">
+        <section className="bg-navy text-white py-20 px-4 2xl:px-[40px]">
+          <div className="max-w-4xl mx-auto text-center 2xl:px-[40px]">
+            <div className="inline-flex items-center gap-2 text-orange text-sm font-semibold uppercase tracking-wider mb-4 2xl:text-base">
               <span className="w-6 h-px bg-orange" />
               Industries We Serve
               <span className="w-6 h-px bg-orange" />
             </div>
-            <h1 className="text-4xl sm:text-5xl font-black mb-4 leading-tight">
+            <h1 className="text-4xl sm:text-5xl font-black mb-4 leading-tight 2xl:text-6xl">
               Specialized Parts Sourcing{' '}
               <span className="gradient-text">Across Industries</span>
             </h1>
-            <p className="text-silver/80 text-lg max-w-2xl mx-auto leading-relaxed">
+            <p className="text-silver/80 text-lg max-w-2xl mx-auto leading-relaxed 2xl:text-xl">
               From commercial aviation to military defense, medical devices to
               satellite communications — we source and certify precision
               components for the industries where quality is non-negotiable.
             </p>
-            <div className="flex flex-wrap justify-center gap-4 mt-8 text-sm text-silver/70">
+            <div className="flex flex-wrap justify-center gap-4 mt-8 text-sm text-silver/70 2xl:text-base">
               {['5 Million+ parts available', '6 industries', '150+ countries', 'ISO 9001 & AS9120'].map(
                 (stat) => (
                   <span
@@ -86,8 +86,8 @@ export default function IndustriesPage() {
         </section>
 
         {/* ── Industry Cards ────────────────────────────────────────────── */}
-        <section className="bg-bg py-16 px-4">
-          <div className="max-w-6xl mx-auto">
+        <section className="bg-bg py-16 px-4 2xl:px-[40px]">
+          <div className="max-w-6xl mx-auto 2xl:px-[40px]">
             {loading ? (
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
                 {Array.from({ length: 6 }).map((_, i) => (
@@ -122,16 +122,16 @@ export default function IndustriesPage() {
 
                       {/* Title & part count */}
                       <div className="flex items-start justify-between gap-2 mb-2">
-                        <h3 className="text-lg font-bold text-text leading-snug">
+                        <h3 className="text-lg font-bold text-text leading-snug 2xl:text-xl">
                           {industry.name}
                         </h3>
-                        <span className="flex-shrink-0 text-xs font-bold text-text-muted bg-silver rounded-full px-2 py-0.5 mt-1">
+                        <span className="flex-shrink-0 text-xs font-bold text-text-muted bg-silver rounded-full px-2 py-0.5 mt-1 2xl:text-sm">
                           {(industry.partCount ?? 0).toLocaleString()} parts
                         </span>
                       </div>
 
                       {/* Description */}
-                      <p className="text-sm text-text-muted leading-relaxed mb-4 flex-1">
+                      <p className="text-sm text-text-muted leading-relaxed mb-4 flex-1 2xl:text-base">
                         {industry.description}
                       </p>
 
@@ -141,13 +141,13 @@ export default function IndustriesPage() {
                           {industry.keyParts.slice(0, 3).map((part) => (
                             <span
                               key={part}
-                              className="text-xs bg-bg border border-silver rounded-full px-2.5 py-1 text-text-muted"
+                              className="text-xs bg-bg border border-silver rounded-full px-2.5 py-1 text-text-muted 2xl:text-sm"
                             >
                               {part}
                             </span>
                           ))}
                           {industry.keyParts.length > 3 && (
-                            <span className="text-xs bg-bg border border-silver rounded-full px-2.5 py-1 text-text-muted">
+                            <span className="text-xs bg-bg border border-silver rounded-full px-2.5 py-1 text-text-muted 2xl:text-sm">
                               +{industry.keyParts.length - 3} more
                             </span>
                           )}
@@ -155,7 +155,7 @@ export default function IndustriesPage() {
                       )}
 
                       {/* CTA */}
-                      <div className="flex items-center gap-1.5 text-orange text-sm font-semibold group-hover:gap-2.5 transition-all duration-150">
+                      <div className="flex items-center gap-1.5 text-orange text-sm font-semibold group-hover:gap-2.5 transition-all duration-150 2xl:text-base">
                         Explore
                         <ArrowRight className="w-4 h-4" />
                       </div>
@@ -168,9 +168,9 @@ export default function IndustriesPage() {
         </section>
 
         {/* ── CTA ───────────────────────────────────────────────────────── */}
-        <section className="bg-navy py-14 px-4">
+        <section className="bg-navy py-14 px-4 2xl:px-[40px]">
           <div className="max-w-3xl mx-auto text-center text-white">
-            <h2 className="text-3xl font-black mb-3">
+            <h2 className="text-3xl font-black mb-3 2xl:text-4xl">
               Can&apos;t Find Your Industry?
             </h2>
             <p className="text-silver/80 mb-6">

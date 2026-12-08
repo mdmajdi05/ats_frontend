@@ -78,21 +78,21 @@ function BlogPageContent() {
     <aside className="space-y-6">
       {/* Categories */}
       <div className="bg-white rounded-2xl border border-[#E8EDF2] p-5">
-        <h3 className="text-xs font-semibold text-[#4A4A6A] uppercase tracking-wider mb-3">Categories</h3>
+        <h3 className="text-xs font-semibold text-[#4A4A6A] uppercase tracking-wider mb-3 2xl:text-sm">Categories</h3>
         <ul className="space-y-1">
           <li>
-            <button onClick={() => navigate('category', '')} className={`text-sm w-full text-left px-3 py-2 rounded-lg min-h-[36px] ${!category ? 'text-[#4F46E5] font-semibold bg-[#EEF2FF]' : 'text-[#4A4A6A] hover:text-[#4F46E5] hover:bg-[#F5F7FA]'}`}>
+            <button onClick={() => navigate('category', '')} className={`2xl:text-base text-sm w-full text-left px-3 py-2 rounded-lg min-h-[36px] ${!category ? 'text-[#4F46E5] font-semibold bg-[#EEF2FF]' : 'text-[#4A4A6A] hover:text-[#4F46E5] hover:bg-[#F5F7FA]'}`}>
               All Posts
             </button>
           </li>
           {categories.map((c) => (
             <li key={c.id} className="group relative">
-              <button onClick={() => navigate('category', c.slug)} className={`text-sm w-full text-left px-3 py-2 rounded-lg min-h-[36px] flex justify-between items-center ${category === c.slug ? 'text-[#4F46E5] font-semibold bg-[#EEF2FF]' : 'text-[#4A4A6A] hover:text-[#4F46E5] hover:bg-[#F5F7FA]'}`}>
+              <button onClick={() => navigate('category', c.slug)} className={`2xl:text-base text-sm w-full text-left px-3 py-2 rounded-lg min-h-[36px] flex justify-between items-center ${category === c.slug ? 'text-[#4F46E5] font-semibold bg-[#EEF2FF]' : 'text-[#4A4A6A] hover:text-[#4F46E5] hover:bg-[#F5F7FA]'}`}>
                 <span className="truncate">{c.name}</span>
-                <span className="text-xs text-[#C0C9D5] flex-shrink-0 ml-2">{c._count?.posts ?? 0}</span>
+                <span className="text-xs text-[#C0C9D5] flex-shrink-0 ml-2 2xl:text-sm">{c._count?.posts ?? 0}</span>
               </button>
               {c.description && (
-                <div className="absolute left-0 top-full z-10 mt-1 w-56 bg-[#0A1628] text-white text-xs rounded-lg px-3 py-2 shadow-xl opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
+                <div className="absolute left-0 top-full z-10 mt-1 w-56 bg-[#0A1628] text-white text-xs rounded-lg px-3 py-2 shadow-xl opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none 2xl:text-sm">
                   {c.description}
                 </div>
               )}
@@ -104,7 +104,7 @@ function BlogPageContent() {
       {/* Tags */}
       {tags.length > 0 && (
         <div className="bg-white rounded-2xl border border-[#E8EDF2] p-5">
-          <h3 className="text-xs font-semibold text-[#4A4A6A] uppercase tracking-wider mb-3">Tags</h3>
+          <h3 className="text-xs font-semibold text-[#4A4A6A] uppercase tracking-wider mb-3 2xl:text-sm">Tags</h3>
           <div className="flex flex-wrap gap-2">
             {tags.map((t) => {
               const maxCount = Math.max(...tags.map((x) => x._count?.posts ?? 0), 1);
@@ -130,11 +130,11 @@ function BlogPageContent() {
       <Header />
       <main id="main-content">
         {/* Hero */}
-        <section className="bg-gradient-to-br from-[#0A1628] to-[#1A1A2E] py-16 px-4">
-          <div className="max-w-7xl mx-auto text-center">
-            <p className="text-[#E8751A] text-xs font-semibold uppercase tracking-[0.2em] mb-3">Knowledge Hub</p>
-            <h1 className="text-white font-bold text-4xl md:text-5xl mb-4">Aerospace Industry Insights</h1>
-            <p className="text-[#C0C9D5] text-lg max-w-2xl mx-auto">
+        <section className="bg-gradient-to-br from-[#0A1628] to-[#1A1A2E] py-16 px-4 2xl:px-[40px]">
+          <div className="max-w-7xl mx-auto text-center 2xl:px-[40px]">
+            <p className="text-[#E8751A] text-xs font-semibold uppercase tracking-[0.2em] mb-3 2xl:text-sm">Knowledge Hub</p>
+            <h1 className="text-white font-bold text-4xl md:text-5xl mb-4 2xl:text-6xl">Aerospace Industry Insights</h1>
+            <p className="text-[#C0C9D5] text-lg max-w-2xl mx-auto 2xl:text-xl">
               Expert articles on aviation parts, MRO best practices, and supply chain intelligence.
             </p>
 
@@ -147,23 +147,23 @@ function BlogPageContent() {
                 name="q"
                 defaultValue={search}
                 placeholder="Search articles…"
-                className="flex-1 rounded-l-lg px-4 py-3 text-sm text-[#0A1628] bg-white focus:outline-none"
+                className="flex-1 rounded-l-lg px-4 py-3 text-sm text-[#0A1628] bg-white focus:outline-none 2xl:text-base"
                 aria-label="Search articles"
               />
-              <button type="submit" className="bg-[#E8751A] hover:bg-[#d4691a] text-white px-5 py-3 rounded-r-lg font-semibold text-sm">
+              <button type="submit" className="bg-[#E8751A] hover:bg-[#d4691a] text-white px-5 py-3 rounded-r-lg font-semibold text-sm 2xl:text-base">
                 Search
               </button>
             </form>
           </div>
         </section>
 
-        <section className="max-w-7xl mx-auto px-4 py-8 sm:py-12">
+        <section className="max-w-7xl mx-auto px-4 py-8 sm:py-12 2xl:px-[40px]">
           <div className="flex flex-col lg:flex-row gap-8 lg:gap-10">
             {/* Mobile sidebar toggle */}
             <div className="lg:hidden flex items-center gap-3">
               <button
                 onClick={() => setMobileSidebar(true)}
-                className="flex items-center gap-2 px-4 py-3 rounded-xl bg-white border border-[#E8EDF2] text-sm font-medium text-[#4A4A6A] hover:border-[#4F46E5] transition-colors min-h-[44px]"
+                className="flex items-center gap-2 px-4 py-3 rounded-xl bg-white border border-[#E8EDF2] text-sm font-medium text-[#4A4A6A] hover:border-[#4F46E5] transition-colors min-h-[44px] 2xl:text-base"
               >
                 <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                   <path strokeLinecap="round" strokeLinejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
@@ -171,7 +171,7 @@ function BlogPageContent() {
                 Categories & Tags
               </button>
               {(category || tag) && (
-                <span className="text-xs text-[#4F46E5] font-medium px-2 py-1 bg-[#EEF2FF] rounded-full">
+                <span className="text-xs text-[#4F46E5] font-medium px-2 py-1 bg-[#EEF2FF] rounded-full 2xl:text-sm">
                   {(category ? 1 : 0) + (tag ? 1 : 0)} active
                 </span>
               )}
@@ -219,7 +219,7 @@ function BlogPageContent() {
                 </div>
               ) : posts.length === 0 ? (
                 <div className="text-center py-20">
-                  <p className="text-[#C0C9D5] text-lg">No articles found.</p>
+                  <p className="text-[#C0C9D5] text-lg 2xl:text-xl">No articles found.</p>
                 </div>
               ) : (
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -232,7 +232,7 @@ function BlogPageContent() {
                 <div className="flex justify-center gap-2 mt-10">
                   {Array.from({ length: pagination.totalPages }).map((_, i) => (
                     <button key={i} onClick={() => navigate('page', String(i + 1))}
-                      className={`w-9 h-9 rounded-lg text-sm font-medium transition-colors ${Number(page) === i + 1 ? 'bg-[#4F46E5] text-white' : 'border border-[#E8EDF2] text-[#4A4A6A] hover:border-[#4F46E5]'}`}>
+                      className={`2xl:text-base w-9 h-9 rounded-lg text-sm font-medium transition-colors ${Number(page) === i + 1 ? 'bg-[#4F46E5] text-white' : 'border border-[#E8EDF2] text-[#4A4A6A] hover:border-[#4F46E5]'}`}>
                       {i + 1}
                     </button>
                   ))}

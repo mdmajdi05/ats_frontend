@@ -197,22 +197,22 @@ export default function HomePage({ params }: { params: Promise<{ country?: strin
         <div className="absolute bottom-1/4 left-[10%] w-[14rem] sm:w-[20rem] h-[14rem] sm:h-[20rem] bg-[#1D4ED8]/20 rounded-full blur-2xl pointer-events-none" />
         <div className="absolute top-0 left-1/2 w-[12rem] sm:w-[18rem] h-[12rem] sm:h-[18rem] bg-[#818CF8]/10 rounded-full blur-3xl pointer-events-none" />
 
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20 w-full">
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20 w-full 2xl:px-[40px]">
           <div className="max-w-3xl">
             {/* Badge */}
-            <div className="inline-flex items-center gap-2.5 bg-white/10 border border-white/20 backdrop-blur-sm rounded-full px-4 py-1.5 text-xs font-semibold text-white mb-6 shadow-lg">
+            <div className="inline-flex items-center gap-2.5 bg-white/10 border border-white/20 backdrop-blur-sm rounded-full px-4 py-1.5 text-xs font-semibold text-white mb-6 shadow-lg 2xl:text-sm">
               <span className="w-2 h-2 rounded-full bg-[#4ADE80] animate-pulse flex-shrink-0" />
               {site.heroBadgeText || 'Gas Turbine Parts & Services. Global Inventory.'}
             </div>
 
             {/* Heading */}
-            <h1 className="seo-heading text-3xl sm:text-4xl lg:text-5xl font-black text-white leading-[1.1] mb-6 tracking-tight">
+            <h1 className="seo-heading text-3xl sm:text-4xl lg:text-5xl font-black text-white leading-[1.1] mb-6 tracking-tight 2xl:text-6xl">
               <span className="gradient-text">Gas Turbine</span> Parts &amp; Services<br />
               When You Need Them Most
             </h1>
 
             {/* Sub-heading */}
-            <p className="seo-description text-white/70 text-sm sm:text-base lg:text-lg leading-relaxed mb-8 sm:mb-10 max-w-2xl">
+            <p className="seo-description text-white/70 text-sm sm:text-base lg:text-lg leading-relaxed mb-8 sm:mb-10 max-w-2xl 2xl:text-xl">
               Browse gas turbine components for GE, Siemens, Rolls-Royce, Solar Turbines, Alstom, and Ansaldo platforms. Search by part number, NSN, or manufacturer, then submit an RFQ to confirm details for your requirement.
             </p>
 
@@ -225,7 +225,7 @@ export default function HomePage({ params }: { params: Promise<{ country?: strin
                   <select
                     value={searchType}
                     onChange={(e) => { const v = e.target.value; startTransition(() => { setSearchType(v) }) }}
-                    className="appearance-none h-full pl-4 pr-8 text-xs font-semibold text-[#0A1628] bg-[#F5F7FA] focus:outline-none focus:bg-[#EEF2FF] cursor-pointer min-w-[120px]"
+                    className="appearance-none h-full pl-4 pr-8 text-xs font-semibold text-[#0A1628] bg-[#F5F7FA] focus:outline-none focus:bg-[#EEF2FF] cursor-pointer min-w-[120px] 2xl:text-sm"
                     aria-label="Search type"
                   >
                     {SEARCH_TYPES.map((t) => <option key={t}>{t}</option>)}
@@ -239,7 +239,7 @@ export default function HomePage({ params }: { params: Promise<{ country?: strin
                   value={search}
                   onChange={(e) => { const v = e.target.value; startTransition(() => { setSearch(v) }) }}
                   placeholder={`Search by ${searchType}...`}
-                  className="flex-1 text-sm text-[#0A1628] px-5 py-4 focus:outline-none placeholder:text-[#4A4A6A]/50 min-w-0"
+                  className="flex-1 text-sm text-[#0A1628] px-5 py-4 focus:outline-none placeholder:text-[#4A4A6A]/50 min-w-0 2xl:text-base"
                   autoComplete="off"
                   aria-label={`Search by ${searchType}`}
                 />
@@ -250,7 +250,7 @@ export default function HomePage({ params }: { params: Promise<{ country?: strin
                   onClick={() => setShowFilters((v) => !v)}
                   aria-label="Toggle search filters"
                   aria-expanded={showFilters}
-                  className={`flex items-center gap-1.5 px-3 sm:px-4 text-sm font-medium border-l border-[#E8EDF2] transition-colors flex-shrink-0 ${
+                  className={`2xl:text-base flex items-center gap-1.5 px-3 sm:px-4 text-sm font-medium border-l border-[#E8EDF2] transition-colors flex-shrink-0 ${
                     showFilters || hasFilters
                       ? 'bg-[#EEF2FF] text-[#4F46E5]'
                       : 'text-[#4A4A6A] hover:bg-[#F5F7FA]'
@@ -268,7 +268,7 @@ export default function HomePage({ params }: { params: Promise<{ country?: strin
                 {/* Search button */}
                 <button
                   type="submit"
-                  className="flex items-center gap-2 px-4 sm:px-6 bg-[#4F46E5] text-white text-sm font-semibold hover:bg-[#4338CA] transition-colors flex-shrink-0"
+                  className="flex items-center gap-2 px-4 sm:px-6 bg-[#4F46E5] text-white text-sm font-semibold hover:bg-[#4338CA] transition-colors flex-shrink-0 2xl:text-base"
                   aria-label="Search"
                 >
                   <Search className="w-4 h-4" />
@@ -284,7 +284,7 @@ export default function HomePage({ params }: { params: Promise<{ country?: strin
                     <select
                       value={category}
                       onChange={(e) => { const v = e.target.value; startTransition(() => { setCategory(v) }) }}
-                      className="appearance-none pl-3 pr-8 py-1.5 text-xs font-medium text-[#0A1628] bg-white border border-[#E8EDF2] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#4F46E5]/30 cursor-pointer"
+                      className="appearance-none pl-3 pr-8 py-1.5 text-xs font-medium text-[#0A1628] bg-white border border-[#E8EDF2] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#4F46E5]/30 cursor-pointer 2xl:text-sm"
                       aria-label="Part category"
                     >
                       {CATEGORIES.map((c) => <option key={c}>{c}</option>)}
@@ -297,7 +297,7 @@ export default function HomePage({ params }: { params: Promise<{ country?: strin
                     <button
                       type="button"
                       onClick={() => { startTransition(() => { setCategory('All Categories') }) }}
-                      className="flex items-center gap-1 pl-2 pr-3 py-1.5 text-xs font-medium text-red-500 hover:text-red-700 bg-red-50 rounded-lg transition-colors"
+                      className="flex items-center gap-1 pl-2 pr-3 py-1.5 text-xs font-medium text-red-500 hover:text-red-700 bg-red-50 rounded-lg transition-colors 2xl:text-sm"
                     >
                       <X className="w-3 h-3" /> Clear
                     </button>
@@ -313,7 +313,7 @@ export default function HomePage({ params }: { params: Promise<{ country?: strin
                   key={tag}
                   type="button"
                   onClick={() => { setSearch(tag); router.push(`/products?search=${encodeURIComponent(tag)}`) }}
-                  className="px-3 py-1 text-xs font-medium text-white/70 bg-white/10 hover:bg-white/20 border border-white/20 rounded-full transition-colors"
+                  className="px-3 py-1 text-xs font-medium text-white/70 bg-white/10 hover:bg-white/20 border border-white/20 rounded-full transition-colors 2xl:text-sm"
                 >
                   {tag}
                 </button>
@@ -352,8 +352,8 @@ export default function HomePage({ params }: { params: Promise<{ country?: strin
                   <Icon className="w-4 h-4 text-[#818CF8]" />
                 </div>
                 <div className="min-w-0">
-                  <div className="text-white text-[11px] font-semibold leading-tight truncate">{label}</div>
-                  <div className="text-white/50 text-[10px] mt-0.5 truncate">{sub}</div>
+                  <div className="text-white text-[11px] font-semibold leading-tight truncate 2xl:text-xs">{label}</div>
+                  <div className="text-white/50 text-[10px] mt-0.5 truncate 2xl:text-xs">{sub}</div>
                 </div>
               </div>
             ))}
@@ -373,8 +373,8 @@ export default function HomePage({ params }: { params: Promise<{ country?: strin
                   <Icon className="w-4.5 h-4.5 text-[#818CF8]" />
                 </div>
                 <div>
-                  <div className="text-white text-xs font-semibold leading-tight">{label}</div>
-                  <div className="text-white/50 text-[10px] mt-0.5">{sub}</div>
+                  <div className="text-white text-xs font-semibold leading-tight 2xl:text-sm">{label}</div>
+                  <div className="text-white/50 text-[10px] mt-0.5 2xl:text-xs">{sub}</div>
                 </div>
               </div>
             ))}
@@ -390,12 +390,12 @@ export default function HomePage({ params }: { params: Promise<{ country?: strin
       {/* <ZigZagDivider text="   " /> */}
       <FeaturedCategories categories={categories} />
       <section className="border-y border-silver bg-white py-14">
-        <div className="mx-auto grid max-w-7xl items-center gap-8 px-4 lg:grid-cols-[1.4fr_1fr]">
+        <div className="mx-auto grid max-w-7xl items-center gap-8 px-4 lg:grid-cols-[1.4fr_1fr] 2xl:px-[40px]">
           <div>
-            <p className="mb-2 text-xs font-bold uppercase tracking-[0.18em] text-orange">
+            <p className="mb-2 text-xs font-bold uppercase tracking-[0.18em] text-orange 2xl:text-sm">
               Legacy and hard-to-source parts
             </p>
-            <h2 className="mb-3 text-2xl font-black text-navy sm:text-3xl">
+            <h2 className="mb-3 text-2xl font-black text-navy sm:text-3xl 2xl:text-4xl">
               Can&apos;t find a turbine part in the product range?
             </h2>
             <p className="max-w-2xl leading-7 text-text-muted">
@@ -405,7 +405,7 @@ export default function HomePage({ params }: { params: Promise<{ country?: strin
             </p>
             <Link
               href="/rare-parts"
-              className="mt-5 inline-flex items-center gap-2 rounded-lg bg-navy px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-navy-dark"
+              className="mt-5 inline-flex items-center gap-2 rounded-lg bg-navy px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-navy-dark 2xl:text-base"
             >
               Explore the hard-to-source parts guide
               <ArrowRight className="h-4 w-4" />
@@ -413,7 +413,7 @@ export default function HomePage({ params }: { params: Promise<{ country?: strin
           </div>
           <div className="grid gap-3 sm:grid-cols-2">
             {['GE Frame and LM platforms', 'Siemens SGT platforms', 'Rolls-Royce RB211', 'Solar Turbines'].map((family) => (
-              <div key={family} className="rounded-xl border border-silver bg-bg px-4 py-4 text-sm font-semibold text-navy">
+              <div key={family} className="rounded-xl border border-silver bg-bg px-4 py-4 text-sm font-semibold text-navy 2xl:text-base">
                 {family}
               </div>
             ))}
@@ -426,7 +426,7 @@ export default function HomePage({ params }: { params: Promise<{ country?: strin
 
       <Suspense fallback={
         <div className="py-20 bg-white">
-          <div className="max-w-7xl mx-auto px-4 space-y-12">
+          <div className="max-w-7xl mx-auto px-4 space-y-12 2xl:px-[40px]">
             {Array.from({ length: 3 }).map((_, i) => (
               <div key={i} className="animate-pulse">
                 <div className="h-6 bg-slate-200 rounded w-1/3 mb-4" />
@@ -441,15 +441,15 @@ export default function HomePage({ params }: { params: Promise<{ country?: strin
 
         {/* LATEST PARTS */}
         <section className="py-20 bg-white">
-          <div className="max-w-7xl mx-auto px-4">
+          <div className="max-w-7xl mx-auto px-4 2xl:px-[40px]">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4">
               <div>
-                <div className="inline-flex items-center gap-2 text-[#4F46E5] text-sm font-semibold uppercase tracking-wider mb-2">
+                <div className="inline-flex items-center gap-2 text-[#4F46E5] text-sm font-semibold uppercase tracking-wider mb-2 2xl:text-base">
                   <span className="w-6 h-px bg-[#4F46E5]" /> Latest Inventory
                 </div>
-                <h2 className="text-3xl font-bold text-[#0A1628]">Recently Added Turbine Parts</h2>
+                <h2 className="text-3xl font-bold text-[#0A1628] 2xl:text-4xl">Recently Added Turbine Parts</h2>
               </div>
-              <Link href={c('/products')} className="text-sm font-medium text-[#4F46E5] hover:underline">
+              <Link href={c('/products')} className="text-sm font-medium text-[#4F46E5] hover:underline 2xl:text-base">
                 View all →
               </Link>
             </div>
@@ -463,7 +463,7 @@ export default function HomePage({ params }: { params: Promise<{ country?: strin
                     if (cat === 'All') router.push(c('/products'));
                     else router.push(`${c('/products')}?category=${cat.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}`);
                   }}
-                  className="px-4 py-2 text-xs font-semibold rounded-full border border-silver bg-white text-[#4A4A6A] hover:border-[#4F46E5] hover:text-[#4F46E5] transition-all"
+                  className="px-4 py-2 text-xs font-semibold rounded-full border border-silver bg-white text-[#4A4A6A] hover:border-[#4F46E5] hover:text-[#4F46E5] transition-all 2xl:text-sm"
                 >
                   {cat}
                 </button>
@@ -481,7 +481,7 @@ export default function HomePage({ params }: { params: Promise<{ country?: strin
         {/* WHY US — ZigZag Divider + Conic Card */}
         <ZigZagDivider text="WHY US" />
         <section className="py-20 bg-[#0A1628]">
-          <div className="max-w-7xl mx-auto px-4">
+          <div className="max-w-7xl mx-auto px-4 2xl:px-[40px]">
             <div className="grid lg:grid-cols-2 gap-12 items-center">
               <ConicCard
                 title="Why Top MROs & OEMs Choose AeroTurbineSpare"
@@ -490,7 +490,7 @@ export default function HomePage({ params }: { params: Promise<{ country?: strin
                 cta={
                   <Link
                     href={c('/quality')}
-                    className="inline-flex items-center gap-2 text-[#818CF8] text-sm font-semibold hover:text-white transition-colors group"
+                    className="inline-flex items-center gap-2 text-[#818CF8] text-sm font-semibold hover:text-white transition-colors group 2xl:text-base"
                   >
                     View Quality Certifications
                     <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
@@ -511,8 +511,8 @@ export default function HomePage({ params }: { params: Promise<{ country?: strin
                         </svg>
                       </div>
                       <div>
-                        <div className="font-semibold text-white text-sm">{title}</div>
-                        <div className="text-[#C0C9D5]/70 text-xs mt-0.5">{desc}</div>
+                        <div className="font-semibold text-white text-sm 2xl:text-base">{title}</div>
+                        <div className="text-[#C0C9D5]/70 text-xs mt-0.5 2xl:text-sm">{desc}</div>
                       </div>
                     </div>
                   ))}
@@ -533,8 +533,8 @@ export default function HomePage({ params }: { params: Promise<{ country?: strin
                     { val: 'Docs', label: 'Confirmed per Request' },
                   ].map(({ val, label }) => (
                     <div key={label} className="bg-white/8 border border-white/12 rounded-2xl p-4 sm:p-6 text-center">
-                      <div className="text-xl sm:text-3xl font-black text-[#818CF8] mb-1">{val}</div>
-                      <div className="text-[#C0C9D5]/80 text-xs sm:text-sm">{label}</div>
+                      <div className="text-xl sm:text-3xl font-black text-[#818CF8] mb-1 2xl:text-4xl">{val}</div>
+                      <div className="text-[#C0C9D5]/80 text-xs sm:text-sm 2xl:text-base">{label}</div>
                     </div>
                   ))}
                 </div>
@@ -553,16 +553,16 @@ export default function HomePage({ params }: { params: Promise<{ country?: strin
               <rect width="100%" height="100%" fill="url(#cta-grid)" />
             </svg>
           </div>
-          <div className="relative max-w-7xl mx-auto px-4 text-center">
-            <h2 className="text-3xl lg:text-4xl font-black text-white mb-3">Need a Part Urgently?</h2>
-            <p className="text-white/85 text-lg mb-8 max-w-xl mx-auto">
+          <div className="relative max-w-7xl mx-auto px-4 text-center 2xl:px-[40px]">
+            <h2 className="text-3xl lg:text-4xl font-black text-white mb-3 2xl:text-5xl">Need a Part Urgently?</h2>
+            <p className="text-white/85 text-lg mb-8 max-w-xl mx-auto 2xl:text-xl">
               An unplanned outage doesn't wait for business hours. Our team is on standby around the clock to help you locate, confirm, and ship critical turbine parts — day or night.
             </p>
             <div className="flex flex-col sm:flex-row gap-8 justify-center items-center">
               <Link href="https://mail.google.com/mail/?view=cm&fs=1&to=sales@aeroturbinespare.com" target="_blank" className="inline-block">
                 <BlobButton label="URGENT RFQ" />
               </Link>
-              <Link href={c('/contact')} className="inline-flex items-center gap-2 px-8 py-4 border-2 border-white/30 text-white font-bold text-lg rounded-xl hover:bg-white/10 hover:border-white/50 transition-all">
+              <Link href={c('/contact')} className="inline-flex items-center gap-2 px-8 py-4 border-2 border-white/30 text-white font-bold text-lg rounded-xl hover:bg-white/10 hover:border-white/50 transition-all 2xl:text-xl">
                 Contact Our Team
               </Link>
             </div>

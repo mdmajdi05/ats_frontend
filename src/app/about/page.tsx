@@ -109,17 +109,17 @@ export default function AboutPage() {
 
       <main className="flex-1">
         {/* ── Hero ──────────────────────────────────────────────────────── */}
-        <section className="bg-navy text-white py-20 px-4">
-          <div className="max-w-4xl mx-auto text-center">
-            <div className="inline-flex items-center gap-2 text-orange text-sm font-semibold uppercase tracking-wider mb-4">
+        <section className="bg-navy text-white py-20 px-4 2xl:px-[40px]">
+          <div className="max-w-4xl mx-auto text-center 2xl:px-[40px]">
+            <div className="inline-flex items-center gap-2 text-orange text-sm font-semibold uppercase tracking-wider mb-4 2xl:text-base">
               <span className="w-6 h-px bg-orange" />
               Company
               <span className="w-6 h-px bg-orange" />
             </div>
-            <h1 className="text-4xl sm:text-5xl font-black mb-4 leading-tight">
+            <h1 className="text-4xl sm:text-5xl font-black mb-4 leading-tight 2xl:text-6xl">
               About AeroTurbineSpare
             </h1>
-            <p className="text-silver/80 text-xl max-w-2xl mx-auto leading-relaxed">
+            <p className="text-silver/80 text-xl max-w-2xl mx-auto leading-relaxed 2xl:text-2xl">
               Browse gas turbine components by manufacturer, platform, and part family,
               or send a request for sourcing support.
             </p>
@@ -127,15 +127,15 @@ export default function AboutPage() {
         </section>
 
         {/* ── Company Story ─────────────────────────────────────────────── */}
-        <section className="bg-white py-16 px-4">
-          <div className="max-w-5xl mx-auto">
+        <section className="bg-white py-16 px-4 2xl:px-[40px]">
+          <div className="max-w-5xl mx-auto 2xl:px-[40px]">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
               <div>
-                <div className="inline-flex items-center gap-2 text-orange text-sm font-semibold uppercase tracking-wider mb-4">
+                <div className="inline-flex items-center gap-2 text-orange text-sm font-semibold uppercase tracking-wider mb-4 2xl:text-base">
                   <span className="w-6 h-px bg-orange" />
                   Our Story
                 </div>
-                <h2 className="text-3xl font-black text-text mb-6">
+                <h2 className="text-3xl font-black text-text mb-6 2xl:text-4xl">
                   Built by Procurement Professionals, for Procurement Professionals
                 </h2>
                 <div className="space-y-4 text-text-muted leading-relaxed">
@@ -167,10 +167,10 @@ export default function AboutPage() {
                     key={stat.label}
                     className="bg-bg border border-silver rounded-2xl p-6 text-center"
                   >
-                    <div className="text-3xl font-black text-navy mb-1">
+                    <div className="text-3xl font-black text-navy mb-1 2xl:text-4xl">
                       {stat.value}
                     </div>
-                    <div className="text-sm text-text-muted">{stat.label}</div>
+                    <div className="text-sm text-text-muted 2xl:text-base">{stat.label}</div>
                   </div>
                 ))}
               </div>
@@ -179,17 +179,17 @@ export default function AboutPage() {
         </section>
 
         {/* ── Mission & Vision ──────────────────────────────────────────── */}
-        <section className="bg-bg py-16 px-4 border-y border-silver">
-          <div className="max-w-5xl mx-auto">
+        <section className="bg-bg py-16 px-4 border-y border-silver 2xl:px-[40px]">
+          <div className="max-w-5xl mx-auto 2xl:px-[40px]">
             <div className="text-center mb-10">
-              <h2 className="text-3xl font-black text-text">Mission &amp; Vision</h2>
+              <h2 className="text-3xl font-black text-text 2xl:text-4xl">Mission &amp; Vision</h2>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div className="bg-navy text-white rounded-2xl p-8">
-                <div className="text-orange text-xs font-bold uppercase tracking-widest mb-3">
+                <div className="text-orange text-xs font-bold uppercase tracking-widest mb-3 2xl:text-sm">
                   Our Mission
                 </div>
-                <h3 className="text-xl font-bold mb-3">
+                <h3 className="text-xl font-bold mb-3 2xl:text-2xl">
                   Helping Users Identify Turbine Parts
                 </h3>
                 <p className="text-silver/80 leading-relaxed">
@@ -198,10 +198,10 @@ export default function AboutPage() {
                 </p>
               </div>
               <div className="bg-white border border-silver rounded-2xl p-8">
-                <div className="text-orange text-xs font-bold uppercase tracking-widest mb-3">
+                <div className="text-orange text-xs font-bold uppercase tracking-widest mb-3 2xl:text-sm">
                   Our Vision
                 </div>
-                <h3 className="text-xl font-bold text-text mb-3">
+                <h3 className="text-xl font-bold text-text mb-3 2xl:text-2xl">
                   A Clearer Parts Sourcing Experience
                 </h3>
                 <p className="text-text-muted leading-relaxed">
@@ -215,14 +215,14 @@ export default function AboutPage() {
         </section>
 
         {/* ── Core Values ───────────────────────────────────────────────── */}
-        <section className="bg-white py-16 px-4">
-          <div className="max-w-5xl mx-auto">
+        <section className="bg-white py-16 px-4 2xl:px-[40px]">
+          <div className="max-w-5xl mx-auto 2xl:px-[40px]">
             <div className="text-center mb-12">
-              <div className="inline-flex items-center gap-2 text-orange text-sm font-semibold uppercase tracking-wider mb-3">
+              <div className="inline-flex items-center gap-2 text-orange text-sm font-semibold uppercase tracking-wider mb-3 2xl:text-base">
                 <span className="w-6 h-px bg-orange" />
                 What We Stand For
               </div>
-              <h2 className="text-3xl font-black text-text">Core Values</h2>
+              <h2 className="text-3xl font-black text-text 2xl:text-4xl">Core Values</h2>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
               {CORE_VALUES.map((v) => {
@@ -235,8 +235,8 @@ export default function AboutPage() {
                     <div className="w-12 h-12 rounded-xl bg-orange/10 flex items-center justify-center mx-auto mb-4">
                       <Icon className="w-6 h-6 text-orange" />
                     </div>
-                    <h3 className="text-base font-bold text-text mb-2">{v.title}</h3>
-                    <p className="text-sm text-text-muted leading-relaxed">
+                    <h3 className="text-base font-bold text-text mb-2 2xl:text-lg">{v.title}</h3>
+                    <p className="text-sm text-text-muted leading-relaxed 2xl:text-base">
                       {v.description}
                     </p>
                   </div>
@@ -247,14 +247,14 @@ export default function AboutPage() {
         </section>
 
         {/* ── Sourcing guidance ─────────────────────────────────────────── */}
-        <section className="bg-bg py-16 px-4 border-y border-silver">
-          <div className="max-w-5xl mx-auto">
+        <section className="bg-bg py-16 px-4 border-y border-silver 2xl:px-[40px]">
+          <div className="max-w-5xl mx-auto 2xl:px-[40px]">
             <div className="text-center mb-12">
-              <div className="inline-flex items-center gap-2 text-orange text-sm font-semibold uppercase tracking-wider mb-3">
+              <div className="inline-flex items-center gap-2 text-orange text-sm font-semibold uppercase tracking-wider mb-3 2xl:text-base">
                 <span className="w-6 h-px bg-orange" />
                 Before You Order
               </div>
-              <h2 className="text-3xl font-black text-text">Sourcing Information</h2>
+              <h2 className="text-3xl font-black text-text 2xl:text-4xl">Sourcing Information</h2>
               <p className="text-text-muted mt-2">
                 Confirm fitment, availability, pricing, and supporting documents for
                 each specific requirement.
@@ -266,11 +266,11 @@ export default function AboutPage() {
                   key={cert.code}
                   className={`rounded-2xl border-2 p-6 ${cert.color}`}
                 >
-                  <div className="text-2xl font-black mb-1">{cert.code}</div>
-                  <div className="text-xs font-semibold uppercase tracking-wider opacity-70 mb-3">
+                  <div className="text-2xl font-black mb-1 2xl:text-3xl">{cert.code}</div>
+                  <div className="text-xs font-semibold uppercase tracking-wider opacity-70 mb-3 2xl:text-sm">
                     Issued by {cert.body}
                   </div>
-                  <p className="text-sm leading-relaxed opacity-80">
+                  <p className="text-sm leading-relaxed opacity-80 2xl:text-base">
                     {cert.description}
                   </p>
                 </div>
@@ -280,14 +280,14 @@ export default function AboutPage() {
         </section>
 
         {/* ── Team ──────────────────────────────────────────────────────── */}
-        <section className="bg-white py-16 px-4">
-          <div className="max-w-5xl mx-auto">
+        <section className="bg-white py-16 px-4 2xl:px-[40px]">
+          <div className="max-w-5xl mx-auto 2xl:px-[40px]">
             <div className="text-center mb-12">
-              <div className="inline-flex items-center gap-2 text-orange text-sm font-semibold uppercase tracking-wider mb-3">
+              <div className="inline-flex items-center gap-2 text-orange text-sm font-semibold uppercase tracking-wider mb-3 2xl:text-base">
                 <span className="w-6 h-px bg-orange" />
                 Leadership
               </div>
-              <h2 className="text-3xl font-black text-text">Meet the Team</h2>
+              <h2 className="text-3xl font-black text-text 2xl:text-4xl">Meet the Team</h2>
               <p className="text-text-muted mt-2">
                 Contact our team with questions about parts and sourcing requirements.
               </p>
@@ -303,13 +303,13 @@ export default function AboutPage() {
                   >
                     {member.initials}
                   </div>
-                  <h3 className="font-bold text-text text-base mb-0.5">
+                  <h3 className="font-bold text-text text-base mb-0.5 2xl:text-lg">
                     {member.name}
                   </h3>
-                  <div className="text-orange text-xs font-semibold uppercase tracking-wide mb-3">
+                  <div className="text-orange text-xs font-semibold uppercase tracking-wide mb-3 2xl:text-sm">
                     {member.title}
                   </div>
-                  <p className="text-sm text-text-muted leading-relaxed">
+                  <p className="text-sm text-text-muted leading-relaxed 2xl:text-base">
                     {member.bio}
                   </p>
                 </div>
@@ -319,14 +319,14 @@ export default function AboutPage() {
         </section>
 
         {/* ── Office ────────────────────────────────────────────────────── */}
-        <section className="bg-bg py-16 px-4 border-t border-silver">
-          <div className="max-w-5xl mx-auto">
+        <section className="bg-bg py-16 px-4 border-t border-silver 2xl:px-[40px]">
+          <div className="max-w-5xl mx-auto 2xl:px-[40px]">
             <div className="text-center mb-10">
-              <div className="inline-flex items-center gap-2 text-orange text-sm font-semibold uppercase tracking-wider mb-3">
+              <div className="inline-flex items-center gap-2 text-orange text-sm font-semibold uppercase tracking-wider mb-3 2xl:text-base">
                 <span className="w-6 h-px bg-orange" />
                 Find Us
               </div>
-              <h2 className="text-3xl font-black text-text">Our Office</h2>
+              <h2 className="text-3xl font-black text-text 2xl:text-4xl">Our Office</h2>
             </div>
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
               {/* Contact details */}
@@ -334,7 +334,7 @@ export default function AboutPage() {
                 <div className="bg-white border border-silver rounded-2xl p-6">
                   <h3 className="font-bold text-text mb-4">Contact Information</h3>
                   <ul className="space-y-4">
-                    <li className="flex items-start gap-3 text-sm text-text-muted">
+                    <li className="flex items-start gap-3 text-sm text-text-muted 2xl:text-base">
                       <MapPin className="w-5 h-5 text-orange flex-shrink-0 mt-0.5" />
                       <div>
                         <div className="font-semibold text-text">Headquarters</div>
@@ -342,7 +342,7 @@ export default function AboutPage() {
                       </div>
                     </li>
                     {SITE_PHONE_PRIMARY && (
-                      <li className="flex items-center gap-3 text-sm">
+                      <li className="flex items-center gap-3 text-sm 2xl:text-base">
                         <Phone className="w-5 h-5 text-orange flex-shrink-0" />
                         <a
                           href={`tel:+${SITE_PHONE_PRIMARY.replace(/\D/g, '')}`}
@@ -353,7 +353,7 @@ export default function AboutPage() {
                       </li>
                     )}
                     {SITE_PHONE_SECONDARY && (
-                      <li className="flex items-center gap-3 text-sm">
+                      <li className="flex items-center gap-3 text-sm 2xl:text-base">
                         <Phone className="w-5 h-5 text-orange flex-shrink-0" />
                         <a
                           href={`tel:+${SITE_PHONE_SECONDARY.replace(/\D/g, '')}`}
@@ -363,7 +363,7 @@ export default function AboutPage() {
                         </a>
                       </li>
                     )}
-                    <li className="flex items-center gap-3 text-sm">
+                    <li className="flex items-center gap-3 text-sm 2xl:text-base">
                       <Mail className="w-5 h-5 text-orange flex-shrink-0" />
                       <a
                         href="https://mail.google.com/mail/?view=cm&fs=1&to=contact@aeroturbinespare.com"
@@ -381,7 +381,7 @@ export default function AboutPage() {
                     <Clock className="w-5 h-5 text-orange" />
                     Business Hours
                   </h3>
-                  <dl className="space-y-2 text-sm">
+                  <dl className="space-y-2 text-sm 2xl:text-base">
                     {[
                       { day: 'Monday – Friday', hours: '7:00 AM – 7:00 PM EST' },
                       { day: 'Saturday', hours: '9:00 AM – 3:00 PM EST' },
@@ -393,7 +393,7 @@ export default function AboutPage() {
                       </div>
                     ))}
                   </dl>
-                  <div className="mt-4 flex items-center gap-2 text-xs text-success font-semibold">
+                  <div className="mt-4 flex items-center gap-2 text-xs text-success font-semibold 2xl:text-sm">
                     <span className="w-2 h-2 rounded-full bg-success" />
                     Urgent requirements: include timing details in your request
                   </div>
@@ -404,8 +404,8 @@ export default function AboutPage() {
               <div className="bg-silver rounded-2xl flex items-center justify-center min-h-64 border border-silver-dark">
                 <div className="text-center text-text-muted">
                   <MapPin className="w-10 h-10 mx-auto mb-2 opacity-40" />
-                  <div className="text-sm font-medium">Map Placeholder</div>
-                  <div className="text-xs mt-1">
+                  <div className="text-sm font-medium 2xl:text-base">Map Placeholder</div>
+                  <div className="text-xs mt-1 2xl:text-sm">
                     12436 FM 1960 Rd W Unit #1480, <br />Houston, TX 77065, USA
                   </div>
                 </div>

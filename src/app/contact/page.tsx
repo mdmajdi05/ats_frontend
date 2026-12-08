@@ -139,15 +139,15 @@ export default function ContactPage() {
 
       <main className="flex-1">
         {/* ── Hero ──────────────────────────────────────────────────────── */}
-        <section className="bg-navy text-white py-16 px-4">
-          <div className="max-w-4xl mx-auto text-center">
-            <div className="inline-flex items-center gap-2 text-orange text-sm font-semibold uppercase tracking-wider mb-4">
+        <section className="bg-navy text-white py-16 px-4 2xl:px-[40px]">
+          <div className="max-w-4xl mx-auto text-center 2xl:px-[40px]">
+            <div className="inline-flex items-center gap-2 text-orange text-sm font-semibold uppercase tracking-wider mb-4 2xl:text-base">
               <span className="w-6 h-px bg-orange" />
               Get in Touch
               <span className="w-6 h-px bg-orange" />
             </div>
-            <h1 className="text-4xl sm:text-5xl font-black mb-4">Contact Us</h1>
-            <p className="text-silver/80 text-lg max-w-xl mx-auto">
+            <h1 className="text-4xl sm:text-5xl font-black mb-4 2xl:text-6xl">Contact Us</h1>
+            <p className="text-silver/80 text-lg max-w-xl mx-auto 2xl:text-xl">
               Our team of aerospace procurement specialists is ready to help.
               Reach out by phone, email, or the form below.
             </p>
@@ -155,8 +155,8 @@ export default function ContactPage() {
         </section>
 
         {/* ── Contact Cards ─────────────────────────────────────────────── */}
-        <section className="bg-bg py-10 px-4 border-b border-silver">
-          <div className="max-w-5xl mx-auto">
+        <section className="bg-bg py-10 px-4 border-b border-silver 2xl:px-[40px]">
+          <div className="max-w-5xl mx-auto 2xl:px-[40px]">
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               {CONTACT_CARDS.map((card) => {
                 const Icon = card.icon;
@@ -169,19 +169,19 @@ export default function ContactPage() {
                       <div className="w-10 h-10 rounded-lg bg-orange/10 flex items-center justify-center">
                         <Icon className="w-5 h-5 text-orange" />
                       </div>
-                      <h3 className="font-bold text-text text-sm">{card.title}</h3>
+                      <h3 className="font-bold text-text text-sm 2xl:text-base">{card.title}</h3>
                     </div>
-                    <p className="text-text-muted text-xs mb-3 leading-relaxed">
+                    <p className="text-text-muted text-xs mb-3 leading-relaxed 2xl:text-sm">
                       {card.description}
                     </p>
                     <a
                       href={`https://mail.google.com/mail/?view=cm&fs=1&to=${card.email}`}
-                      className="text-orange text-sm font-medium hover:underline block truncate"
+                      className="text-orange text-sm font-medium hover:underline block truncate 2xl:text-base"
                       target="_blank"
                     >
                       {card.email}
                     </a>
-                    <div className="flex items-center gap-1.5 mt-2 text-xs text-success font-medium">
+                    <div className="flex items-center gap-1.5 mt-2 text-xs text-success font-medium 2xl:text-sm">
                       <CheckCircle2 className="w-3.5 h-3.5" />
                       {card.response}
                     </div>
@@ -193,8 +193,8 @@ export default function ContactPage() {
         </section>
 
         {/* ── Two-column layout ─────────────────────────────────────────── */}
-        <section className="bg-bg py-12 px-4">
-          <div className="max-w-6xl mx-auto">
+        <section className="bg-bg py-12 px-4 2xl:px-[40px]">
+          <div className="max-w-6xl mx-auto 2xl:px-[40px]">
             <div className="grid grid-cols-1 lg:grid-cols-5 gap-10">
               {/* ── Left: contact info ─────────────────────────────────── */}
               <div className="lg:col-span-2 space-y-6">
@@ -202,7 +202,7 @@ export default function ContactPage() {
                 <div className="bg-white border border-silver rounded-2xl p-6">
                   <h2 className="font-bold text-text mb-4">Office Location</h2>
                   <div className="space-y-4">
-                    <div className="flex items-start gap-3 text-sm">
+                    <div className="flex items-start gap-3 text-sm 2xl:text-base">
                       <MapPin className="w-5 h-5 text-orange flex-shrink-0 mt-0.5" />
                       <div className="text-text-muted">
                         <div className="font-semibold text-text mb-0.5">
@@ -211,7 +211,7 @@ export default function ContactPage() {
                         <span>12436 FM 1960 Rd W Unit #1480, <br />Houston, TX 77065, USA</span>
                       </div>
                     </div>
-                    <div className="flex items-start gap-3 text-sm">
+                    <div className="flex items-start gap-3 text-sm 2xl:text-base">
                       <Phone className="w-5 h-5 text-orange flex-shrink-0 mt-0.5" />
                       <div className="space-y-1">
                         <div className="font-semibold text-text mb-0.5">Phone</div>
@@ -246,7 +246,7 @@ export default function ContactPage() {
                         )}
                       </div>
                     </div>
-                    <div className="flex items-center gap-3 text-sm">
+                    <div className="flex items-center gap-3 text-sm 2xl:text-base">
                       <Mail className="w-5 h-5 text-orange flex-shrink-0" />
                       <a
                         href="https://mail.google.com/mail/?view=cm&fs=1&to=sales@aeroturbinespare.com"
@@ -265,7 +265,7 @@ export default function ContactPage() {
                     <Clock className="w-5 h-5 text-orange" />
                     Business Hours
                   </h2>
-                  <dl className="space-y-2 text-sm">
+                  <dl className="space-y-2 text-sm 2xl:text-base">
                     {[
                       { day: 'Mon – Fri', hours: '7:00 AM – 7:00 PM EST' },
                       { day: 'Saturday', hours: '9:00 AM – 3:00 PM EST' },
@@ -280,7 +280,7 @@ export default function ContactPage() {
                       </div>
                     ))}
                   </dl>
-                  <div className="mt-4 flex items-center gap-2 text-xs text-success font-semibold">
+                  <div className="mt-4 flex items-center gap-2 text-xs text-success font-semibold 2xl:text-sm">
                     <span className="w-2 h-2 rounded-full bg-success" />
                     AOG Emergency Line: 24/7
                   </div>
@@ -292,7 +292,7 @@ export default function ContactPage() {
                     <Wrench className="w-5 h-5" />
                     <span className="font-bold">Aircraft on Ground?</span>
                   </div>
-                  <p className="text-white/85 text-sm mb-4">
+                  <p className="text-white/85 text-sm mb-4 2xl:text-base">
                     Call our AOG emergency line for immediate response, any hour
                     of the day or night.
                   </p>
@@ -307,10 +307,10 @@ export default function ContactPage() {
                       <div className="w-16 h-16 rounded-full bg-green-100 flex items-center justify-center mx-auto mb-4">
                         <CheckCircle2 className="w-8 h-8 text-green-600" />
                       </div>
-                      <h3 className="text-xl font-bold text-text mb-2">
+                      <h3 className="text-xl font-bold text-text mb-2 2xl:text-2xl">
                         Message Sent!
                       </h3>
-                      <p className="text-text-muted text-sm mb-6">
+                      <p className="text-text-muted text-sm mb-6 2xl:text-base">
                         Thank you for reaching out. Our team will respond within
                         1 business day.
                       </p>
@@ -323,10 +323,10 @@ export default function ContactPage() {
                     </div>
                   ) : (
                     <>
-                      <h2 className="text-xl font-bold text-text mb-1">
+                      <h2 className="text-xl font-bold text-text mb-1 2xl:text-2xl">
                         Send Us a Message
                       </h2>
-                      <p className="text-text-muted text-sm mb-6">
+                      <p className="text-text-muted text-sm mb-6 2xl:text-base">
                         Fill out the form below and we&apos;ll get back to you as
                         quickly as possible.
                       </p>
@@ -374,7 +374,7 @@ export default function ContactPage() {
                         <div>
                           <label
                             htmlFor="message"
-                            className="block text-sm font-medium text-text mb-1.5"
+                            className="block text-sm font-medium text-text mb-1.5 2xl:text-base"
                           >
                             Message <span className="text-orange">*</span>
                           </label>
@@ -382,14 +382,14 @@ export default function ContactPage() {
                             id="message"
                             rows={6}
                             placeholder="How can we help you? Please include any relevant part numbers, NSNs, or CAGE codes..."
-                            className={`w-full border rounded-lg px-3 py-2.5 text-sm text-text bg-white placeholder:text-text-muted/60 focus:outline-none focus:ring-2 focus:ring-orange/40 focus:border-orange transition-colors duration-150 resize-none ${errors.message
+                            className={`2xl:text-base w-full border rounded-lg px-3 py-2.5 text-sm text-text bg-white placeholder:text-text-muted/60 focus:outline-none focus:ring-2 focus:ring-orange/40 focus:border-orange transition-colors duration-150 resize-none ${errors.message
                               ? 'border-red-400 focus:ring-red-300'
                               : 'border-silver-dark'
                               }`}
                             {...register('message')}
                           />
                           {errors.message && (
-                            <p className="mt-1 text-xs text-red-500">
+                            <p className="mt-1 text-xs text-red-500 2xl:text-sm">
                               {errors.message.message}
                             </p>
                           )}
@@ -405,7 +405,7 @@ export default function ContactPage() {
                           {isSubmitting ? 'Sending...' : 'Send Message'}
                         </Button>
 
-                        <p className="text-xs text-text-muted text-center">
+                        <p className="text-xs text-text-muted text-center 2xl:text-sm">
                           By sending this message, you agree to our{' '}
                           <Link
                             href="/privacy"
@@ -426,10 +426,10 @@ export default function ContactPage() {
         </section>
 
         {/* ── Explore internal links ────────────────────────────────────── */}
-        <section className="bg-bg py-14 px-4 border-t border-silver">
-          <div className="max-w-5xl mx-auto">
-            <h2 className="text-xl font-black text-text text-center mb-6">Popular Destinations</h2>
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 text-center text-sm font-semibold">
+        <section className="bg-bg py-14 px-4 border-t border-silver 2xl:px-[40px]">
+          <div className="max-w-5xl mx-auto 2xl:px-[40px]">
+            <h2 className="text-xl font-black text-text text-center mb-6 2xl:text-2xl">Popular Destinations</h2>
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 text-center text-sm font-semibold 2xl:text-base">
               {[
                 { href: '/products', label: 'Products' },
                 { href: 'https://mail.google.com/mail/?view=cm&fs=1&to=sales@aeroturbinespare.com', label: 'Request a Quote' },

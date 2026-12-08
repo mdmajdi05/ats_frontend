@@ -161,15 +161,15 @@ export default function CategoriesPage() {
               className="pointer-events-none absolute -right-40 -top-40 h-[28rem] w-[28rem] rounded-full bg-orange/15 blur-3xl"
             />
 
-            <div className="relative mx-auto grid max-w-7xl gap-14 px-4 py-16 sm:px-6 lg:grid-cols-5 lg:gap-16 lg:px-8 lg:py-24">
+            <div className="relative mx-auto grid max-w-7xl gap-14 px-4 py-16 sm:px-6 lg:grid-cols-5 lg:gap-16 lg:px-8 lg:py-24 2xl:px-[40px]">
               <div className="lg:col-span-2">
                 <h2
                   id="sourcing-heading"
-                  className="text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl"
+                  className="text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl 2xl:text-5xl"
                 >
                   From part number to purchase order in four steps
                 </h2>
-                <p className="mt-4 max-w-md text-base leading-7 text-slate-600">
+                <p className="mt-4 max-w-md text-base leading-7 text-slate-600 2xl:text-lg">
                   Find the category for your platform, confirm the part number, then request a
                   quote. Availability is confirmed per request, not assumed from the listing.
                 </p>
@@ -179,18 +179,18 @@ export default function CategoriesPage() {
                     href={RFQ_HREF}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center rounded-lg bg-orange px-5 py-3 text-sm font-bold text-white shadow-lg shadow-orange/25 transition hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A1628]"
+                    className="inline-flex items-center rounded-lg bg-orange px-5 py-3 text-sm font-bold text-white shadow-lg shadow-orange/25 transition hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A1628] 2xl:text-base"
                   >
                     Submit an RFQ
                   </a>
                   <Link
                     href="/rare-parts"
-                    className="inline-flex items-center rounded-lg border border-slate-300 bg-white px-5 py-3 text-sm font-bold text-[#0A1628] transition hover:border-[#0A1628] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A1628]"
+                    className="inline-flex items-center rounded-lg border border-slate-300 bg-white px-5 py-3 text-sm font-bold text-[#0A1628] transition hover:border-[#0A1628] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A1628] 2xl:text-base"
                   >
                     Hard-to-source parts guide
                   </Link>
                 </div>
-                <p className="mt-4 text-sm text-slate-500">
+                <p className="mt-4 text-sm text-slate-500 2xl:text-base">
                   Need a legacy or discontinued item? Start with the guide.
                 </p>
               </div>
@@ -203,12 +203,12 @@ export default function CategoriesPage() {
                 />
                 {STEPS.map((step, index) => (
                   <li key={step.title} className="relative flex gap-5 pb-8 last:pb-0">
-                    <span className="relative z-10 flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-orange/60 bg-white text-sm font-extrabold text-orange shadow-sm">
+                    <span className="relative z-10 flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-orange/60 bg-white text-sm font-extrabold text-orange shadow-sm 2xl:text-base">
                       {index + 1}
                     </span>
                     <div className="flex-1 rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition hover:border-orange/50 hover:shadow-md">
-                      <h3 className="text-base font-bold text-[#0A1628]">{step.title}</h3>
-                      <p className="mt-1.5 text-sm leading-6 text-slate-600">{step.body}</p>
+                      <h3 className="text-base font-bold text-[#0A1628] 2xl:text-lg">{step.title}</h3>
+                      <p className="mt-1.5 text-sm leading-6 text-slate-600 2xl:text-base">{step.body}</p>
                     </div>
                   </li>
                 ))}
@@ -217,13 +217,13 @@ export default function CategoriesPage() {
 
             {/* Real catalog figures, pinned to the bottom edge of the panel */}
             <dl className="relative border-t border-slate-200 bg-white/70 backdrop-blur-sm">
-              <div className="mx-auto grid max-w-7xl grid-cols-1 divide-y divide-slate-200 px-4 sm:grid-cols-3 sm:divide-x sm:divide-y-0 sm:px-6 lg:px-8">
+              <div className="mx-auto grid max-w-7xl grid-cols-1 divide-y divide-slate-200 px-4 sm:grid-cols-3 sm:divide-x sm:divide-y-0 sm:px-6 lg:px-8 2xl:px-[40px]">
                 {headlineStats.map((stat) => (
                   <div key={stat.label} className="flex items-baseline gap-3 px-2 py-6 sm:px-8">
-                    <dd className="order-1 text-3xl font-extrabold tabular-nums text-[#0A1628]">
+                    <dd className="order-1 text-3xl font-extrabold tabular-nums text-[#0A1628] 2xl:text-4xl">
                       {stat.value}
                     </dd>
-                    <dt className="order-2 text-sm text-slate-500">{stat.label}</dt>
+                    <dt className="order-2 text-sm text-slate-500 2xl:text-base">{stat.label}</dt>
                   </div>
                 ))}
               </div>
@@ -232,15 +232,15 @@ export default function CategoriesPage() {
 
           {/* Server-rendered: category groups */}
           <section aria-labelledby="groups-heading" className="bg-white">
-            <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
+            <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20 2xl:px-[40px]">
               <div className="max-w-2xl">
                 <h2
                   id="groups-heading"
-                  className="text-2xl font-extrabold tracking-tight text-[#0A1628] sm:text-3xl"
+                  className="text-2xl font-extrabold tracking-tight text-[#0A1628] sm:text-3xl 2xl:text-4xl"
                 >
                   Browse by platform and system
                 </h2>
-                <p className="mt-3 text-base leading-7 text-slate-600">
+                <p className="mt-3 text-base leading-7 text-slate-600 2xl:text-lg">
                   Every category belongs to one of {groups.length} groups. Pick the group that
                   matches your turbine or subsystem.
                 </p>
@@ -257,14 +257,14 @@ export default function CategoriesPage() {
                       className="absolute inset-y-0 left-0 w-1 bg-orange/0 transition group-hover:bg-orange"
                     />
                     <div className="flex items-start justify-between gap-4">
-                      <dt className="text-base font-bold leading-snug text-[#0A1628]">
+                      <dt className="text-base font-bold leading-snug text-[#0A1628] 2xl:text-lg">
                         {group.name}
                       </dt>
-                      <span className="shrink-0 rounded-full bg-[#0A1628] px-2.5 py-1 text-xs font-bold tabular-nums text-white">
+                      <span className="shrink-0 rounded-full bg-[#0A1628] px-2.5 py-1 text-xs font-bold tabular-nums text-white 2xl:text-sm">
                         {group.count} {group.count === 1 ? 'category' : 'categories'}
                       </span>
                     </div>
-                    <dd className="mt-3 text-sm leading-6 text-slate-600">
+                    <dd className="mt-3 text-sm leading-6 text-slate-600 2xl:text-base">
                       {GROUP_DESCRIPTIONS[group.name] ?? 'Turbine parts and components'}
                     </dd>
                     {group.examples.length > 0 && (
@@ -272,7 +272,7 @@ export default function CategoriesPage() {
                         {group.examples.map((name) => (
                           <span
                             key={name}
-                            className="rounded-md border border-slate-200 bg-white px-2 py-1 text-xs font-medium text-slate-600"
+                            className="rounded-md border border-slate-200 bg-white px-2 py-1 text-xs font-medium text-slate-600 2xl:text-sm"
                           >
                             {name}
                           </span>
