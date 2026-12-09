@@ -66,29 +66,48 @@ export default function HomePage({ params }: { params: Promise<{ country?: strin
   const [categories, setCategories] = useState<Category[]>([])
   const [testimonials, setTestimonials] = useState<Testimonial[]>([])
 
+  // const fetchHomeData = useCallback(async () => {
+  //   const [prods, cats, tests] = await Promise.all([
+  //     request<{ success: boolean; data: Product[]; pagination: unknown }>('/products?limit=8')
+  //       .catch(async () => {
+  //         const mod = await import('@/data/products/products.json');
+  //         return { success: false, data: (mod.default as unknown as Product[]).slice(0, 8), pagination: null };
+  //       }),
+  //     request<{ success: boolean; data: Category[] }>('/categories')
+  //       .catch(async () => {
+  //         const mod = await import('@/data/categories/categories.json');
+  //         const raw = mod.default as unknown as { fsgCategories: Category[] };
+  //         return { success: false, data: raw.fsgCategories?.slice(0, 6) ?? (raw as unknown as Category[]).slice(0, 6) };
+  //       }),
+  //     request<{ success: boolean; data: Testimonial[] }>('/testimonials')
+  //       .catch(async () => {
+  //         const mod = await import('@/data/testimonials/testimonials.json');
+  //         return { success: false, data: mod.default as unknown as Testimonial[], pagination: null };
+  //       }),
+  //   ])
+  //   setProducts(prods.data)
+  //   setCategories(cats.data)
+  //   setTestimonials(tests.data)
+  // }, [])
   const fetchHomeData = useCallback(async () => {
-    const [prods, cats, tests] = await Promise.all([
-      request<{ success: boolean; data: Product[]; pagination: unknown }>('/products?limit=8')
-        .catch(async () => {
-          const mod = await import('@/data/products/products.json');
-          return { success: false, data: (mod.default as unknown as Product[]).slice(0, 8), pagination: null };
-        }),
-      request<{ success: boolean; data: Category[] }>('/categories')
-        .catch(async () => {
-          const mod = await import('@/data/categories/categories.json');
-          const raw = mod.default as unknown as { fsgCategories: Category[] };
-          return { success: false, data: raw.fsgCategories?.slice(0, 6) ?? (raw as unknown as Category[]).slice(0, 6) };
-        }),
-      request<{ success: boolean; data: Testimonial[] }>('/testimonials')
-        .catch(async () => {
-          const mod = await import('@/data/testimonials/testimonials.json');
-          return { success: false, data: mod.default as unknown as Testimonial[], pagination: null };
-        }),
-    ])
-    setProducts(prods.data)
-    setCategories(cats.data)
-    setTestimonials(tests.data)
-  }, [])
+    const [productsMod, categoriesMod, testimonialsMod] = await Promise.all([
+      import('@/data/products/products.json'),
+      import('@/data/categories/categories.json'),
+      import('@/data/testimonials/testimonials.json'),
+    ]);
+
+    const rawCategories = categoriesMod.default as unknown as
+      | { fsgCategories: Category[] }
+      | Category[];
+
+    const allCategories = Array.isArray(rawCategories)
+      ? rawCategories
+      : rawCategories.fsgCategories ?? [];
+
+    setProducts((productsMod.default as unknown as Product[]).slice(0, 8));
+    setCategories(allCategories.slice(0, 6));
+    setTestimonials(testimonialsMod.default as unknown as Testimonial[]);
+  }, []);
 
   useEffect(() => {
     fetchHomeData()
@@ -253,8 +272,8 @@ export default function HomePage({ params }: { params: Promise<{ country?: strin
                     aria-label="Toggle search filters"
                     aria-expanded={showFilters}
                     className={`2xl:text-base flex items-center gap-1.5 px-3 sm:px-4 text-sm font-medium border-l border-[#E8EDF2] transition-colors flex-shrink-0 ${showFilters || hasFilters
-                        ? 'bg-[#EEF2FF] text-[#4F46E5]'
-                        : 'text-[#4A4A6A] hover:bg-[#F5F7FA]'
+                      ? 'bg-[#EEF2FF] text-[#4F46E5]'
+                      : 'text-[#4A4A6A] hover:bg-[#F5F7FA]'
                       }`}
                   >
                     <Filter className="w-4 h-4" />
@@ -534,7 +553,7 @@ export default function HomePage({ params }: { params: Promise<{ country?: strin
                       { val: 'Docs', label: 'Confirmed per Request' },
                     ].map(({ val, label }) => (
                       <div key={label} className="bg-white/8 border border-white/12 rounded-2xl p-4 sm:p-6 text-center">
-                        <div className="text-xl sm:text-3xl font-black text-[#818CF8] mb-1 2xl:text-4xl">{val}</div>
+                        <div className="text-xl lg:text-md font-black text-[#818CF8] mb-1 2xl:text-4xl">{val}</div>
                         <div className="text-[#C0C9D5]/80 text-xs sm:text-sm 2xl:text-base">{label}</div>
                       </div>
                     ))}

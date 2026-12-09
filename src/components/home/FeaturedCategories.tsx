@@ -1,6 +1,6 @@
 ﻿'use client';
 
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { Zap, Settings, Circle, Wrench, Cpu, Activity, ArrowRight, Layers } from 'lucide-react';
@@ -35,8 +35,11 @@ const FSG_CATEGORY_SLUG: Record<string, string> = {
 };
 
 export default function FeaturedCategories({ categories }: { categories: Category[] }) {
-  const featured = categories.slice(0, 6);
-  const totalParts = featured.reduce((acc, curr) => acc + (curr.partCount || 0), 0);
+  const { featured, totalParts } = useMemo(() => {
+    const featured = categories.slice(0, 6);
+    const totalParts = featured.reduce((acc, curr) => acc + (curr.partCount || 0), 0);
+    return { featured, totalParts };
+  }, [categories]);
 
   return (
     <section
