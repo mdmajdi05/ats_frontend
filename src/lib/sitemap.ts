@@ -312,12 +312,13 @@ function escapeXml(value: string): string {
  * only — mixing `<url>` entries in makes it invalid XML.
  */
 export function renderSitemapIndex(ids: number[], lastmod: string): string {
+  const safeLastmod = toIsoDate(lastmod) ?? new Date().toISOString();
   return [
     '<?xml version="1.0" encoding="UTF-8"?>',
     '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
     ...ids.map(
       (id) =>
-        `  <sitemap><loc>${escapeXml(`${baseUrl}/sitemap/${id}.xml`)}</loc><lastmod>${escapeXml(lastmod)}</lastmod></sitemap>`,
+        `  <sitemap><loc>${escapeXml(`${baseUrl}/sitemap/${id}.xml`)}</loc><lastmod>${safeLastmod}</lastmod></sitemap>`,
     ),
     '</sitemapindex>',
   ].join('\n');
