@@ -323,19 +323,36 @@ export function renderSitemapIndex(ids: number[], lastmod: string): string {
   ].join('\n');
 }
 
+
+/** Returns an ISO date, or undefined when the value is missing or invalid. */
+function toIsoDate(value: string | Date | undefined): string | undefined {
+  if (!value) return undefined;
+  const date = new Date(value);
+  return Number.isNaN(date.getTime()) ? undefined : date.toISOString();
+}
+
 /** Renders one `<urlset>` chunk with absolute `<loc>` values. */
 export function renderUrlset(entries: MetadataRoute.Sitemap): string {
   return [
     '<?xml version="1.0" encoding="UTF-8"?>',
-    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
-    ...entries.flatMap((entry) => [
-      '  <url>',
-      `    <loc>${escapeXml(entry.url)}</loc>`,
-      `    <lastmod>${new Date(entry.lastModified ?? Date.now()).toISOString()}</lastmod>`,
-      `    <changefreq>${entry.changeFrequency ?? 'weekly'}</changefreq>`,
-      `    <priority>${(entry.priority ?? 0.5).toFixed(2)}</priority>`,
-      '  </url>',
-    ]),
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"',
+    '        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">',
+    ...entries.flatMap((entry) => {
+      const lastmod = toIsoDate(entry.lastModified) ?? new Date().toISOString();
+      return [
+        '  <url>',
+        `    <loc>${escapeXml(entry.url)}</loc>`,
+        `    <lastmod>${lastmod}</lastmod>`,
+        `    <changefreq>${entry.changeFrequency ?? 'weekly'}</changefreq>`,
+        `    <priority>${(entry.priority ?? 0.5).toFixed(2)}</priority>`,
+        ...(entry.images ?? []).flatMap((src) => [
+          '    <image:image>',
+          `      <image:loc>${escapeXml(src)}</image:loc>`,
+          '    </image:image>',
+        ]),
+        '  </url>',
+      ];
+    }),
     '</urlset>',
   ].join('\n');
 }
