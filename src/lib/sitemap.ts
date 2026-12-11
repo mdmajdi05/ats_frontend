@@ -343,8 +343,6 @@ export function renderUrlset(entries: MetadataRoute.Sitemap): string {
         '  <url>',
         `    <loc>${escapeXml(entry.url)}</loc>`,
         `    <lastmod>${lastmod}</lastmod>`,
-        `    <changefreq>${entry.changeFrequency ?? 'weekly'}</changefreq>`,
-        `    <priority>${(entry.priority ?? 0.5).toFixed(2)}</priority>`,
         ...(entry.images ?? []).flatMap((src) => [
           '    <image:image>',
           `      <image:loc>${escapeXml(src)}</image:loc>`,
