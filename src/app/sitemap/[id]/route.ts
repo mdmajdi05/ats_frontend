@@ -1,4 +1,11 @@
 import { generateSitemaps, renderUrlset, routesForChunk } from '@/lib/sitemap';
+import { unstable_cache } from 'next/cache';
+
+const getChunk = unstable_cache(
+  async (id: number) => renderUrlset(routesForChunk(id)),
+  ['sitemap-chunk'],
+  { revalidate: 86_400 },
+);
 
 export const revalidate = 86_400;
 
@@ -10,24 +17,22 @@ export const dynamic = 'force-dynamic';
  * Serves one sitemap chunk: `/sitemap/0.xml` holds the non-product routes,
  * `/sitemap/1.xml` … `/sitemap/N.xml` hold product URLs (10,000 each).
  */
-export async function GET(
-  _request: Request,
-  { params }: { params: Promise<{ id: string }> },
-): Promise<Response> {
+export async function GET(_req: Request, { params }: { params: Promise<{ id: string }> }) {
   const { id: rawId } = await params;
   const id = Number(rawId.replace(/\.xml$/i, ''));
-
-  const valid = Number.isInteger(id) && generateSitemaps().some((chunk) => chunk.id === id);
-  if (!valid) {
+  if (!Number.isInteger(id) || !(generateSitemaps()).some((c) => c.id === id)) {
     return new Response('Not Found', { status: 404 });
   }
-
-  const body = renderUrlset(routesForChunk(id));
-
-  return new Response(body, {
-    headers: {
-      'Content-Type': 'application/xml; charset=utf-8',
-      'Cache-Control': 'public, s-maxage=86400, stale-while-revalidate=3600',
-    },
-  });
+  try {
+    const body = await getChunk(id);
+    return new Response(body, {
+      headers: {
+        'Content-Type': 'application/xml; charset=utf-8',
+        'Cache-Control': 'public, s-maxage=86400, stale-while-revalidate=3600',
+      },
+    });
+  } catch (err) {
+    console.error(`sitemap chunk ${id} failed`, err);
+    return new Response('Server Error', { status: 500 });
+  }
 }
