@@ -1,25 +1,43 @@
 import { SITE_URL } from '@/lib/constants';
 
+const BASE_URL = SITE_URL.replace(/\/$/, '');
+
+// Directory-style rules use a trailing slash so they don't match
+// look-alike public paths such as /devices or /api-docs.
 const PRIVATE_PATHS = [
-  '/dashboard',
-  '/admin',
-  '/superadmin',
-  '/dev',
-  '/api',
-  '/_next',
+  '/dashboard/',
+  '/admin/',
+  '/superadmin/',
+  '/dev/',
+  '/api/',
   '/login',
   '/register',
   '/unauthorized',
 ];
 
-const USER_AGENTS = ['*', 'GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-Web', 'PerplexityBot', 'Google-Extended', 'Google-CloudScheduler', 'Applebot-Extended', 'bingbot', 'ccbot', 'ImagesiftBot', 'FacebookBot'];
+// Crawlers used mainly for AI model training: blocked to match ai-train=no.
+const TRAINING_BOTS = [
+  'GPTBot',
+  'ClaudeBot',
+  'CCBot',
+  'Google-Extended',
+  'Applebot-Extended',
+  'ImagesiftBot',
+];
 
 export const dynamic = 'force-static';
 
 export async function GET() {
-  const rules = USER_AGENTS.map(
-    (ua) => `User-Agent: ${ua}\nAllow: /\nDisallow: ${PRIVATE_PATHS.join('\nDisallow: ')}`
-  ).join('\n\n');
+  const defaultRules = [
+    'User-agent: *',
+    'Allow: /',
+    ...PRIVATE_PATHS.map((p) => `Disallow: ${p}`),
+  ].join('\n');
+
+  const trainingRules = [
+    ...TRAINING_BOTS.map((ua) => `User-agent: ${ua}`),
+    'Disallow: /',
+  ].join('\n');
 
   const robots = `# AeroTurbineSpare robots.txt
 # AI content usage preferences (Content-Signals, https://contentsignals.org/)
@@ -28,10 +46,11 @@ export async function GET() {
 # - ai-input:  NO use as raw model input
 Content-Signal: ai-train=no, search=yes, ai-input=no
 
-${rules}
+${defaultRules}
 
-Sitemap: ${SITE_URL}/sitemap.xml
-Host: ${SITE_URL}
+${trainingRules}
+
+Sitemap: ${BASE_URL}/sitemap.xml
 `;
 
   return new Response(robots, {
