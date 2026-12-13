@@ -18,7 +18,7 @@ const baseUrl = SITE_URL;
  * Chunk 0  → every non-product route (hubs, categories, brands, blog, …)
  * Chunk 1+ → product detail URLs, PRODUCTS_PER_SITEMAP per chunk
  */
-export const PRODUCTS_PER_SITEMAP = 40_000;
+export const PRODUCTS_PER_SITEMAP = 10_000;
 
 interface RawProduct {
   id: string;
