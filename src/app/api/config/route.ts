@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import type { SiteConfig } from "@/types";
+import { SITE_PHONE_PRIMARY, SITE_PHONE_WHATSAPP } from "@/lib/constants";
 
 interface SiteConfigResponse {
     success: boolean;
@@ -30,7 +31,7 @@ const DEFAULT_SITE_CONFIG: SiteConfig = {
     heroCta2Label: "Learn More",
     heroCta2Href: "/about",
 
-    contactPhonePrimary: "+91 305 555 0123",
+    contactPhonePrimary: SITE_PHONE_PRIMARY,
     contactPhoneSecondary: "",
 
     chat: {
@@ -39,7 +40,7 @@ const DEFAULT_SITE_CONFIG: SiteConfig = {
         greetingMessage: "Hi! How can I help you today?",
         whatsappEnabled: true,
         whatsappMode: "normal",
-        whatsappNumber: "+913055550123",
+        whatsappNumber: SITE_PHONE_WHATSAPP,
         whatsappBusinessPhoneId: "",
         whatsappBusinessAccountId: "",
         whatsappBusinessToken: "",

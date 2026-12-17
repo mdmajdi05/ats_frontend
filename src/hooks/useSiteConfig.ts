@@ -66,7 +66,7 @@ function mergeWithDefaults(data: SiteConfig): SiteConfig {
     chat: {
       ...DEFAULT_CHAT_CONFIG,
       ...(data.chat || {}),
-      whatsappNumber: data.chat?.whatsappNumber || SITE_PHONE_WHATSAPP,
+      whatsappNumber: SITE_PHONE_WHATSAPP,
     },
     contactPhonePrimary:   data.contactPhonePrimary   ?? SITE_PHONE_PRIMARY,
     contactPhoneSecondary: data.contactPhoneSecondary ?? SITE_PHONE_SECONDARY,
